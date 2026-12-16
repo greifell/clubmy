@@ -1,5 +1,66 @@
 import type { Offer } from '@/lib/api';
 
+const CATEGORY_ICONS: Record<string, string> = {
+  Bebidas: '🥤',
+  'Higiene e Beleza': '🧴',
+  Limpeza: '🧽',
+  'Frios e Laticínios': '🧀',
+  Carnes: '🥩',
+  'Padaria e Biscoitos': '🥖',
+  Hortifruti: '🥬',
+  Mercearia: '🛒',
+  Outros: '🏷️'
+};
+
+export function categoryIcon(category: string) {
+  return CATEGORY_ICONS[category] ?? '🏷️';
+}
+
+function splitPrice(value: number) {
+  const [reais, centavos] = value.toFixed(2).split('.');
+  return { reais: Number(reais).toLocaleString('pt-BR'), centavos };
+}
+
+/** Dias até o fim da validade (0 = vence hoje). */
+export function daysUntil(date?: string) {
+  if (!date) return null;
+  const end = new Date(`${date.slice(0, 10)}T23:59:59`);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  return Math.floor((end.getTime() - today.getTime()) / 86_400_000);
+}
+
+function ValidityBadge({ expiresAt }: { expiresAt?: string }) {
+  const days = daysUntil(expiresAt);
+  if (days === null || days < 0) return null;
+
+  const label =
+    days === 0
+      ? 'Último dia'
+      : days === 1
+        ? 'Termina amanhã'
+        : `Até ${new Date(`${expiresAt!.slice(0, 10)}T12:00:00`).toLocaleDateString('pt-BR', {
+            day: '2-digit',
+            month: '2-digit'
+          })}`;
+
+  const urgent = days <= 1;
+
+  return (
+    <span
+      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+        urgent ? 'bg-orange-100 text-orange-800' : 'bg-brand-mist text-brand'
+      }`}
+    >
+      <svg aria-hidden viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.8">
+        <circle cx="8" cy="8" r="6.2" />
+        <path d="M8 4.8V8l2.2 1.4" strokeLinecap="round" />
+      </svg>
+      {label}
+    </span>
+  );
+}
+
 export function OfferCard({
   offer,
   highlight,
@@ -9,78 +70,80 @@ export function OfferCard({
   highlight?: boolean;
   onCompare?: (offer: Offer) => void;
 }) {
-  const price = Number(offer.price).toLocaleString('pt-BR', {
-    style: 'currency',
-    currency: 'BRL'
-  });
-
-  const imageUrl = offer.imageUrl;
+  const { reais, centavos } = splitPrice(Number(offer.price));
+  const category = offer.product.category;
 
   return (
     <article
-      className={`
-        group overflow-hidden rounded-3xl border bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-950/8
-        ${highlight ? 'border-emerald-500 ring-1 ring-emerald-200' : 'border-slate-200'}
-      `}
+      className={`group relative flex h-full flex-col rounded-2xl border bg-white p-3 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-deep/5 sm:p-4 ${
+        highlight ? 'border-brand-orange/60 ring-1 ring-brand-orange/30' : 'border-slate-200/80'
+      }`}
     >
-      <div className="flex gap-4 p-4">
-        <div className="flex h-28 w-28 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-slate-50 ring-1 ring-slate-100">
-          {imageUrl ? (
-            <img
-              src={imageUrl}
-              alt={offer.product.name}
-              className="h-full w-full object-contain p-3 transition group-hover:scale-105"
-            />
-          ) : (
-            <span className="text-3xl text-emerald-700">$</span>
-          )}
-        </div>
+      {highlight ? (
+        <span className="absolute -top-2.5 left-3 rounded-full bg-brand-orange px-2.5 py-0.5 text-[11px] font-bold text-white shadow-sm">
+          Menor preço
+        </span>
+      ) : null}
 
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center justify-between gap-2">
-            <span className="rounded-full bg-emerald-50 px-3 py-1 text-[10px] font-black uppercase text-emerald-800">
-              {offer.product.category}
-            </span>
+      <div className="flex items-start justify-between gap-2">
+        <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+          <span aria-hidden>{categoryIcon(category)}</span>
+          <span className="truncate">{category}</span>
+        </span>
+      </div>
 
-            {highlight ? (
-              <span className="rounded-full bg-emerald-600 px-3 py-1 text-[10px] font-black text-white">
-                Melhor
-              </span>
-            ) : null}
-          </div>
+      <h3 className="mt-2 line-clamp-3 min-h-[3.75rem] text-[13px] font-semibold leading-5 text-slate-900 sm:text-sm">
+        {offer.product.name}
+      </h3>
 
-          <h3 className="mt-3 line-clamp-2 text-sm font-black leading-5 text-slate-950">
-            {offer.product.name}
-          </h3>
+      <p className="mt-2 flex items-start font-extrabold leading-none text-brand">
+        <span className="mr-0.5 mt-1 text-xs font-bold sm:text-sm">R$</span>
+        <span className="text-3xl tracking-tight sm:text-[34px]">{reais}</span>
+        <span className="mt-1 text-base sm:text-lg">,{centavos}</span>
+      </p>
 
-          <p className="mt-3 text-3xl font-black text-emerald-800">{price}</p>
+      <div className="mb-3 mt-2">
+        <ValidityBadge expiresAt={offer.expiresAt} />
+      </div>
 
-          <p className="mt-2 truncate text-sm font-black text-slate-800">
-            {offer.supermarket.name}
-          </p>
-
-          <p className="text-xs font-medium text-slate-500">
+      <div className="mt-auto flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
+        <div className="min-w-0">
+          <p className="truncate text-xs font-bold text-slate-800">{offer.supermarket.name}</p>
+          <p className="truncate text-[11px] text-slate-500">
             {offer.supermarket.city}/{offer.supermarket.state}
           </p>
         </div>
-      </div>
 
-      <div className="grid grid-cols-2 border-t border-slate-100 bg-slate-50/70">
-        <a
-          href={offer.productUrl || '#'}
-          target="_blank"
-          rel="noreferrer"
-          className="py-3 text-center text-xs font-black text-emerald-800 transition hover:bg-emerald-50"
-        >
-          Ver oferta
-        </a>
+        <div className="flex shrink-0 items-center gap-1">
+          {onCompare ? (
+            <button
+              type="button"
+              onClick={() => onCompare(offer)}
+              title="Comparar preços"
+              aria-label={`Comparar preços de ${offer.product.name}`}
+              className="flex h-8 w-8 items-center justify-center rounded-full text-slate-500 transition hover:bg-brand-mist hover:text-brand"
+            >
+              <svg aria-hidden viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8">
+                <path d="M4 7h11l-3-3M16 13H5l3 3" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+          ) : null}
 
-        <button
-          onClick={() => onCompare?.(offer)}
-          className="border-l border-slate-100 py-3 text-xs font-black text-slate-700 transition hover:bg-emerald-50"
-        >
-          Comparar
-        </button>
+          {offer.productUrl && !offer.productUrl.startsWith('manual://') ? (
+            <a
+              href={offer.productUrl}
+              target="_blank"
+              rel="noreferrer"
+              title="Ver no encarte"
+              aria-label={`Ver ${offer.product.name} no encarte`}
+              className="flex h-8 w-8 items-center justify-center rounded-full text-slate-500 transition hover:bg-brand-mist hover:text-brand"
+            >
+              <svg aria-hidden viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8">
+                <path d="M8 4H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-3M11 4h5v5M16 4l-7 7" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </a>
+          ) : null}
+        </div>
       </div>
     </article>
   );

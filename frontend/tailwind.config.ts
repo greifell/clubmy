@@ -5,6 +5,16 @@ export default {
   theme: {
     extend: {
       colors: {
+        brand: {
+          DEFAULT: '#1f5135',
+          dark: '#163c27',
+          deep: '#0f2a1b',
+          sage: '#93aa7a',
+          mist: '#eef3e8',
+          orange: '#f28c28',
+          'orange-dark': '#d9731a',
+          cream: '#fdf6e0'
+        },
         clubmy: {
           amber: '#f4b740',
           gold: '#d89422',

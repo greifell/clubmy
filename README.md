@@ -155,7 +155,16 @@ A rotina de encartes cria um arquivo estático consumível pelo site em:
 public/data/offers-vtex.json
 ```
 
-Ela descobre catálogos do MM Rosso e Super Moniari, tenta extrair PDFs, páginas, Flipsnack e imagens, processa arquivos manuais colocados em `input_catalogs/`, remove duplicatas e move ofertas vencidas para `archive/expired-offers.json`.
+Ela descobre os encartes em PDF do MM Rosso (página inicial e `/encarte`) e do Super Moniari (site e Linktree), lê o texto de cada PDF, processa arquivos manuais colocados em `input_catalogs/` e `oferta/`, remove duplicatas e move ofertas vencidas para `archive/expired-offers.json`.
+
+Regras contra duplicidade:
+
+- O mesmo PDF recebido por mais de um caminho (site, pasta manual, link repetido) é lido uma vez só (comparação pelo conteúdo do arquivo).
+- Cada oferta é identificada por mercado + cidade + nome do produto normalizado (sem acento, caixa ou pontuação) + preço. A data de validade não entra na chave.
+- A cada execução, as ofertas de um mercado cujo encarte foi lido são **substituídas** pelas novas, em vez de acumular com as anteriores. Se a coleta de um mercado falhar, as ofertas anteriores dele ficam até vencerem. Ofertas sem data de validade saem depois de 7 dias (`COLLECT_OFFERS_UNDATED_MAX_DAYS`).
+- A validade é lida em cada página do encarte (ex.: "14 A 17/12/2026").
+
+Encartes feitos só de imagem (sem texto no PDF, como o encarte quinzenal do Super Moniari) são ignorados por padrão, porque o OCR erra muitos preços nesse tipo de arte. Para testar o OCR mesmo assim, use `COLLECT_OFFERS_ENABLE_OCR=1`.
 
 ### Rodar localmente
 
@@ -205,7 +214,7 @@ Cron em servidor Linux:
 
 GitHub Actions:
 
-- `.github/workflows/collect-offers-json.yml` roda duas vezes ao dia e também manualmente.
+- `.github/workflows/collect-offers-json.yml` roda duas vezes ao dia e também manualmente, valida o JSON (`validate:offers`) e só então publica.
 - O workflow atualiza `public/data/offers-vtex.json` e arquiva vencidas quando houver mudanças.
 
 ## Extras planejados

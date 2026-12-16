@@ -24,6 +24,8 @@ export type ExtractedCatalogText = {
   text: string;
   pageImages?: string[];
   confidenceScore: number;
+  contentHash?: string;
+  imageOnly?: boolean;
 };
 
 export type ParsedOffer = {
@@ -66,6 +68,7 @@ export type VtexOffer = {
   rawText: string;
   confidenceScore: number;
   status: 'active' | 'expired' | 'active_uncertain';
+  capturedAt?: string;
 };
 
 export type VtexOffersFile = {

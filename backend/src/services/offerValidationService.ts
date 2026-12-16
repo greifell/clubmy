@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
 import type { VtexOffersFile } from '../types/catalogOffers.js';
+import { offerHash } from './offerParserService.js';
 
 const rootDir = process.cwd().endsWith('backend')
   ? path.resolve(process.cwd(), '..')
@@ -36,13 +37,12 @@ export async function validateOffersOutput() {
       errors.push(`Item ${index}: oferta vencida apareceu no arquivo principal.`);
     }
 
-    const key = [
-      item.supermarketName,
-      item.city ?? '',
-      (item.description || item.productName).toLowerCase(),
-      item.price.toFixed(2),
-      item.validUntil ?? ''
-    ].join('|');
+    const key = offerHash({
+      supermarketName: item.supermarketName,
+      city: item.city,
+      productDescription: item.productName || item.description,
+      price: item.price
+    });
 
     if (seen.has(key)) {
       errors.push(`Item ${index}: oferta duplicada detectada.`);

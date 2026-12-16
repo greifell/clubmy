@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { createHash } from 'node:crypto';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -34,17 +35,36 @@ export async function extractPdfCatalogText(source: CatalogSource): Promise<Extr
 
   try {
     const buffer = await loadPdfBuffer(source);
+
+    if (buffer.subarray(0, 5).toString('latin1') !== '%PDF-') {
+      await logOfferCollector('source is not a pdf; skipped', { sourceUrl: source.sourceUrl, bytes: buffer.length });
+      return { source, text: '', confidenceScore: 0 };
+    }
+
+    const contentHash = createHash('sha256').update(buffer).digest('hex');
     const parser = new PDFParse({ data: buffer });
     const result = await parser.getText();
 
-    const text = result.text.trim();
+    const text = result.text.replace(/--\s*\d+\s+of\s+\d+\s*--/g, '').trim();
     if (text.length >= 80) {
       await parser.destroy();
       return {
         source,
-        text,
-        confidenceScore: 0.88
+        text: result.text.trim(),
+        confidenceScore: 0.88,
+        contentHash
       };
+    }
+
+    // Encarte feito só de imagens (sem camada de texto). O OCR genérico erra muitos preços
+    // nesse tipo de arte, então só roda se for habilitado explicitamente.
+    if (process.env.COLLECT_OFFERS_ENABLE_OCR !== '1') {
+      await parser.destroy();
+      await logOfferCollector('pdf has no text layer (image-only catalog); skipped — set COLLECT_OFFERS_ENABLE_OCR=1 to try OCR', {
+        sourceUrl: source.sourceUrl,
+        pages: result.total
+      });
+      return { source, text: '', confidenceScore: 0, contentHash, imageOnly: true };
     }
 
     await logOfferCollector('pdf text extraction produced little text; trying OCR fallback', {
@@ -86,6 +106,8 @@ export async function extractPdfCatalogText(source: CatalogSource): Promise<Extr
 
     return {
       source,
+      contentHash,
+      imageOnly: true,
       text: [text, ocrText].filter(Boolean).join('\n\n'),
       confidenceScore: ocrTexts.length > 0 ? Math.max(0.45, confidenceSum / ocrTexts.length) : text.length > 0 ? 0.35 : 0.1
     };

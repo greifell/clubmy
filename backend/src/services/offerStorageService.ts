@@ -127,8 +127,10 @@ export async function saveOffersFile(newParsedOffers: ParsedOffer[], refreshedSo
   // Cada encarte (fonte) lido nesta execução tem as ofertas substituídas por completo.
   // Ofertas de fontes que falharam ou não foram lidas agora ficam até vencerem, para que
   // uma falha parcial (ex.: um dos PDFs do mercado fora do ar) não apague ofertas válidas.
-  const kept = existingOffers.filter((offer) => !refreshedSources.has(offer.sourceUrl) && !isStaleUndated(offer));
-  const replaced = existingOffers.filter((offer) => refreshedSources.has(offer.sourceUrl));
+  const fromRefreshedSource = (offer: VtexOffer) =>
+    refreshedSources.has(offer.catalogSourceUrl ?? offer.sourceUrl);
+  const kept = existingOffers.filter((offer) => !fromRefreshedSource(offer) && !isStaleUndated(offer));
+  const replaced = existingOffers.filter(fromRefreshedSource);
 
   const allOffers = dedupeVtex([...kept, ...newOffers]);
   const replacedExpired = replaced.filter((offer) => isExpired(offer) || offer.status === 'expired');

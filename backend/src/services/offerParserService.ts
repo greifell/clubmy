@@ -432,6 +432,7 @@ export function toVtexOffer(offer: ParsedOffer): VtexOffer {
     validFrom: offer.offerStartDate,
     validUntil: offer.offerEndDate,
     sourceUrl: offer.sourceUrl,
+    catalogSourceUrl: offer.catalogSourceUrl ?? offer.sourceUrl,
     imageUrl: offer.imageUrl ?? offer.cropImagePath,
     categories: ['Supermercado', 'Ofertas'],
     rawText: offer.rawText,

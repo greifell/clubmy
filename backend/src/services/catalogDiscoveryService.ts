@@ -29,53 +29,27 @@ function absoluteUrl(url: string, baseUrl: string) {
   }
 }
 
-function guessSourceType(url: string, text = ''): CatalogSourceType {
-  const value = `${url} ${text}`.toLowerCase().replaceAll('&amp;', '&');
+/** Classifica só pela URL (o texto do link não entra, para não confundir ".pdf Encarte"). */
+function guessSourceType(url: string): CatalogSourceType | null {
+  const lower = url.toLowerCase().replaceAll('&amp;', '&');
 
-  if (value.includes('flipsnack.com')) return 'flipsnack';
-  if (value.match(/\.(pdf)(\?|#|$)/)) return 'pdf';
-  if (value.match(/\.(png|jpe?g|webp)(\?|#|$)/)) return 'image';
-  return 'webpage';
+  if (lower.includes('flipsnack.com/') && !/\.(?:png|jpe?g|webp|svg|css|js)(?:\?|#|$)/.test(lower)) return 'flipsnack';
+  if (/\.pdf(?:\?|#|$)/.test(lower)) return 'pdf';
+  return null;
 }
+
+const ignoredPdfPattern = /regulamento|privacidade|pol[ií]tica|etica|ética|lgpd|termo|contrato|curriculo|card[aá]pio/i;
+const catalogPagePattern = /encarte|ofertas?|tabloide|folheto|promo/i;
 
 function isNoisyAsset(url: string, label = '') {
   const value = `${url} ${label}`.toLowerCase();
-  return (
-    value.includes('/favicon') ||
-    value.includes('logo-assets') ||
-    value.includes('/sticker/') ||
-    value.includes('/og/image/') ||
-    value.includes('apple-icon') ||
-    value.includes('ms-icon') ||
-    value.includes('web-app-manifest') ||
-    value.includes('whatsapp.com')
-  );
-}
-
-function looksLikeCatalog(text: string, href: string, config: SupermarketCatalogConfig) {
-  const haystack = `${text} ${href}`.toLowerCase();
-  const keywords = [
-    'oferta',
-    'ofertas',
-    'encarte',
-    'catalogo',
-    'catálogo',
-    'bebidas',
-    'semana',
-    'promoc'
-  ];
-
-  return (
-    keywords.some((keyword) => haystack.includes(keyword)) ||
-    config.sourceNames.some((name) => haystack.includes(name.toLowerCase())) ||
-    haystack.includes('flipsnack') ||
-    haystack.includes('.pdf')
-  );
+  return ignoredPdfPattern.test(value) || value.includes('whatsapp.com');
 }
 
 function inferCity(text: string, cities: string[]) {
-  const lower = text.toLowerCase();
-  return cities.find((city) => lower.includes(city.toLowerCase()));
+  const normalize = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const lower = normalize(text);
+  return cities.find((city) => lower.includes(normalize(city)));
 }
 
 async function fetchHtml(url: string) {
@@ -90,82 +64,111 @@ async function fetchHtml(url: string) {
   return response.data;
 }
 
-async function discoverFromUrl(config: SupermarketCatalogConfig, url: string): Promise<CatalogSource[]> {
+type DiscoveredPage = { sources: CatalogSource[]; catalogPages: string[] };
+
+async function discoverFromUrl(config: SupermarketCatalogConfig, url: string): Promise<DiscoveredPage> {
   try {
     const html = await fetchHtml(url);
     const $ = cheerio.load(html);
     const sources = new Map<string, CatalogSource>();
+    const catalogPages = new Set<string>();
     const discoveredAt = new Date().toISOString();
+    const pageHost = new URL(url).host;
 
-    $('a[href], iframe[src], embed[src], object[data], img[src], source[src]').each((_, element) => {
+    const addSource = (rawUrl: string, label: string) => {
+      const sourceUrl = absoluteUrl(rawUrl.replaceAll('\\/', '/').replaceAll('&amp;', '&').replace(/[),.]+$/, ''), url);
+      if (!sourceUrl || isNoisyAsset(sourceUrl, label)) return;
+
+      const type = guessSourceType(sourceUrl);
+      if (!type) return;
+
+      const context = `${label} ${decodeURIComponent(sourceUrl)}`;
+      sources.set(sourceUrl, {
+        supermarketName: config.supermarketName,
+        sourceName: label.trim().slice(0, 80) || config.supermarketName,
+        sourceUrl,
+        type,
+        city: inferCity(context, config.cities) ?? config.city,
+        discoveredAt
+      });
+    };
+
+    $('a[href], iframe[src], embed[src], object[data]').each((_, element) => {
       const el = $(element);
       const href = el.attr('href') ?? el.attr('src') ?? el.attr('data');
       if (!href) return;
 
-      const sourceUrl = absoluteUrl(href, url);
-      if (!sourceUrl) return;
+      const label = [el.text(), el.attr('aria-label'), el.attr('title'), el.closest('section, div').find('h1,h2,h3,h4,h5,h6').first().text()]
+        .filter(Boolean)
+        .join(' ')
+        .replace(/\s+/g, ' ')
+        .trim();
 
-      const label = el.text().trim() || el.attr('alt') || el.attr('title') || sourceUrl;
-      if (isNoisyAsset(sourceUrl, label)) return;
+      addSource(href, label);
 
-      if (!looksLikeCatalog(label, sourceUrl, config)) return;
-
-      const sourceName =
-        config.sourceNames.find((name) => `${label} ${sourceUrl}`.toLowerCase().includes(name.toLowerCase())) ??
-        label.slice(0, 80) ??
-        config.supermarketName;
-
-      sources.set(sourceUrl, {
-        supermarketName: config.supermarketName,
-        sourceName,
-        sourceUrl,
-        type: guessSourceType(sourceUrl, label),
-        city: inferCity(`${label} ${sourceUrl}`, config.cities) ?? config.city,
-        discoveredAt
-      });
+      // Páginas do próprio site do mercado com o encarte (ex.: mmrosso.com/encarte).
+      const pageUrl = absoluteUrl(href, url);
+      if (pageUrl && new URL(pageUrl).host === pageHost && !guessSourceType(pageUrl) && catalogPagePattern.test(`${pageUrl} ${label}`)) {
+        catalogPages.add(pageUrl.split('#')[0]);
+      }
     });
 
-    const jsonLikeMatches = html.match(/https?:\\?\/\\?\/[^"'\s<>]+?(?:\.pdf|flipsnack\.com|\.jpg|\.jpeg|\.png|\.webp)[^"'\s<>]*/gi) ?? [];
-    for (const rawUrl of jsonLikeMatches) {
-      const cleanUrl = rawUrl.replaceAll('\\/', '/').replaceAll('&amp;', '&').replace(/[),.]+$/, '');
-      const sourceUrl = absoluteUrl(cleanUrl, url);
-      if (!sourceUrl) continue;
-      if (isNoisyAsset(sourceUrl)) continue;
-
-      sources.set(sourceUrl, {
-        supermarketName: config.supermarketName,
-        sourceName: config.supermarketName,
-        sourceUrl,
-        type: guessSourceType(sourceUrl),
-        city: inferCity(sourceUrl, config.cities) ?? config.city,
-        discoveredAt
-      });
+    // Links que só aparecem dentro de JSON/scripts (Wix, Linktree).
+    const decodedHtml = html.replaceAll('&quot;', '"').replaceAll('&#34;', '"').replaceAll('&amp;', '&');
+    const embedded = decodedHtml.match(/https?:\\?\/\\?\/[^"'\s<>]+?(?:\.pdf|flipsnack\.com\/[^"'\s<>]+)[^"'\s<>]*/gi) ?? [];
+    for (const rawUrl of embedded) {
+      const cleaned = rawUrl.replaceAll('\\/', '/');
+      const sourceUrl = absoluteUrl(cleaned, url);
+      if (sourceUrl && !sources.has(sourceUrl)) addSource(cleaned, '');
     }
 
     await logOfferCollector('catalog discovery completed', {
       supermarketName: config.supermarketName,
       url,
-      total: sources.size
+      total: sources.size,
+      sources: Array.from(sources.keys()),
+      catalogPages: Array.from(catalogPages)
     });
 
-    return Array.from(sources.values());
+    return { sources: Array.from(sources.values()), catalogPages: Array.from(catalogPages) };
   } catch (error) {
     await logOfferCollector('catalog discovery failed', {
       supermarketName: config.supermarketName,
       url,
       error: error instanceof Error ? error.message : error
     });
-    return [];
+    return { sources: [], catalogPages: [] };
   }
 }
+
+const MAX_CATALOG_PAGES_PER_SITE = 5;
 
 export async function discoverRemoteCatalogs(): Promise<CatalogSource[]> {
   const allSources: CatalogSource[] = [];
 
   for (const config of supermarketCatalogs) {
-    const urls = [config.siteUrl, ...(config.extraUrls ?? [])];
-    for (const url of urls) {
-      allSources.push(...(await discoverFromUrl(config, url)));
+    const visited = new Set<string>();
+    const queue = [config.siteUrl, ...(config.extraUrls ?? [])];
+    let followed = 0;
+
+    while (queue.length > 0) {
+      const url = queue.shift()!;
+      if (visited.has(url)) continue;
+      visited.add(url);
+
+      const result = await discoverFromUrl(config, url);
+      allSources.push(...result.sources);
+
+      // Segue um nível de páginas de encarte encontradas no site.
+      if (url === config.siteUrl) {
+        for (const page of result.catalogPages) {
+          if (followed >= MAX_CATALOG_PAGES_PER_SITE) break;
+          if (!visited.has(page)) {
+            queue.push(page);
+            followed += 1;
+          }
+        }
+      }
     }
   }
 

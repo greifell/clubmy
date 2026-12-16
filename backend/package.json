@@ -21,7 +21,8 @@
   },
   "dependencies": {
     "@prisma/client": "^6.5.0",
-    "axios": "^1.8.4",
+    "@tesseract.js-data/por": "^1.0.0",
+    "axios": "^1.22.0",
     "cheerio": "^1.2.0",
     "cors": "^2.8.5",
     "date-fns": "^4.1.0",

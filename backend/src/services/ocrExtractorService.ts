@@ -1,11 +1,23 @@
 import axios from 'axios';
 import { readFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import path from 'node:path';
 import Tesseract, { type Worker } from 'tesseract.js';
 
 import type { CatalogSource, ExtractedCatalogText } from '../types/catalogOffers.js';
 import { logOfferCollector } from './offerLoggerService.js';
 
 const MAX_IMAGE_BYTES = 20 * 1024 * 1024;
+
+// Dados do idioma português vêm do pacote npm (@tesseract.js-data/por), sem depender de CDN externo.
+function localLangPath() {
+  try {
+    const require = createRequire(import.meta.url);
+    return path.join(path.dirname(require.resolve('@tesseract.js-data/por/package.json')), '4.0.0_best_int');
+  } catch {
+    return undefined;
+  }
+}
 
 function detectSupportedImageFormat(buffer: Buffer) {
   if (buffer.length < 12) return null;
@@ -72,7 +84,9 @@ export async function extractImageCatalogText(source: CatalogSource): Promise<Ex
       };
     }
 
+    const langPath = localLangPath();
     worker = await Tesseract.createWorker('por', 1, {
+      ...(langPath ? { langPath, gzip: true, cacheMethod: 'none' } : {}),
       logger: () => undefined,
       errorHandler: (error) => {
         workerError = error;

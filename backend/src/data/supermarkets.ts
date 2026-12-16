@@ -6,7 +6,8 @@ export const supermarketCatalogs: SupermarketCatalogConfig[] = [
     siteUrl: 'https://www.mmrosso.com/',
     city: 'Criciúma',
     cities: ['Criciúma'],
-    sourceNames: ['Ofertas da Semana', 'Especial de Bebidas', 'Encarte', 'Ofertas']
+    sourceNames: ['Ofertas da Semana', 'Especial de Bebidas', 'Encarte', 'Ofertas'],
+    extraUrls: ['https://www.mmrosso.com/encarte']
   },
   {
     supermarketName: 'Super Moniari',

@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 
-import { OfferCard } from '@/components/OfferCard';
+import { OfferCard, categoryIcon, daysUntil } from '@/components/OfferCard';
 import {
   api,
   fetchCategories,
@@ -147,6 +147,8 @@ export default function HomePage() {
   const [category, setCategory] = useState('');
   const [supermarket, setSupermarket] = useState('');
   const [search, setSearch] = useState('');
+  const [searchInput, setSearchInput] = useState('');
+  const [sort, setSort] = useState<'price' | 'ending' | 'name'>('price');
 
   const [offers, setOffers] = useState<Offer[]>([]);
   const [flyers, setFlyers] = useState<Flyer[]>([]);
@@ -155,13 +157,18 @@ export default function HomePage() {
   const [supermarkets, setSupermarkets] = useState<SupermarketOption[]>([]);
 
   const [loading, setLoading] = useState(false);
-  const [offerSource, setOfferSource] = useState<'api' | 'static' | 'mixed'>('api');
+  const [, setOfferSource] = useState<'api' | 'static' | 'mixed'>('api');
   const [staticGeneratedAt, setStaticGeneratedAt] = useState<string | null>(
     null
   );
   const [compareOffer, setCompareOffer] = useState<Offer | null>(null);
   const [compareResults, setCompareResults] = useState<Offer[]>([]);
   const [compareLoading, setCompareLoading] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setSearch(searchInput.trim()), 250);
+    return () => clearTimeout(timer);
+  }, [searchInput]);
 
   useEffect(() => {
     fetchRegions().then(setRegions);
@@ -185,7 +192,8 @@ export default function HomePage() {
             (flyer) => !flyer.supermarketName.toLowerCase().includes('moniari')
           )
         );
-      });
+      })
+      .catch(() => setFlyers([]));
   }, [city]);
 
   useEffect(() => {
@@ -211,14 +219,39 @@ export default function HomePage() {
     () => uniqueSupermarketOptions(supermarkets),
     [supermarkets]
   );
-  const displayOffers = useMemo(() => summarizeDisplayOffers(offers), [offers]);
-  const hiddenDuplicateOffers = offers.length - displayOffers.length;
+  const displayOffers = useMemo(() => {
+    const summarized = summarizeDisplayOffers(offers);
+    if (sort === 'name') {
+      return [...summarized].sort((a, b) => a.product.name.localeCompare(b.product.name, 'pt-BR'));
+    }
+    if (sort === 'ending') {
+      return [...summarized].sort(
+        (a, b) =>
+          (daysUntil(a.expiresAt) ?? 999) - (daysUntil(b.expiresAt) ?? 999) || Number(a.price) - Number(b.price)
+      );
+    }
+    return summarized;
+  }, [offers, sort]);
+  const cheapestId = useMemo(
+    () =>
+      displayOffers.reduce<Offer | null>(
+        (best, item) => (!best || Number(item.price) < Number(best.price) ? item : best),
+        null
+      )?.id,
+    [displayOffers]
+  );
+  const marketCount = useMemo(
+    () => new Set(displayOffers.map((offer) => offer.supermarket.name)).size,
+    [displayOffers]
+  );
+  const hasFilters = Boolean(city || category || supermarket || search);
 
   function clearFilters() {
     setCity('');
     setCategory('');
     setSupermarket('');
     setSearch('');
+    setSearchInput('');
   }
 
   async function handleCompare(offer: Offer) {
@@ -251,237 +284,212 @@ export default function HomePage() {
     }
   }
 
+  const updatedLabel = staticGeneratedAt
+    ? new Date(staticGeneratedAt).toLocaleString('pt-BR', {
+        day: '2-digit',
+        month: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit'
+      })
+    : null;
+
+  const selectClass =
+    'h-11 w-full appearance-none rounded-xl border border-slate-200 bg-white bg-[url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27 fill=%27none%27 stroke=%27%2364748b%27 stroke-width=%271.8%27%3E%3Cpath d=%27m6 8 4 4 4-4%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E")] bg-[length:18px] bg-[right_10px_center] bg-no-repeat pl-3 pr-9 text-sm font-medium text-slate-800 transition hover:border-brand-sage focus:border-brand';
+
   return (
-    <main className="min-h-screen bg-[linear-gradient(180deg,#f7fbf8_0%,#ffffff_42%,#f5f7f6_100%)] text-slate-950">
-      <div className="mx-auto max-w-7xl px-4 py-5 md:px-6 md:py-7">
-        <header className="relative overflow-hidden rounded-[24px] border border-emerald-100 bg-[radial-gradient(circle_at_82%_18%,rgba(16,185,129,0.14),transparent_28%),linear-gradient(135deg,#ffffff_0%,#f7fbf8_62%,#edf8f2_100%)] px-5 py-6 shadow-lg shadow-emerald-950/5 md:px-8 md:py-7">
-          <div className="absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-emerald-300/60 to-transparent" />
-          <div className="relative z-10 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-            <div className="max-w-3xl">
-              <div className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-xs font-bold text-emerald-950 shadow-sm">
-                Economia inteligente em supermercados
-              </div>
+    <main className="min-h-screen bg-[#f6f7f3] text-slate-900">
+      <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-white/90 backdrop-blur">
+        <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 md:gap-6 md:px-6">
+          <a href="/" className="shrink-0" aria-label="ClubMy - início">
+            <img src="/clubmy-wordmark.png" alt="ClubMy" className="h-7 w-auto md:h-9" />
+          </a>
 
-              <h1 className="mt-5 max-w-4xl text-4xl font-black leading-[1.02] text-emerald-950 md:text-6xl">
-                ClubMy <span className="text-emerald-600">Ofertas</span>
-              </h1>
-
-              <p className="mt-4 max-w-2xl text-base font-medium leading-7 text-slate-700 md:text-xl">
-                Compare preços reais em Santa Catarina e encontre as melhores
-                ofertas perto de você.
-              </p>
-
-              <div className="mt-5 flex flex-wrap gap-3">
-                <div className="flex min-w-44 items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-50 text-base text-emerald-700">
-                    $
-                  </div>
-                  <div>
-                    <p className="text-[11px] font-black uppercase text-slate-500">
-                      Produtos encontrados
-                    </p>
-                    <p className="mt-0.5 text-2xl font-black text-emerald-950">
-                      {displayOffers.length}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex min-w-36 items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-50 text-sm text-emerald-700">
-                    SC
-                  </div>
-                  <div>
-                    <p className="text-[11px] font-black uppercase text-slate-500">
-                      Região inicial
-                    </p>
-                    <p className="mt-0.5 text-2xl font-black text-emerald-950">
-                      SC
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex justify-start md:min-w-44 md:justify-end">
-              <div className="rounded-[26px] border border-emerald-100 bg-white p-3 shadow-xl shadow-emerald-950/8">
-                <img
-                  src="/clubmy-logo.png"
-                  alt="ClubMy"
-                  className="h-20 w-20 rounded-[20px] object-contain md:h-28 md:w-28"
-                />
-              </div>
-            </div>
-          </div>
-        </header>
-
-        <section className="relative z-20 -mt-3 mb-8 rounded-[22px] border border-slate-200 bg-white p-3 shadow-xl shadow-slate-950/7 md:p-4">
-          <div className="grid gap-3 lg:grid-cols-[1fr_1fr_1fr_1fr_auto]">
-            <select
-              className="h-12 rounded-2xl border border-slate-200 bg-white px-4 text-sm font-bold text-emerald-950 shadow-sm transition hover:border-emerald-300 focus:border-emerald-500"
-              value={city}
-              onChange={(e) => {
-                setCity(e.target.value);
-                setSupermarket('');
-              }}
-            >
-              <option value="">Todas as cidades</option>
-
-              {regions.map((region) => (
-                <option
-                  key={`${region.city}-${region.state}`}
-                  value={region.city}
-                >
-                  {region.city}/{region.state}
-                </option>
-              ))}
-            </select>
-
-            <select
-              className="h-12 rounded-2xl border border-slate-200 bg-white px-4 text-sm font-bold text-emerald-950 shadow-sm transition hover:border-emerald-300 focus:border-emerald-500"
-              value={supermarket}
-              onChange={(e) => setSupermarket(e.target.value)}
-            >
-              <option value="">Todos supermercados</option>
-
-              {supermarketOptions.map((market) => (
-                <option key={supermarketMenuKey(market.name)} value={market.name}>
-                  {market.name}
-                </option>
-              ))}
-            </select>
-
-            <select
-              className="h-12 rounded-2xl border border-slate-200 bg-white px-4 text-sm font-bold text-emerald-950 shadow-sm transition hover:border-emerald-300 focus:border-emerald-500"
-              value={category}
-              onChange={(e) => setCategory(e.target.value)}
-            >
-              <option value="">Todas categorias</option>
-
-              {categories.map((item) => (
-                <option key={item} value={item}>
-                  {item}
-                </option>
-              ))}
-            </select>
-
+          <label className="relative flex-1">
+            <span className="sr-only">Buscar produto</span>
+            <svg aria-hidden viewBox="0 0 20 20" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" strokeWidth="1.8">
+              <circle cx="9" cy="9" r="5.5" />
+              <path d="m13.5 13.5 3 3" strokeLinecap="round" />
+            </svg>
             <input
-              className="h-12 rounded-2xl border border-slate-200 px-4 text-sm font-bold text-emerald-950 shadow-sm transition placeholder:text-slate-400 hover:border-emerald-300 focus:border-emerald-500"
-              placeholder="Buscar produto..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              type="search"
+              className="h-11 w-full rounded-full border border-slate-200 bg-slate-50 pl-9 pr-4 text-sm text-slate-900 placeholder:text-slate-400 hover:border-brand-sage focus:border-brand focus:bg-white"
+              placeholder="Buscar produto…"
+              value={searchInput}
+              onChange={(e) => setSearchInput(e.target.value)}
             />
+          </label>
+        </div>
+      </header>
 
-            <button
-              onClick={clearFilters}
-              className="h-12 rounded-2xl bg-emerald-950 px-7 text-sm font-black text-white shadow-md shadow-emerald-950/15 transition hover:-translate-y-0.5 hover:bg-emerald-800"
-            >
-              Limpar filtros
-            </button>
+      <div className="mx-auto max-w-7xl px-4 md:px-6">
+        <section className="relative mt-4 overflow-hidden rounded-3xl bg-brand-deep px-5 py-5 text-white md:mt-6 md:px-10 md:py-10">
+          <div aria-hidden className="absolute -right-16 -top-20 h-64 w-64 rounded-full bg-brand-orange/25 blur-3xl" />
+          <div aria-hidden className="absolute -bottom-24 left-1/3 h-56 w-56 rounded-full bg-brand-sage/25 blur-3xl" />
+
+          <div className="relative">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-sage md:text-xs">
+              Supermercados · Santa Catarina
+            </p>
+            <h1 className="mt-1.5 max-w-2xl text-xl font-extrabold leading-tight md:mt-2 md:text-4xl">
+              Encontre o menor preço antes de ir ao mercado.
+            </h1>
+            <p className="mt-2 hidden max-w-xl text-sm text-white/75 sm:block md:text-base">
+              Reunimos as ofertas dos encartes dos supermercados da região num só lugar.
+            </p>
+
+            <dl className="mt-4 flex flex-wrap gap-1.5 text-xs md:mt-5 md:gap-2 md:text-sm">
+              <div className="rounded-full bg-white/10 px-2.5 py-1 md:px-3 md:py-1.5">
+                <dt className="sr-only">Ofertas</dt>
+                <dd><strong className="font-bold">{loading ? '…' : displayOffers.length}</strong> ofertas</dd>
+              </div>
+              <div className="rounded-full bg-white/10 px-2.5 py-1 md:px-3 md:py-1.5">
+                <dt className="sr-only">Supermercados</dt>
+                <dd><strong className="font-bold">{loading ? '…' : marketCount}</strong> {marketCount === 1 ? 'supermercado' : 'supermercados'}</dd>
+              </div>
+              {updatedLabel ? (
+                <div className="rounded-full bg-white/10 px-2.5 py-1 md:px-3 md:py-1.5">
+                  <dt className="sr-only">Atualização</dt>
+                  <dd>Atualizado em {updatedLabel}</dd>
+                </div>
+              ) : null}
+            </dl>
+          </div>
+        </section>
+
+        <section aria-label="Filtros" className="mt-5">
+          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0">
+            {['', ...categories].map((item) => {
+              const active = category === item;
+              return (
+                <button
+                  key={item || 'todas'}
+                  type="button"
+                  onClick={() => setCategory(item)}
+                  aria-pressed={active}
+                  className={`flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm font-medium transition ${
+                    active
+                      ? 'border-brand bg-brand text-white shadow-sm'
+                      : 'border-slate-200 bg-white text-slate-700 hover:border-brand-sage'
+                  }`}
+                >
+                  <span aria-hidden>{item ? categoryIcon(item) : '✨'}</span>
+                  {item || 'Todas'}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="mt-3 grid grid-cols-2 gap-2 md:flex md:items-center">
+            <label className="md:w-56">
+              <span className="sr-only">Cidade</span>
+              <select
+                className={selectClass}
+                value={city}
+                onChange={(e) => {
+                  setCity(e.target.value);
+                  setSupermarket('');
+                }}
+              >
+                <option value="">Todas as cidades</option>
+                {regions.map((region) => (
+                  <option key={`${region.city}-${region.state}`} value={region.city}>
+                    {region.city}/{region.state}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <label className="md:w-56">
+              <span className="sr-only">Supermercado</span>
+              <select className={selectClass} value={supermarket} onChange={(e) => setSupermarket(e.target.value)}>
+                <option value="">Todos os mercados</option>
+                {supermarketOptions.map((market) => (
+                  <option key={supermarketMenuKey(market.name)} value={market.name}>
+                    {market.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            {hasFilters ? (
+              <button
+                type="button"
+                onClick={clearFilters}
+                className="col-span-2 justify-self-start rounded-full px-1 py-1 text-sm font-semibold text-brand underline-offset-4 hover:underline md:col-span-1"
+              >
+                Limpar filtros
+              </button>
+            ) : null}
           </div>
         </section>
 
         {flyers.length > 0 ? (
-          <section className="mb-10">
-            <div className="mb-4">
-              <h2 className="text-2xl font-black text-slate-950">
-                Encartes da semana
-              </h2>
-
-              <p className="mt-1 text-sm text-slate-500">
-                {city
-                  ? `Encartes disponíveis para ${city}.`
-                  : 'Selecione uma cidade para ver encartes locais.'}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap gap-3">
+          <section className="mt-6">
+            <h2 className="text-lg font-bold text-slate-900">Encartes da semana</h2>
+            <div className="-mx-4 mt-3 flex gap-3 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:px-0">
               {flyers.map((flyer) => (
                 <a
                   key={flyer.id}
                   href={flyer.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="group flex min-w-[280px] items-center justify-between rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm transition hover:border-emerald-300 hover:shadow-md"
+                  className="flex min-w-[240px] shrink-0 items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 transition hover:border-brand-sage hover:shadow-sm"
                 >
                   <div>
-                    <p className="text-sm font-black text-slate-950">
-                      {flyer.supermarketName}
-                    </p>
-
+                    <p className="text-sm font-bold text-slate-900">{flyer.supermarketName}</p>
                     <p className="text-xs text-slate-500">
                       {flyer.city}/{flyer.state}
+                      {flyer.validUntil ? ` · até ${new Date(flyer.validUntil).toLocaleDateString('pt-BR')}` : ''}
                     </p>
                   </div>
-
-                  <div className="flex items-center gap-3">
-                    {flyer.validUntil ? (
-                      <p className="text-xs text-slate-400">
-                        até{' '}
-                        {new Date(flyer.validUntil).toLocaleDateString(
-                          'pt-BR'
-                        )}
-                      </p>
-                    ) : null}
-
-                    <div className="rounded-xl bg-emerald-50 px-3 py-2 text-xs font-black text-emerald-800 transition group-hover:bg-emerald-100">
-                      Ver encarte
-                    </div>
-                  </div>
+                  <span className="rounded-full bg-brand-mist px-3 py-1.5 text-xs font-semibold text-brand">Abrir</span>
                 </a>
               ))}
             </div>
           </section>
         ) : null}
 
-        <div className="mb-6 flex items-center justify-between gap-4">
+        <div className="mb-4 mt-6 flex items-end justify-between gap-3 md:mt-7">
           <div>
-            <h2 className="text-3xl font-black text-slate-950">
-              Melhores ofertas
+            <h2 className="text-lg font-bold text-slate-900 md:text-2xl">
+              {category ? `${categoryIcon(category)} ${category}` : 'Ofertas em destaque'}
             </h2>
-
-            <p className="mt-1 text-sm text-slate-500">
-              Atualizações automáticas dos supermercados monitorados.
+            <p className="mt-0.5 text-sm text-slate-500">
+              {loading
+                ? 'Carregando ofertas…'
+                : `${displayOffers.length} ${displayOffers.length === 1 ? 'oferta' : 'ofertas'}${search ? ` para “${search}”` : ''}${city ? ` em ${city}` : ''}`}
             </p>
           </div>
 
-          {!loading ? (
-            <div className="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-black text-emerald-950 shadow-sm">
-              {displayOffers.length} produtos encontrados
-            </div>
-          ) : null}
+          <label className="shrink-0">
+            <span className="sr-only">Ordenar por</span>
+            <select
+              className={`${selectClass} h-10 w-auto`}
+              value={sort}
+              onChange={(e) => setSort(e.target.value as typeof sort)}
+            >
+              <option value="price">Menor preço</option>
+              <option value="ending">Termina antes</option>
+              <option value="name">Nome A–Z</option>
+            </select>
+          </label>
         </div>
 
-        {!loading && hiddenDuplicateOffers > 0 ? (
-          <p className="-mt-4 mb-6 text-sm font-medium text-slate-500">
-            {hiddenDuplicateOffers} preços do mesmo produto foram agrupados.
-          </p>
-        ) : null}
-
-        {offerSource !== 'api' && staticGeneratedAt ? (
-          <p className="-mt-4 mb-6 text-sm font-medium text-slate-500">
-            Encartes locais incluídos na lista. Atualizado em{' '}
-            {new Date(staticGeneratedAt).toLocaleString('pt-BR')}.
-          </p>
-        ) : null}
-
         {loading ? (
-          <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {Array.from({ length: 6 }).map((_, index) => (
-              <div
-                key={index}
-                className="h-64 animate-pulse rounded-3xl bg-white shadow-sm"
-              />
+          <section className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4 xl:grid-cols-5">
+            {Array.from({ length: 10 }).map((_, index) => (
+              <div key={index} className="h-56 animate-pulse rounded-2xl border border-slate-200/70 bg-white" />
             ))}
           </section>
         ) : null}
 
         {!loading && displayOffers.length > 0 ? (
-          <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <section className="grid grid-cols-2 gap-3 pt-2 md:grid-cols-3 md:gap-4 lg:grid-cols-4 xl:grid-cols-5">
             {displayOffers.map((offer) => (
               <OfferCard
                 key={offer.id}
                 offer={offer}
-                highlight={offer.id === displayOffers[0]?.id}
+                highlight={offer.id === cheapestId && displayOffers.length > 1}
                 onCompare={handleCompare}
               />
             ))}
@@ -489,104 +497,100 @@ export default function HomePage() {
         ) : null}
 
         {!loading && !displayOffers.length ? (
-          <div className="rounded-[28px] border border-dashed border-emerald-200 bg-white p-14 text-center shadow-sm">
-            <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-emerald-50 text-4xl">
-              ?
-            </div>
-
-            <h3 className="mt-6 text-2xl font-bold text-slate-950">
-              Nenhuma oferta encontrada
-            </h3>
-
-            <p className="mx-auto mt-3 max-w-md text-slate-500">
-              Tente alterar os filtros ou buscar outro produto para encontrar
-              novas promoções.
+          <div className="rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center">
+            <p aria-hidden className="text-4xl">🔎</p>
+            <h3 className="mt-4 text-xl font-bold text-slate-900">Nenhuma oferta encontrada</h3>
+            <p className="mx-auto mt-2 max-w-md text-sm text-slate-500">
+              Tente outro termo de busca ou remova algum filtro.
             </p>
-
-            <button
-              onClick={clearFilters}
-              className="mt-8 rounded-2xl bg-emerald-950 px-6 py-4 font-bold text-white transition hover:bg-emerald-800"
-            >
-              Limpar filtros
-            </button>
+            {hasFilters ? (
+              <button
+                type="button"
+                onClick={clearFilters}
+                className="mt-6 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-dark"
+              >
+                Limpar filtros
+              </button>
+            ) : null}
           </div>
         ) : null}
+
+        <footer className="mt-12 border-t border-slate-200 py-8 text-center text-xs text-slate-500">
+          Preços conforme os encartes divulgados por cada supermercado. Confira a validade e as condições na loja.
+        </footer>
       </div>
 
       {compareOffer ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 p-4">
-          <div className="max-h-[90vh] w-full max-w-2xl overflow-auto rounded-3xl bg-white p-6 shadow-2xl">
-            <div className="flex items-start justify-between">
+        <div
+          className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/50 sm:items-center sm:p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="compare-title"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
+              setCompareOffer(null);
+              setCompareResults([]);
+            }
+          }}
+        >
+          <div className="max-h-[85vh] w-full max-w-xl overflow-auto rounded-t-3xl bg-white p-5 shadow-2xl sm:rounded-3xl sm:p-6">
+            <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-sm font-semibold text-emerald-700">
-                  Comparando produto
-                </p>
-
-                <h3 className="mt-1 text-2xl font-black text-slate-950">
+                <p className="text-xs font-semibold uppercase tracking-wide text-brand-sage">Comparar preços</p>
+                <h3 id="compare-title" className="mt-1 text-lg font-bold text-slate-900">
                   {compareOffer.product.name}
                 </h3>
               </div>
-
               <button
+                type="button"
                 onClick={() => {
                   setCompareOffer(null);
                   setCompareResults([]);
                 }}
-                className="rounded-xl border border-slate-200 px-3 py-2 text-sm font-bold hover:bg-emerald-50"
+                aria-label="Fechar"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100"
               >
-                Fechar
+                <svg aria-hidden viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8">
+                  <path d="m5 5 10 10M15 5 5 15" strokeLinecap="round" />
+                </svg>
               </button>
             </div>
 
             {compareLoading ? (
-              <div className="py-10 text-center text-slate-500">
-                Buscando preços...
-              </div>
+              <div className="py-10 text-center text-sm text-slate-500">Buscando preços…</div>
             ) : (
-              <div className="mt-6 space-y-3">
-                {compareResults.map((item, index) => (
-                  <div
-                    key={item.id}
-                    className={`
-                      flex items-center justify-between gap-4 rounded-2xl border p-4
-                      ${
-                        index === 0
-                          ? 'border-emerald-500 bg-emerald-50'
-                          : 'border-slate-200'
-                      }
-                    `}
-                  >
-                    <div>
-                      <p className="font-bold text-slate-950">
-                        {item.supermarket.name}
-                      </p>
-
-                      <p className="mt-1 max-w-sm text-sm font-semibold text-slate-700">
-                        {item.product.name}
-                      </p>
-
-                      <p className="text-sm text-slate-500">
-                        {item.supermarket.city}/{item.supermarket.state}
-                      </p>
-                    </div>
-
-                    <div className="text-right">
-                      <p className="text-2xl font-black text-emerald-800">
-                        {Number(item.price).toLocaleString('pt-BR', {
-                          style: 'currency',
-                          currency: 'BRL'
-                        })}
-                      </p>
-
-                      {index === 0 ? (
-                        <p className="text-xs font-bold text-emerald-700">
-                          Melhor preço
+              <>
+                <ul className="mt-5 space-y-2">
+                  {compareResults.map((item, index) => (
+                    <li
+                      key={item.id}
+                      className={`flex items-center justify-between gap-4 rounded-2xl border p-4 ${
+                        index === 0 ? 'border-brand-orange/50 bg-orange-50/60' : 'border-slate-200'
+                      }`}
+                    >
+                      <div className="min-w-0">
+                        <p className="font-bold text-slate-900">{item.supermarket.name}</p>
+                        <p className="text-sm text-slate-500">
+                          {item.supermarket.city}/{item.supermarket.state}
                         </p>
-                      ) : null}
-                    </div>
-                  </div>
-                ))}
-              </div>
+                      </div>
+                      <div className="text-right">
+                        <p className="text-xl font-extrabold text-brand">
+                          {Number(item.price).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+                        </p>
+                        {index === 0 && compareResults.length > 1 ? (
+                          <p className="text-xs font-semibold text-brand-orange-dark">Menor preço</p>
+                        ) : null}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+                {compareResults.length <= 1 ? (
+                  <p className="mt-4 text-sm text-slate-500">
+                    Por enquanto só encontramos esta oferta em um supermercado.
+                  </p>
+                ) : null}
+              </>
             )}
           </div>
         </div>

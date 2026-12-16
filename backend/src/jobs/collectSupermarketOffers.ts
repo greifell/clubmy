@@ -68,14 +68,37 @@ export async function collectSupermarketOffers(options: { includeRemote?: boolea
     .slice(0, maxSources);
 
   const parsedOffers: ParsedOffer[] = [];
+  const seenContent = new Set<string>();
+  const refreshedSources = new Set<string>();
+  const refreshedSupermarkets = new Set<string>();
+  const skipped: { sourceUrl: string; reason: string }[] = [];
 
   for (const source of sources) {
     await logOfferCollector('processing catalog source', source);
 
     const extracted = await extractCatalog(source);
+
+    // O mesmo PDF pode chegar por mais de um caminho (site + pasta manual, link repetido).
+    if (extracted.contentHash) {
+      if (seenContent.has(extracted.contentHash)) {
+        skipped.push({ sourceUrl: source.sourceUrl, reason: 'duplicate content' });
+        await logOfferCollector('duplicate catalog content skipped', { sourceUrl: source.sourceUrl });
+        continue;
+      }
+      seenContent.add(extracted.contentHash);
+    }
+
+    if (extracted.imageOnly && !extracted.text.trim()) {
+      skipped.push({ sourceUrl: source.sourceUrl, reason: 'image-only pdf (needs OCR/AI)' });
+    }
+
     const offers = parseOffersFromCatalog(extracted);
 
     parsedOffers.push(...offers);
+    if (offers.length > 0) {
+      refreshedSources.add(source.sourceUrl);
+      refreshedSupermarkets.add(source.supermarketName);
+    }
 
     await logOfferCollector('catalog source processed', {
       sourceUrl: source.sourceUrl,
@@ -85,7 +108,7 @@ export async function collectSupermarketOffers(options: { includeRemote?: boolea
     });
   }
 
-  const output = await saveOffersFile(parsedOffers);
+  const output = await saveOffersFile(parsedOffers, refreshedSources);
 
   await logOfferCollector('offer collection finished', {
     sources: sources.length,
@@ -96,12 +119,17 @@ export async function collectSupermarketOffers(options: { includeRemote?: boolea
   return {
     sources: sources.length,
     extracted: parsedOffers.length,
-    saved: output.total
+    saved: output.total,
+    refreshedSupermarkets: Array.from(refreshedSupermarkets),
+    skipped
   };
 }
 
 function sourcePriority(source: CatalogSource) {
-  if (source.localPath) return 0;
+  // Site primeiro: assim o PDF baixado do site fica com a URL pública como origem,
+  // e uma cópia idêntica na pasta manual é descartada pelo hash do conteúdo.
+  if (source.type === 'pdf' && !source.localPath) return 0;
+  if (source.localPath) return 1;
   if (source.type === 'pdf') return 1;
   if (source.type === 'flipsnack') return 2;
   if (source.type === 'image') return 3;

@@ -125,8 +125,26 @@ function cleanStaticProductName(value: string) {
   return normalized;
 }
 
+const GENERIC_CATEGORIES = new Set(['ofertas', 'supermercado', 'oferta']);
+
+// Encartes não trazem categoria; inferimos pelo nome para permitir filtrar por seção.
+const CATEGORY_RULES: [string, RegExp][] = [
+  ['Bebidas', /\b(cerveja|chopp|refrigerante|refri|suco|agua mineral|agua de coco|energetico|vinho|espumante|sidra|vodka|gin|whisky|bitter|cachaca|bebida adocada|ice|cha gelado|isotonico)\b/],
+  ['Higiene e Beleza', /\b(sabonete|shampoo|condicionador|creme dental|escova dental|desodorante|absorvente|fralda|papel higienico|hidratante|aparelho de barbear)\b/],
+  ['Limpeza', /\b(sabao|detergente|amaciante|agua sanitaria|alvejante|desinfetante|saponaceo|limpador|esponja|lava roupas|multiuso|vanish|radium)\b/],
+  ['Frios e Laticínios', /\b(queijo|requeijao|iogurte|bebida lactea|leite|manteiga|margarina|creme de leite|nata|presunto|mortadela|salame|fiambre|lanche fatiado|apresuntado)\b/],
+  ['Carnes', /\b(carne|frango|bovin|suin|linguica|hamburguer|bacon|bacalhau|peixe|camarao|file|costela|picanha|empanado|salsicha|lombo)\b/],
+  ['Padaria e Biscoitos', /\b(pao|bisnaguinha|biscoito|bolacha|cookie|wafer|panettone|bolo|torrada|rosca|club social)\b/],
+  ['Hortifruti', /\b(banana|maca|laranja|tomate|batata|cebola|alface|cenoura|limao|abacaxi|mamao|uva|melancia)\b/],
+  ['Mercearia', /\b(arroz|feijao|acucar|cafe|oleo|azeite|farinha|massa|macarrao|fettuccine|tempero|extrato|molho|vinagre|doce|adocante|aveia|granola|cappuccino|achocolatado|sal|milho|ervilha|atum|sardinha|maionese|ketchup)\b/]
+];
+
 function inferCategory(item: VtexOffer) {
-  return item.categories.at(-1) ?? 'Ofertas';
+  const declared = item.categories.at(-1);
+  if (declared && !GENERIC_CATEGORIES.has(normalizeText(declared))) return declared;
+
+  const name = normalizeText(`${item.productName} ${item.description}`);
+  return CATEGORY_RULES.find(([, pattern]) => pattern.test(name))?.[0] ?? 'Outros';
 }
 
 function vtexToOffer(item: VtexOffer, index: number): Offer {

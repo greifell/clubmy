@@ -110,7 +110,7 @@ function saoPauloTimestamp(date = new Date()) {
   return `${local.toISOString().slice(0, 19)}-03:00`;
 }
 
-export async function saveOffersFile(newParsedOffers: ParsedOffer[], refreshedSupermarkets: Set<string>) {
+export async function saveOffersFile(newParsedOffers: ParsedOffer[], refreshedSources: Set<string>) {
   await mkdir(dataDir, { recursive: true });
   await mkdir(frontendDataDir, { recursive: true });
   await mkdir(archiveDir, { recursive: true });
@@ -124,12 +124,11 @@ export async function saveOffersFile(newParsedOffers: ParsedOffer[], refreshedSu
     .map(sanitizeVtexOffer)
     .filter((offer): offer is VtexOffer => Boolean(offer));
 
-  // Mercados com encarte lido nesta execução têm as ofertas substituídas por completo;
-  // os demais mantêm as anteriores (se a coleta falhou), até vencerem.
-  const kept = existingOffers.filter(
-    (offer) => !refreshedSupermarkets.has(offer.supermarketName) && !isStaleUndated(offer)
-  );
-  const replaced = existingOffers.filter((offer) => refreshedSupermarkets.has(offer.supermarketName));
+  // Cada encarte (fonte) lido nesta execução tem as ofertas substituídas por completo.
+  // Ofertas de fontes que falharam ou não foram lidas agora ficam até vencerem, para que
+  // uma falha parcial (ex.: um dos PDFs do mercado fora do ar) não apague ofertas válidas.
+  const kept = existingOffers.filter((offer) => !refreshedSources.has(offer.sourceUrl) && !isStaleUndated(offer));
+  const replaced = existingOffers.filter((offer) => refreshedSources.has(offer.sourceUrl));
 
   const allOffers = dedupeVtex([...kept, ...newOffers]);
   const replacedExpired = replaced.filter((offer) => isExpired(offer) || offer.status === 'expired');

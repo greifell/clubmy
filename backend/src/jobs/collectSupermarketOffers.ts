@@ -69,6 +69,7 @@ export async function collectSupermarketOffers(options: { includeRemote?: boolea
 
   const parsedOffers: ParsedOffer[] = [];
   const seenContent = new Set<string>();
+  const refreshedSources = new Set<string>();
   const refreshedSupermarkets = new Set<string>();
   const skipped: { sourceUrl: string; reason: string }[] = [];
 
@@ -94,7 +95,10 @@ export async function collectSupermarketOffers(options: { includeRemote?: boolea
     const offers = parseOffersFromCatalog(extracted);
 
     parsedOffers.push(...offers);
-    if (offers.length > 0) refreshedSupermarkets.add(source.supermarketName);
+    if (offers.length > 0) {
+      refreshedSources.add(source.sourceUrl);
+      refreshedSupermarkets.add(source.supermarketName);
+    }
 
     await logOfferCollector('catalog source processed', {
       sourceUrl: source.sourceUrl,
@@ -104,7 +108,7 @@ export async function collectSupermarketOffers(options: { includeRemote?: boolea
     });
   }
 
-  const output = await saveOffersFile(parsedOffers, refreshedSupermarkets);
+  const output = await saveOffersFile(parsedOffers, refreshedSources);
 
   await logOfferCollector('offer collection finished', {
     sources: sources.length,

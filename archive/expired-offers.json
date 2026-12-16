@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T21:13:05-03:00",
+  "generatedAt": "2026-12-15T22:23:39-03:00",
   "total": 338,
   "items": [
     {
@@ -24,7 +24,7 @@
       "rawText": "74,97\nkg\nA cada 100g pague:\nR$",
       "confidenceScore": 0.91,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "560f48f7927248d9",
@@ -140,7 +140,7 @@
       "rawText": "2,29\nÁGUA DA PEDRA COM\nGÁS SABORES 1,5L",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "fb7adeefa3089c23",
@@ -164,7 +164,7 @@
       "rawText": "3,99\nÁGUA DA PEDRA\nSABORIZADA 350ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "47016a6149d564ac",
@@ -211,7 +211,7 @@
       "rawText": "7,99\nÁGUA DE COCO\nMAIS COCO 1L",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "e74e82ff7e1e5921",
@@ -350,7 +350,7 @@
       "rawText": "2,99\nÁGUA MINERAL DA\nPEDRA SEM GÁS 5L",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "2dab1c985c2a8495",
@@ -397,7 +397,7 @@
       "rawText": "0,85\nÁGUA MINERAL VALLE AZUL\nCOM OU SEM GÁS 510ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "4bd0f44868da3dea",
@@ -444,7 +444,7 @@
       "rawText": "3,19\nÁGUA TÔNICA\nSCHWEPPES LATA 350ML\nÁGUA DA PEDRA COM\nGÁS SABORES 500ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "4486569f1bf077fc",
@@ -514,7 +514,7 @@
       "rawText": "12,99\nAGUARDENTE VELHO\nBARREIRO 910ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "a68f0d4aef05ca04",
@@ -561,7 +561,7 @@
       "rawText": "8,49\nALIMENTO DE SOJA\nADES ORIGINAL 1L",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "4840ce23ebf4a766",
@@ -815,7 +815,7 @@
       "rawText": "6,19\nBEATS\nLATA 269ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "a6b0f9b4e56a75ce",
@@ -862,7 +862,7 @@
       "rawText": "7,59\nBEATS LONG\nNECK 269ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "f3cb41786df84e35",
@@ -886,7 +886,7 @@
       "rawText": "6,99\nBEBIDA ADOÇADA MAC\nFRUIT LARANJA 1,5L",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "8d3688baac0b9fb5",
@@ -933,7 +933,7 @@
       "rawText": "14,99\nBEBIDA ADOÇADA MAC\nFRUIT LARANJA 2,8L",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "7408040030a024f3",
@@ -1003,7 +1003,7 @@
       "rawText": "5,99\nBEBIDA ADOÇADA\nMAGUARY 1L",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "be776707bfe3249f",
@@ -1050,7 +1050,7 @@
       "rawText": "1,99\nBEBIDA ADOÇADA\nMAGUARY 200ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "1f4d76ffd5b1d40c",
@@ -1074,7 +1074,7 @@
       "rawText": "3,99\nBEBIDA ICE\nROSKOFF 275ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "4fa4a81108f47bc7",
@@ -1098,7 +1098,7 @@
       "rawText": "2,59\nBEBIDA\nKAPO 200ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "435e1c97f01e68fe",
@@ -1145,7 +1145,7 @@
       "rawText": "1,59\nBEBIDA LÁCTEA\nCHOCOLEITE 200ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "c71d17cffe635a90",
@@ -1261,7 +1261,7 @@
       "rawText": "49,99\nBITTER\nCAMPARI 998ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "81d98f05f1fa957a",
@@ -1377,7 +1377,7 @@
       "rawText": "5,99\nCERVEJA AMSTEL\nDESCARTÁVEL 600ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "89e2ac1cf31a3ea3",
@@ -1447,7 +1447,7 @@
       "rawText": "3,19\nCERVEJA AMSTEL\nLATA 350ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "4ba5d4767ecf307c",
@@ -1494,7 +1494,7 @@
       "rawText": "10,99\nCERVEJA BADEN\nBADEN 600ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "be26c33f210645d5",
@@ -1518,7 +1518,7 @@
       "rawText": "3 ,39\nCERVEJA BRAHMA\nLATA 350ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "8addb6726214b433",
@@ -1542,7 +1542,7 @@
       "rawText": "39 ,96\nCERVEJA BRAHMA LATA\n350ML CAIXA 12UN\nR$",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "81cfc475ea6f42c3",
@@ -1589,7 +1589,7 @@
       "rawText": "5 ,39\nCERVEJA BRAHMA\nMALZBIER 350ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "f923eb0287b7ec64",
@@ -1636,7 +1636,7 @@
       "rawText": "2 ,68\nCERVEJA BRAHMA\nRETORNÁVEL 300ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "eb271c177888310e",
@@ -1683,7 +1683,7 @@
       "rawText": "3,59\nCERVEJA BRAHMA\nZERO ÁLCOOL 350ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "2c9fa857d75dcbb3",
@@ -1845,7 +1845,7 @@
       "rawText": "7 ,39\nCERVEJA CORONA\nEXTRA L. N. 330ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "886f08599ecaaa0f",
@@ -1938,7 +1938,7 @@
       "rawText": "4,89\nCERVEJA HEINEKEN\nLATA 350ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "77d0ab8e92d9edb4",
@@ -2031,7 +2031,7 @@
       "rawText": "5,88\nCERVEJA HEINEKEN\nLONG NECK 330ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "4f74937ef2836643",
@@ -2101,7 +2101,7 @@
       "rawText": "5,79\nCERVEJA HEINEKEN ULTIMATE\nSEM GLÚTEN LATA 350ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "3ebce6fb2ad99fd2",
@@ -2194,7 +2194,7 @@
       "rawText": "2 ,79\nCERVEJA KAISER\nLATA 350ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "f431d4ae1e9ea835",
@@ -2218,7 +2218,7 @@
       "rawText": "3,99\nCERVEJA LOHN BIER\nPILSEN CRICIÚMA 355ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "42a94805d27477c9",
@@ -2242,7 +2242,7 @@
       "rawText": "5,99\nCERVEJA LOHN BIER\nPILSEN PURO MALTE 600ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "550acddfa584a7e9",
@@ -2358,7 +2358,7 @@
       "rawText": "6 ,19\nCERVEJA MICHELOB\nULTRA L. N.330ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "fc2fb9c2033a5215",
@@ -2428,7 +2428,7 @@
       "rawText": "51,36\nCERVEJA ORIGINAL LATA\n350ML CAIXA 12UN\nR$",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "8fcdfe24015d1fa8",
@@ -2475,7 +2475,7 @@
       "rawText": "7,99\nCERVEJA ORIGINAL\nRETORNÁVEL 600ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "dbca36c0eff05ffc",
@@ -2499,7 +2499,7 @@
       "rawText": "4,79\nCERVEJA POLAR\nLATA 473ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "f8884a009c55e987",
@@ -2523,7 +2523,7 @@
       "rawText": "6,39\nCERVEJA PRAYA\nSEM GLÚTEN 330ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "b43bea2da7c271fa",
@@ -2547,7 +2547,7 @@
       "rawText": "2 ,28\nCERVEJA PROIBIDA\nLATA 350ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "f75f0a1e16560045",
@@ -2617,7 +2617,7 @@
       "rawText": "2,69\nCERVEJA SCHIN\nLATA 350ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "8bb3878f1c9f5df4",
@@ -2664,7 +2664,7 @@
       "rawText": "3,59\nCERVEJA SKOL\nPILSEN LATA 350ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "6199cf59498c45e5",
@@ -2711,7 +2711,7 @@
       "rawText": "4 ,99\nCERVEJA SOL PREMIUM\nLONG NECK 330ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "2515e5d84385ad3e",
@@ -2804,7 +2804,7 @@
       "rawText": "4,79\nCERVEJA SPATEN\nPURO MALTE 350ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "e3d2b064b6a4d93c",
@@ -2828,7 +2828,7 @@
       "rawText": "5 ,79\nCERVEJA STELLA\nARTOIS GOLD 350ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "23fe67d3ecda9deb",
@@ -2852,7 +2852,7 @@
       "rawText": "7,39\nCERVEJA STELLA ARTOIS\nGOLD L. N. 330ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "96614a2b528787be",
@@ -2899,7 +2899,7 @@
       "rawText": "6,59\nCERVEJA STELLA\nARTOIS L. N. 330ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "0cdd5ffc7512311f",
@@ -3084,7 +3084,7 @@
       "rawText": "7,99\nCHOPP LOHN BIER\nPILSEN PET 1L",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "2c0fe6a398f745c2",
@@ -3154,7 +3154,7 @@
       "rawText": "6,99\nCHOPP LOHN BIER\nPREMIUM LAGER PET 1L",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "331f9ac726b42d85",
@@ -3201,7 +3201,7 @@
       "rawText": "10,99\nCHOPP LOHN BIER\nULTRA PET 1L",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "4ba146231908bd68",
@@ -3271,7 +3271,7 @@
       "rawText": "3,99\nCOCA-COLA\nLATA 350ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "8ce9a3a29a80b553",
@@ -3295,7 +3295,7 @@
       "rawText": "8,99\nCOCA-COLA ORIGINAL\nOU SEM AÇÚCAR 1,5L",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "a76a3de6a9b267e5",
@@ -3319,7 +3319,7 @@
       "rawText": "10,99\nCOCA-COLA ORIGINAL\nOU SEM AÇÚCAR 2L",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "8045af89ab764037",
@@ -3389,7 +3389,7 @@
       "rawText": "3,59\nCOCA-COLA VIDRO\nDESCARTÁVEL 250ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "e7119feb7178c894",
@@ -3643,7 +3643,7 @@
       "rawText": "10,99\nEnergético\nBaly 1L",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "727de1a288353951",
@@ -3667,7 +3667,7 @@
       "rawText": "5,99\nEnergético\nBaly 250ml",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "86a518b89ba0fa59",
@@ -3760,7 +3760,7 @@
       "rawText": "7,99\nEnergético\nBaly 2L",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "533d40ec392613df",
@@ -3830,7 +3830,7 @@
       "rawText": "6,99\nEnergético\nBaly 473ml",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "3f22447fb835462c",
@@ -3946,7 +3946,7 @@
       "rawText": "8,99\nENERGÉTICO\nRED BULL 250ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "ab92f6c8ade50c35",
@@ -4131,7 +4131,7 @@
       "rawText": "36,90\nESPUMANTE AURORA\nBRUT 750ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "6253f9c7aedc09b6",
@@ -4155,7 +4155,7 @@
       "rawText": "55,00\nESPUMANTE CASA\nPERINI 750ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "96c91a52314eeb29",
@@ -4202,7 +4202,7 @@
       "rawText": "20,99\nESPUMANTE GARIBALDI\nPRIMÍCIAS 660ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "8e107e1717e361dc",
@@ -4318,7 +4318,7 @@
       "rawText": "99,99\nGIN BOMBAY\nSAPPHIRE 750ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "fb990529ead47062",
@@ -4342,7 +4342,7 @@
       "rawText": "3,99\nGin Intencion\n473ml",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "3f2141540d005b4e",
@@ -4412,7 +4412,7 @@
       "rawText": "3,69\nGin Intencion\n900ml",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "e5cd76c15f309235",
@@ -4574,7 +4574,7 @@
       "rawText": "9 ,39\nGUARANÁ\nANTARCTICA 2L",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "b9dd3c1cddf6d996",
@@ -4851,7 +4851,7 @@
       "rawText": "17,69\nKIT COCA-COLA +\nSPRITE ZERO 2L",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "5b2cb73005ed6651",
@@ -4944,7 +4944,7 @@
       "rawText": "165,00\nLICOR 43\nCHOCOLATE 700ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "994a44fb6fe44726",
@@ -4991,7 +4991,7 @@
       "rawText": "69,99\nLICOR DON CREAM\nDOCE DE LEITE 750ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "38b6a4a16b349bcb",
@@ -5107,7 +5107,7 @@
       "rawText": "3,33\nNesta\nembalagem\na unidade sai por",
       "confidenceScore": 0.83,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "387ba44be02f6efd",
@@ -5131,7 +5131,7 @@
       "rawText": "4,28\nNesta\nembalagem\na unidade sai por",
       "confidenceScore": 0.83,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "76863de8f585717d",
@@ -5569,7 +5569,7 @@
       "rawText": "1,39\nREFRIGERANTE ÁGUA\nDA SERRA 200ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "c4b05f8bcccc7888",
@@ -5662,7 +5662,7 @@
       "rawText": "5 ,99\nREFRIGERANTE\nÁGUA DA SERRA 2L",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "571074cd60f6c680",
@@ -5824,7 +5824,7 @@
       "rawText": "3,59\nREFRIGERANTE FANTA\nOU SPRITE LATA 350ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "f59ce228213419df",
@@ -5848,7 +5848,7 @@
       "rawText": "7 ,99\nREFRIGERANTE\nFANTA SABORES 2L",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "c96fb58a19898158",
@@ -6056,7 +6056,7 @@
       "rawText": "6,29\nREFRIGERANTE\nGUARANÁ KUAT 2L",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "3d1636d2c6b40edd",
@@ -6149,7 +6149,7 @@
       "rawText": "7 ,99\nREFRIGERANTE\nPEPSI 2L",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "789af15bad2524ee",
@@ -6288,7 +6288,7 @@
       "rawText": "3,29\nREFRIGERANTE SODA\nOU SUKITA LATA 350ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "1ff8b4722140988a",
@@ -6427,7 +6427,7 @@
       "rawText": "42,90\nRUM BACARDI CARTA\nBLANCA 980ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "ea4d9bd6d2ba7325",
@@ -6543,7 +6543,7 @@
       "rawText": "3,79\nSPRITE LEMON FRESH\nSEM AÇÚCAR 510ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "1db1120732aa5841",
@@ -6567,7 +6567,7 @@
       "rawText": "19,99\nSPUNCH CERESER BOB ESPONJA\nMORANGO 660ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "e27085b7e7182d3e",
@@ -6614,7 +6614,7 @@
       "rawText": "4,99\nSUCO DAFRUTA ADOÇADO\nMARACUJÁ 1L",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "3484db1a8ac7f4a8",
@@ -6868,7 +6868,7 @@
       "rawText": "39,99\nTEQUILA TEQUILERO\nREPOSADO 750ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "e125d6046fe670d4",
@@ -6892,7 +6892,7 @@
       "rawText": "26,90\nVINHO\nACQUASANTIERA 1L",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "85f91471827877b8",
@@ -7077,7 +7077,7 @@
       "rawText": "42,90\nVINHO ARGENTINO TRIVENTO\nRESERVADO 750ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "7e40a177f164a1a6",
@@ -7193,7 +7193,7 @@
       "rawText": "20,99\nVINHO CHILENO\nCONCHA Y TORO 750ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "1d9faf6737de0b08",
@@ -7263,7 +7263,7 @@
       "rawText": "10,99\nVINHO DOM\nBOSCO 750ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "2928d8d4b33a2423",
@@ -7333,7 +7333,7 @@
       "rawText": "42,90\nVINHO ESPERANTO TINTO\nPRIMITIVO DI PUGLIA 750ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "9dfeb3413bd22c16",
@@ -7495,7 +7495,7 @@
       "rawText": "36,90\nVINHO PORTUGUÊS\nQUINTA DA ESPIGA 750ML\nQUEIJO TIPO EMMENTAL\nDELLA VITA KG",
       "confidenceScore": 0.88,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "8f85445b51304408",
@@ -7565,7 +7565,7 @@
       "rawText": "14,99\nVodka Intencion\n473ml",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "d88cee789e0baeb7",
@@ -7635,7 +7635,7 @@
       "rawText": "17,99\nVodka Intencion\n900ml",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "81bf0210dc557a48",
@@ -7705,7 +7705,7 @@
       "rawText": "18,99\nVODKA\nNATASHA 900ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "8e3767efc70716b0",
@@ -7752,7 +7752,7 @@
       "rawText": "69,99\nWHISKY\nBALLANTINE'S 1L",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "8d7be7493c498148",
@@ -7822,7 +7822,7 @@
       "rawText": "23,99\nWHISKY CHANCELER\nTRAD. OU MAÇÃ VERDE 1L",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     },
     {
       "productId": "c68c63b026f454b9",
@@ -7869,7 +7869,7 @@
       "rawText": "59,99\nWHISKY WHITE\nHORSE 1L",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-16T00:13:02.906Z"
+      "capturedAt": "2026-12-16T01:23:36.197Z"
     }
   ]
 }

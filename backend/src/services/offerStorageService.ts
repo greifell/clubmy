@@ -127,8 +127,11 @@ export async function saveOffersFile(newParsedOffers: ParsedOffer[], refreshedSo
   // Cada encarte (fonte) lido nesta execução tem as ofertas substituídas por completo.
   // Ofertas de fontes que falharam ou não foram lidas agora ficam até vencerem, para que
   // uma falha parcial (ex.: um dos PDFs do mercado fora do ar) não apague ofertas válidas.
+  // Casa pelo endereço do PDF ou pelo endereço fixo do encarte: o mesmo PDF pode ser lido
+  // direto (e a página do Flipsnack pulada como conteúdo repetido) ou pela página.
   const fromRefreshedSource = (offer: VtexOffer) =>
-    refreshedSources.has(offer.catalogSourceUrl ?? offer.sourceUrl);
+    refreshedSources.has(offer.sourceUrl) ||
+    (offer.catalogSourceUrl !== undefined && refreshedSources.has(offer.catalogSourceUrl));
   const kept = existingOffers.filter((offer) => !fromRefreshedSource(offer) && !isStaleUndated(offer));
   const replaced = existingOffers.filter(fromRefreshedSource);
 

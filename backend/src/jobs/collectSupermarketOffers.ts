@@ -96,7 +96,11 @@ export async function collectSupermarketOffers(options: { includeRemote?: boolea
 
     parsedOffers.push(...offers);
     if (offers.length > 0) {
+      // As ofertas guardam o endereço do encarte de onde saíram. Num Flipsnack com PDF
+      // interno, esse endereço é o do PDF, não o da página; registramos os dois para que
+      // as ofertas antigas desse encarte sejam de fato substituídas.
       refreshedSources.add(source.sourceUrl);
+      for (const offer of offers) refreshedSources.add(offer.sourceUrl);
       refreshedSupermarkets.add(source.supermarketName);
     }
 

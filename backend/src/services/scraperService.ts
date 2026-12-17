@@ -35,7 +35,8 @@ type KochSearchHit = {
   } | null;
 };
 
-const SEARCH_TERMS = [
+// Termos que o robô pesquisa em todos os mercados (inclusive Koch).
+const CORE_SEARCH_TERMS = [
   'arroz',
   'feijao',
   'leite',
@@ -48,6 +49,83 @@ const SEARCH_TERMS = [
   'refrigerante',
   'frango',
   'carne'
+];
+
+// Termos extras pesquisados só nos mercados VTEX (Bistek, Angeloni, Giassi).
+// O Koch fica só com os termos principais porque já recusa parte das buscas (HTTP 403).
+const EXTRA_SEARCH_TERMS = [
+  'chocolate',
+  'bombom',
+  'biscoito',
+  'bolacha',
+  'acucar',
+  'oleo',
+  'azeite',
+  'margarina',
+  'manteiga',
+  'queijo',
+  'presunto',
+  'iogurte',
+  'requeijao',
+  'macarrao',
+  'molho de tomate',
+  'farinha',
+  'achocolatado',
+  'ovos',
+  'pao',
+  'leite condensado',
+  'creme de leite',
+  'atum',
+  'sardinha',
+  'maionese',
+  'linguica',
+  'salsicha',
+  'suco',
+  'agua mineral',
+  'vinho',
+  'sabonete',
+  'shampoo',
+  'creme dental',
+  'desodorante',
+  'papel higienico',
+  'fralda',
+  'agua sanitaria',
+  'desinfetante'
+];
+
+const VTEX_SEARCH_TERMS = [...CORE_SEARCH_TERMS, ...EXTRA_SEARCH_TERMS];
+const VTEX_RESULTS_PER_TERM = 21;
+
+export type VtexMarketConfig = {
+  name: string;
+  city: string;
+  state: string;
+  baseUrl: string;
+  source: string;
+};
+
+export const VTEX_MARKETS: VtexMarketConfig[] = [
+  {
+    name: 'Bistek',
+    city: 'Criciúma',
+    state: 'SC',
+    baseUrl: 'https://www.bistek.com.br',
+    source: 'bistek-vtex-api'
+  },
+  {
+    name: 'Angeloni',
+    city: 'Criciúma',
+    state: 'SC',
+    baseUrl: 'https://www.angeloni.com.br/super',
+    source: 'angeloni-vtex-api'
+  },
+  {
+    name: 'Giassi',
+    city: 'Criciúma',
+    state: 'SC',
+    baseUrl: 'https://www.giassi.com.br',
+    source: 'giassi-vtex-api'
+  }
 ];
 
 const ONE_DAY_MS = 1000 * 60 * 60 * 24;
@@ -73,44 +151,70 @@ const browserHeaders = {
     'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36'
 };
 
-function detectCategory(name: string): NormalizedOfferInput['category'] {
-  const text = name.toLowerCase();
+export function detectCategory(name: string): NormalizedOfferInput['category'] {
+  const text = name
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+  const has = (...words: string[]) => words.some((word) => text.includes(word));
 
+  // Higiene e limpeza vêm antes para "sabonete de leite" não virar alimento.
   if (
-    text.includes('arroz') ||
-    text.includes('feijao') ||
-    text.includes('feijão') ||
-    text.includes('macarrao') ||
-    text.includes('macarrão') ||
-    text.includes('oleo') ||
-    text.includes('óleo')
-  ) {
-    return 'ALIMENTOS';
-  }
-
-  if (
-    text.includes('detergente') ||
-    text.includes('sabao') ||
-    text.includes('sabão') ||
-    text.includes('amaciante')
-  ) {
-    return 'LIMPEZA';
-  }
-
-  if (
-    text.includes('shampoo') ||
-    text.includes('condicionador') ||
-    text.includes('sabonete')
+    has(
+      'shampoo',
+      'condicionador',
+      'sabonete',
+      'creme dental',
+      'escova dental',
+      'desodorante',
+      'papel higienico',
+      'fralda',
+      'absorvente'
+    )
   ) {
     return 'HIGIENE';
   }
 
-  if (
-    text.includes('refrigerante') ||
-    text.includes('suco') ||
-    text.includes('cerveja')
-  ) {
+  if (has('detergente', 'sabao', 'amaciante', 'agua sanitaria', 'desinfetante', 'alvejante')) {
+    return 'LIMPEZA';
+  }
+
+  if (has('refrigerante', 'suco', 'cerveja', 'agua mineral', 'vinho')) {
     return 'BEBIDAS';
+  }
+
+  if (
+    has(
+      'arroz',
+      'feijao',
+      'macarrao',
+      'oleo',
+      'azeite',
+      'acucar',
+      'farinha',
+      'chocolate',
+      'bombom',
+      'biscoito',
+      'bolacha',
+      'margarina',
+      'manteiga',
+      'queijo',
+      'presunto',
+      'iogurte',
+      'requeijao',
+      'molho de tomate',
+      'achocolatado',
+      'ovos',
+      'leite condensado',
+      'creme de leite',
+      'atum',
+      'sardinha',
+      'maionese',
+      'linguica',
+      'salsicha'
+    )
+  ) {
+    return 'ALIMENTOS';
   }
 
   return 'OUTROS';
@@ -145,104 +249,84 @@ function dedupeOffers(offers: NormalizedOfferInput[]) {
   return Array.from(uniqueMap.values());
 }
 
-async function scrapeBistekApi(): Promise<NormalizedOfferInput[]> {
-  console.log('Buscando ofertas Bistek via API VTEX...');
+type VtexTermOptions = {
+  limit?: number;
+  timeoutMs?: number;
+};
 
-  const allOffers: NormalizedOfferInput[] = [];
+// Pesquisa um termo no catálogo público VTEX de um mercado.
+// Usado pelo robô (lista fixa) e pela busca na hora (termo digitado no site).
+export async function fetchVtexTerm(
+  config: VtexMarketConfig,
+  term: string,
+  options: VtexTermOptions = {}
+): Promise<NormalizedOfferInput[]> {
+  const limit = options.limit ?? VTEX_RESULTS_PER_TERM;
+  const response = await fetch(
+    `${config.baseUrl}/api/catalog_system/pub/products/search?ft=${encodeURIComponent(term)}&_from=0&_to=${limit - 1}`,
+    options.timeoutMs ? { signal: AbortSignal.timeout(options.timeoutMs) } : undefined
+  );
 
-  for (const term of SEARCH_TERMS) {
-    try {
-      const response = await fetch(
-        `https://www.bistek.com.br/api/catalog_system/pub/products/search?ft=${encodeURIComponent(term)}&_from=0&_to=20`
-      );
-
-      const products = await response.json();
-      const offers = products
-        .map((product: any) => {
-          const item = product.items?.[0];
-          const seller = item?.sellers?.[0];
-          const commercial = seller?.commertialOffer;
-
-          if (!commercial?.Price || commercial.Price <= 0) {
-            return null;
-          }
-
-          return {
-            productName: product.productName,
-            category: detectCategory(product.productName),
-            price: commercial.Price,
-            imageUrl: item?.images?.[0]?.imageUrl || null,
-            productUrl: product.link || null,
-            supermarket: {
-              name: 'Bistek',
-              city: 'Criciúma',
-              state: 'SC'
-            },
-            expiresAt: offerExpiresAt(),
-            source: 'bistek-vtex-api'
-          };
-        })
-        .filter(Boolean) as NormalizedOfferInput[];
-
-      allOffers.push(...offers);
-    } catch (error) {
-      console.error(`Bistek erro no termo ${term}`, error);
-    }
+  if (!response.ok) {
+    throw new Error(`${config.name} search request failed: ${response.status}`);
   }
 
-  return dedupeOffers(allOffers);
+  const products = await response.json();
+
+  if (!Array.isArray(products)) {
+    return [];
+  }
+
+  return products
+    .map((product: any) => {
+      const item = product.items?.[0];
+      const seller = item?.sellers?.[0];
+      const commercial = seller?.commertialOffer;
+
+      if (!commercial?.Price || commercial.Price <= 0) return null;
+
+      return {
+        productName: product.productName,
+        category: detectCategory(product.productName),
+        price: commercial.Price,
+        imageUrl: item?.images?.[0]?.imageUrl || null,
+        productUrl: product.link || null,
+        supermarket: {
+          name: config.name,
+          city: config.city,
+          state: config.state
+        },
+        expiresAt: offerExpiresAt(),
+        source: config.source
+      };
+    })
+    .filter(Boolean) as NormalizedOfferInput[];
 }
 
-async function scrapeVtexMarket(config: {
-  name: string;
-  city: string;
-  state: string;
-  baseUrl: string;
-  source: string;
-}): Promise<NormalizedOfferInput[]> {
+async function scrapeVtexMarket(config: VtexMarketConfig): Promise<NormalizedOfferInput[]> {
   console.log(`Buscando ofertas ${config.name} via API VTEX...`);
 
   const allOffers: NormalizedOfferInput[] = [];
 
-  for (const term of SEARCH_TERMS) {
+  for (const term of VTEX_SEARCH_TERMS) {
     try {
-      const response = await fetch(
-        `${config.baseUrl}/api/catalog_system/pub/products/search?ft=${encodeURIComponent(term)}&_from=0&_to=20`
-      );
-
-      const products = await response.json();
-      const offers = products
-        .map((product: any) => {
-          const item = product.items?.[0];
-          const seller = item?.sellers?.[0];
-          const commercial = seller?.commertialOffer;
-
-          if (!commercial?.Price || commercial.Price <= 0) return null;
-
-          return {
-            productName: product.productName,
-            category: detectCategory(product.productName),
-            price: commercial.Price,
-            imageUrl: item?.images?.[0]?.imageUrl || null,
-            productUrl: product.link || null,
-            supermarket: {
-              name: config.name,
-              city: config.city,
-              state: config.state
-            },
-            expiresAt: offerExpiresAt(),
-            source: config.source
-          };
-        })
-        .filter(Boolean) as NormalizedOfferInput[];
-
-      allOffers.push(...offers);
+      allOffers.push(...(await fetchVtexTerm(config, term)));
     } catch (error) {
       console.error(`${config.name} erro no termo ${term}`, error);
     }
   }
 
   return dedupeOffers(allOffers);
+}
+
+function vtexMarket(name: string) {
+  const config = VTEX_MARKETS.find((market) => market.name === name);
+
+  if (!config) {
+    throw new Error(`Mercado VTEX não configurado: ${name}`);
+  }
+
+  return config;
 }
 
 async function fetchKochStores(): Promise<KochStore[]> {
@@ -340,7 +424,7 @@ function kochHitToOffer(hit: KochSearchHit, city: string, storeId: string): Norm
 async function fetchKochPromotionsForStore(store: KochStore, city: string): Promise<NormalizedOfferInput[]> {
   const allOffers: NormalizedOfferInput[] = [];
 
-  for (const term of SEARCH_TERMS) {
+  for (const term of CORE_SEARCH_TERMS) {
     try {
       const params = new URLSearchParams({
         search: term,
@@ -410,24 +494,16 @@ async function scrapeKochApi(): Promise<NormalizedOfferInput[]> {
   return dedupeOffers(allOffers);
 }
 
+async function scrapeBistekApi(): Promise<NormalizedOfferInput[]> {
+  return scrapeVtexMarket(vtexMarket('Bistek'));
+}
+
 async function scrapeAngeloniApi(): Promise<NormalizedOfferInput[]> {
-  return scrapeVtexMarket({
-    name: 'Angeloni',
-    city: 'Criciúma',
-    state: 'SC',
-    baseUrl: 'https://www.angeloni.com.br/super',
-    source: 'angeloni-vtex-api'
-  });
+  return scrapeVtexMarket(vtexMarket('Angeloni'));
 }
 
 async function scrapeGiassiApi(): Promise<NormalizedOfferInput[]> {
-  return scrapeVtexMarket({
-    name: 'Giassi',
-    city: 'Criciúma',
-    state: 'SC',
-    baseUrl: 'https://www.giassi.com.br',
-    source: 'giassi-vtex-api'
-  });
+  return scrapeVtexMarket(vtexMarket('Giassi'));
 }
 
 export async function scrapeSupermarketOffers(): Promise<NormalizedOfferInput[]> {

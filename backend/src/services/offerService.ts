@@ -2,6 +2,7 @@ import { Prisma } from '@prisma/client';
 
 import { prisma } from '../lib/prisma.js';
 import { redis } from '../lib/redis.js';
+import { searchMarketsLive, searchWords } from './liveSearchService.js';
 import { inferCategory, normalizeName } from './normalizer.js';
 import type { NormalizedOfferInput, OfferFilters } from '../types/offers.js';
 
@@ -108,12 +109,16 @@ export async function listOffers(filters: OfferFilters) {
     if (cached) return JSON.parse(cached);
   }
 
+  // Cada palavra do termo precisa aparecer no nome, em qualquer ordem:
+  // "sonho valsa" também encontra "Bombom Sonho de Valsa".
   const productWhere: Prisma.ProductWhereInput = {
     category: filters.category,
-    normalized: filters.search
-      ? {
-          contains: normalizeName(filters.search)
-        }
+    AND: filters.search
+      ? searchWords(filters.search).map((word) => ({
+          normalized: {
+            contains: word
+          }
+        }))
       : undefined
   };
 
@@ -167,11 +172,111 @@ export async function listOffers(filters: OfferFilters) {
       : offer
   );
 
+  const liveOffers = filters.search ? await findLiveOffers(filters, localizedOffers) : [];
+  const allOffers = [...localizedOffers, ...liveOffers];
+
   if (redis?.isOpen) {
-    await redis.setEx(key, CACHE_TTL_SECONDS, JSON.stringify(localizedOffers));
+    await redis.setEx(key, CACHE_TTL_SECONDS, JSON.stringify(allOffers));
   }
 
-  return localizedOffers;
+  return allOffers;
+}
+
+type OfferWithRelations = Prisma.OfferGetPayload<{
+  include: { product: true; supermarket: true };
+}>;
+
+function liveOfferId(key: string) {
+  let hash = 0;
+
+  for (const char of key) {
+    hash = (hash * 31 + char.charCodeAt(0)) | 0;
+  }
+
+  // Negativo para nunca colidir com os ids do banco.
+  return -Math.abs(hash || 1);
+}
+
+function liveOfferMatchesFilters(offer: NormalizedOfferInput, filters: OfferFilters) {
+  if (filters.supermarket && offer.supermarket.name !== filters.supermarket) return false;
+  if (filters.category && offer.category !== filters.category) return false;
+
+  if (filters.city) {
+    const sameCity = normalizeCity(offer.supermarket.city) === normalizeCity(filters.city);
+    const angeloniCovers =
+      offer.supermarket.name === 'Angeloni' && isAngeloniCoverageCity(filters.city);
+
+    if (!sameCity && !angeloniCovers) return false;
+  }
+
+  return true;
+}
+
+// Produtos achados na hora nos sites dos mercados, no mesmo formato das ofertas do banco.
+// Os que já existem no banco (mesmo mercado e mesmo nome) ficam de fora.
+async function findLiveOffers(
+  filters: OfferFilters,
+  dbOffers: OfferWithRelations[]
+): Promise<OfferWithRelations[]> {
+  let found: NormalizedOfferInput[] = [];
+
+  try {
+    found = await searchMarketsLive(filters.search ?? '');
+  } catch (error) {
+    console.warn('Busca na hora indisponível; seguindo só com o banco.', error);
+    return [];
+  }
+
+  const seen = new Set(
+    dbOffers.map((offer) => `${offer.supermarket.name}|${offer.product.normalized}`)
+  );
+  const now = new Date();
+  const liveOffers: OfferWithRelations[] = [];
+
+  for (const offer of found) {
+    if (!liveOfferMatchesFilters(offer, filters)) continue;
+
+    const normalized = normalizeName(offer.productName);
+    const key = `${offer.supermarket.name}|${normalized}`;
+
+    if (seen.has(key)) continue;
+    seen.add(key);
+
+    const city =
+      filters.city && offer.supermarket.name === 'Angeloni' ? filters.city : offer.supermarket.city;
+    const id = liveOfferId(key);
+
+    liveOffers.push({
+      id,
+      productId: id,
+      supermarketId: 0,
+      price: new Prisma.Decimal(offer.price.toFixed(2)),
+      imageUrl: offer.imageUrl ?? null,
+      productUrl: offer.productUrl ?? null,
+      source: offer.source ?? null,
+      expiresAt: offer.expiresAt ?? null,
+      createdAt: now,
+      updatedAt: now,
+      product: {
+        id,
+        name: offer.productName,
+        normalized,
+        category: offer.category,
+        createdAt: now,
+        updatedAt: now
+      },
+      supermarket: {
+        id: 0,
+        name: offer.supermarket.name,
+        city,
+        state: offer.supermarket.state,
+        createdAt: now,
+        updatedAt: now
+      }
+    });
+  }
+
+  return liveOffers;
 }
 
 export async function compareProduct(name: string) {
@@ -198,11 +303,21 @@ export async function compareProduct(name: string) {
 }
 
 export async function upsertOffers(inputs: NormalizedOfferInput[]) {
+  // Com a lista de termos maior o robô grava bem mais ofertas;
+  // guardar os mercados já vistos e pular atualizações iguais deixa cada oferta mais rápida.
+  const supermarketCache = new Map<string, { id: number }>();
+
   for (const input of inputs) {
     const normalized = normalizeName(input.productName);
     const category = input.category ?? inferCategory(input.productName);
+    const supermarketKey = [
+      input.supermarket.name,
+      input.supermarket.city,
+      input.supermarket.state
+    ].join('|');
 
     const supermarket =
+      supermarketCache.get(supermarketKey) ??
       (await prisma.supermarket.findFirst({
         where: {
           name: input.supermarket.name,
@@ -218,6 +333,8 @@ export async function upsertOffers(inputs: NormalizedOfferInput[]) {
         }
       }));
 
+    supermarketCache.set(supermarketKey, supermarket);
+
     const existingProduct = await prisma.product.findFirst({
       where: {
       normalized
@@ -225,7 +342,9 @@ export async function upsertOffers(inputs: NormalizedOfferInput[]) {
     });
 
     const product = existingProduct
-      ? await prisma.product.update({
+      ? existingProduct.name === input.productName && existingProduct.category === category
+        ? existingProduct
+        : await prisma.product.update({
         where: {
         id: existingProduct.id
         },

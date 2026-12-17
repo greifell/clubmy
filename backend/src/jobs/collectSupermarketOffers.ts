@@ -92,11 +92,19 @@ export async function collectSupermarketOffers(options: { includeRemote?: boolea
       skipped.push({ sourceUrl: source.sourceUrl, reason: 'image-only pdf (needs OCR/AI)' });
     }
 
-    const offers = parseOffersFromCatalog(extracted);
+    // Num Flipsnack com PDF interno, a oferta sai com o endereço do PDF, que pode mudar
+    // de uma semana para outra. Guardamos também o endereço do encarte como foi descoberto
+    // (a página do Flipsnack), que não muda, para identificar a fonte entre execuções.
+    const offers = parseOffersFromCatalog(extracted).map((offer) => ({
+      ...offer,
+      catalogSourceUrl: source.sourceUrl
+    }));
 
     parsedOffers.push(...offers);
     if (offers.length > 0) {
       refreshedSources.add(source.sourceUrl);
+      // Ofertas gravadas antes do campo catalogSourceUrl só têm o endereço do PDF.
+      for (const offer of offers) refreshedSources.add(offer.sourceUrl);
       refreshedSupermarkets.add(source.supermarketName);
     }
 

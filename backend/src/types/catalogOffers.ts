@@ -32,6 +32,8 @@ export type ParsedOffer = {
   supermarketName: string;
   sourceName: string;
   sourceUrl: string;
+  /** Endereço do encarte como foi descoberto (ex.: a página do Flipsnack), estável entre execuções. */
+  catalogSourceUrl?: string;
   city: string | null;
   productDescription: string;
   brand: string | null;
@@ -63,6 +65,8 @@ export type VtexOffer = {
   validFrom: string | null;
   validUntil: string | null;
   sourceUrl: string;
+  /** Endereço do encarte como foi descoberto (ex.: a página do Flipsnack), estável entre execuções. */
+  catalogSourceUrl?: string;
   imageUrl: string | null;
   categories: string[];
   rawText: string;

@@ -1,8 +1,10 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 
+import { AdSlot } from '@/components/AdSlot';
 import { OfferCard, categoryIcon, daysUntil } from '@/components/OfferCard';
+import { SiteFooter } from '@/components/SiteFooter';
 import {
   api,
   fetchCategories,
@@ -11,6 +13,7 @@ import {
   fetchSupermarkets,
   type Offer
 } from '@/lib/api';
+import { ADSENSE_SLOTS } from '@/lib/site';
 
 type Region = {
   city: string;
@@ -485,13 +488,19 @@ export default function HomePage() {
 
         {!loading && displayOffers.length > 0 ? (
           <section className="grid grid-cols-2 gap-3 pt-2 md:grid-cols-3 md:gap-4 lg:grid-cols-4 xl:grid-cols-5">
-            {displayOffers.map((offer) => (
-              <OfferCard
-                key={offer.id}
-                offer={offer}
-                highlight={offer.id === cheapestId && displayOffers.length > 1}
-                onCompare={handleCompare}
-              />
+            {displayOffers.map((offer, index) => (
+              <Fragment key={offer.id}>
+                {index > 0 && index % 10 === 0 && ADSENSE_SLOTS.inFeed ? (
+                  <div className="col-span-full">
+                    <AdSlot key={`ad-${index}-${city}-${category}-${supermarket}-${search}`} slot={ADSENSE_SLOTS.inFeed} className="my-2" />
+                  </div>
+                ) : null}
+                <OfferCard
+                  offer={offer}
+                  highlight={offer.id === cheapestId && displayOffers.length > 1}
+                  onCompare={handleCompare}
+                />
+              </Fragment>
             ))}
           </section>
         ) : null}
@@ -515,9 +524,9 @@ export default function HomePage() {
           </div>
         ) : null}
 
-        <footer className="mt-12 border-t border-slate-200 py-8 text-center text-xs text-slate-500">
-          Preços conforme os encartes divulgados por cada supermercado. Confira a validade e as condições na loja.
-        </footer>
+        <AdSlot slot={ADSENSE_SLOTS.footer} />
+
+        <SiteFooter />
       </div>
 
       {compareOffer ? (

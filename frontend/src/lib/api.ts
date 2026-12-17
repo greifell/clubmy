@@ -9,6 +9,8 @@ export type Offer = {
   price: string;
   imageUrl?: string;
   productUrl?: string;
+  /** productId do JSON estático; usado pela rota /ir/[id] para registrar cliques. */
+  sourceId?: string;
   createdAt: string;
   expiresAt?: string;
   product: {
@@ -92,11 +94,11 @@ const ANGELONI_COVERAGE_CITIES = new Set(
   ].map(normalizeText)
 );
 
-function isAngeloniAvailableInCity(city: string) {
+export function isAngeloniAvailableInCity(city: string) {
   return ANGELONI_COVERAGE_CITIES.has(normalizeText(city));
 }
 
-function normalizeText(value: string) {
+export function normalizeText(value: string) {
   return value
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
@@ -147,7 +149,7 @@ function inferCategory(item: VtexOffer) {
   return CATEGORY_RULES.find(([, pattern]) => pattern.test(name))?.[0] ?? 'Outros';
 }
 
-function vtexToOffer(item: VtexOffer, index: number): Offer {
+export function vtexToOffer(item: VtexOffer, index: number): Offer {
   const productName =
     cleanStaticProductName(item.productName) ||
     cleanStaticProductName(item.description) ||
@@ -158,6 +160,7 @@ function vtexToOffer(item: VtexOffer, index: number): Offer {
     price: String(item.price),
     imageUrl: item.imageUrl ?? undefined,
     productUrl: item.sourceUrl,
+    sourceId: item.productId,
     createdAt: item.validFrom ?? new Date().toISOString(),
     expiresAt: item.validUntil ?? undefined,
     product: {
@@ -172,7 +175,7 @@ function vtexToOffer(item: VtexOffer, index: number): Offer {
   };
 }
 
-function applyStaticFilters(offers: Offer[], filters: OfferFilters) {
+export function applyStaticFilters(offers: Offer[], filters: OfferFilters) {
   const search = normalizeText(filters.search ?? '');
 
   return offers.filter((offer) => {

@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-17T18:45:30-03:00",
-  "total": 338,
+  "generatedAt": "2026-12-18T12:34:58-03:00",
+  "total": 385,
   "items": [
     {
       "productId": "78ada7ddfe865e06",
@@ -50,6 +50,56 @@
       "status": "active"
     },
     {
+      "productId": "a4ffc6dfd10b93f3",
+      "productName": "ABSORVENTE MILI NOTURNO SUAVE COM ABAS 16UN",
+      "brand": "ABAS",
+      "description": "ABSORVENTE MILI NOTURNO SUAVE COM ABAS 16UN",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 8.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "8,99\nABSORVENTE MILI NOTURNO\nSUAVE COM ABAS 16UN",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
+    },
+    {
+      "productId": "7c7083b135644288",
+      "productName": "AÇÚCAR REFINADO CARAVELAS 5KG",
+      "brand": "CARAVELAS",
+      "description": "AÇÚCAR REFINADO CARAVELAS 5KG",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 18.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "18 ,99\nAÇÚCAR REFINADO\nCARAVELAS 5KG",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
+    },
+    {
       "productId": "d7590feba210583c",
       "productName": "ADES SABORES 1L 5 of 8 -- Baly Kids 220ml",
       "brand": "Kids",
@@ -71,6 +121,31 @@
       "rawText": "Baly\nKids 220ml\n3,99\nIsotônico\nHidrate 500ml",
       "confidenceScore": 0.96,
       "status": "active"
+    },
+    {
+      "productId": "4708e95d409eec6d",
+      "productName": "ADOÇANTE LÍQUIDO ZERO CAL 100ML",
+      "brand": "CAL",
+      "description": "ADOÇANTE LÍQUIDO ZERO CAL 100ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 7.98,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "7 ,98\nADOÇANTE LÍQUIDO\nZERO CAL 100ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
     },
     {
       "productId": "edf9282b66dd200e",
@@ -237,6 +312,31 @@
       "status": "active"
     },
     {
+      "productId": "a9af3eae3c6dbe05",
+      "productName": "ÁGUA DE COCO SOCOCO 200ML",
+      "brand": "SOCOCO",
+      "description": "ÁGUA DE COCO SOCOCO 200ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 2.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "2,99\nÁGUA DE COCO\nSOCOCO 200ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
+    },
+    {
       "productId": "f90056219f34b95a",
       "productName": "ÁGUA MINERAL COM GÁS VALLE AZUL 510ML CERVEJA AMSTEL DESCARTÁVEL 600ML",
       "brand": "DESCARTÁVEL",
@@ -400,6 +500,31 @@
       "capturedAt": "2026-12-17T15:35:53.677Z"
     },
     {
+      "productId": "5b955272c9a88161",
+      "productName": "ÁGUA MINERAL VALLE AZUL COM OU SEM GÁS 510ML",
+      "brand": "GÁS",
+      "description": "ÁGUA MINERAL VALLE AZUL COM OU SEM GÁS 510ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 0.95,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "0,95\nÁGUA MINERAL VALLE\nAZUL COM OU SEM\nGÁS 510ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
+    },
+    {
       "productId": "4bd0f44868da3dea",
       "productName": "ÁGUA MINERAL VALLE AZUL COM OU SEM GÁS 510ML ÁGUA MINERAL FLORESTA 5L",
       "brand": "FLORESTA",
@@ -421,6 +546,31 @@
       "rawText": "ÁGUA MINERAL\nFLORESTA 5L\n4,48\nREFRIGERANTE\nXBET 2L",
       "confidenceScore": 0.96,
       "status": "expired"
+    },
+    {
+      "productId": "6e5ac4a4f4970479",
+      "productName": "ÁGUA SANITÁRIA GIRANDO SOL 5L",
+      "brand": "SOL",
+      "description": "ÁGUA SANITÁRIA GIRANDO SOL 5L",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 12.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "12,99\nÁGUA SANITÁRIA\nGIRANDO SOL 5L",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
     },
     {
       "productId": "2555a50d35b6694a",
@@ -610,6 +760,56 @@
       "status": "active"
     },
     {
+      "productId": "0e6885690113ccd8",
+      "productName": "ALVEJANTE VANISH PODER O2 REFIL 240G",
+      "brand": "REFIL",
+      "description": "ALVEJANTE VANISH PODER O2 REFIL 240G",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 10.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "10,99\nALVEJANTE VANISH\nPODER O2 REFIL 240G",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
+    },
+    {
+      "productId": "ca5382cd4d58e679",
+      "productName": "AMACIANTE GIRANDO SOL 2L",
+      "brand": "SOL",
+      "description": "AMACIANTE GIRANDO SOL 2L",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 7.29,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "7,29\nAMACIANTE\nGIRANDO SOL 2L",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
+    },
+    {
       "productId": "81a6e54d840c150f",
       "productName": "APERITIVO APEROL 750ML AGUARDENTE VELHO BARREIRO 910ML",
       "brand": "BARREIRO",
@@ -677,6 +877,31 @@
       "rawText": "SMIRNOFF ICE\nLONG NECK 275ML\n15,99\nCOMBO\nMANSÃO MAROMBA 1L",
       "confidenceScore": 0.96,
       "status": "active"
+    },
+    {
+      "productId": "a3aae0ef1b8a2bfd",
+      "productName": "AVEIA EM FLOCOS NATURALE 170G",
+      "brand": "NATURALE",
+      "description": "AVEIA EM FLOCOS NATURALE 170G",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 2.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "2,99\nAVEIA EM FLOCOS\nNATURALE 170G",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
     },
     {
       "productId": "ccd9d9f23dee6db6",
@@ -1148,6 +1373,31 @@
       "capturedAt": "2026-12-17T15:35:53.677Z"
     },
     {
+      "productId": "de79ab6689c54b80",
+      "productName": "BEBIDA LÁCTEA COLÔNIA HOLANDESA 200ML",
+      "brand": "HOLANDESA",
+      "description": "BEBIDA LÁCTEA COLÔNIA HOLANDESA 200ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 0.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "0,99\nBEBIDA LÁCTEA COLÔNIA\nHOLANDESA 200ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
+    },
+    {
       "productId": "c71d17cffe635a90",
       "productName": "BEBIDA LÁCTEA PIRAKIDS 200ML REFRIGERANTE ÁGUA DA SERRA 200ML",
       "brand": "SERRA",
@@ -1192,6 +1442,56 @@
       "rawText": "Proibido a venda de bebidas alcoólicas para menores de 18 anos. Beba com moderação.\nOFERTAS VÁLIDAS DE SEXTA A DOMINGO (30/10 A 01/11/2026)\n6,29\nREFRIGERANTE SODA\nLIMONADA 2L",
       "confidenceScore": 0.96,
       "status": "expired"
+    },
+    {
+      "productId": "9519227e2a2b6460",
+      "productName": "BEBIDA LÁCTEA TIROL 480G",
+      "brand": "TIROL",
+      "description": "BEBIDA LÁCTEA TIROL 480G",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 3.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "3,99\nBEBIDA LÁCTEA\nTIROL 480G",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
+    },
+    {
+      "productId": "c697a42dcc13b134",
+      "productName": "BEBIDA LÁCTEA VENEZA OU VENECCIA SAQUINHO 900G",
+      "brand": "SAQUINHO",
+      "description": "BEBIDA LÁCTEA VENEZA OU VENECCIA SAQUINHO 900G",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 3.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "3,99\nBEBIDA LÁCTEA VENEZA OU\nVENECCIA SAQUINHO 900G",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
     },
     {
       "productId": "495ab25fb09be2cc",
@@ -1240,6 +1540,81 @@
       "status": "active"
     },
     {
+      "productId": "b861f94cd1999a2e",
+      "productName": "BEBIDA VEGETAL NAVEIA ORIGINAL AVEIA 1L",
+      "brand": "AVEIA",
+      "description": "BEBIDA VEGETAL NAVEIA ORIGINAL AVEIA 1L",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 15.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "15,99\nBEBIDA VEGETAL NAVEIA\nORIGINAL AVEIA 1L",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
+    },
+    {
+      "productId": "2c53bf53078d928e",
+      "productName": "BISCOITO CLUB SOCIAL 141G",
+      "brand": "SOCIAL",
+      "description": "BISCOITO CLUB SOCIAL 141G",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 4.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "4 ,99\nBISCOITO CLUB\nSOCIAL 141G",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
+    },
+    {
+      "productId": "aa583f161e10315c",
+      "productName": "BISCOITO RECHEADO TRAKINAS 126G",
+      "brand": "TRAKINAS",
+      "description": "BISCOITO RECHEADO TRAKINAS 126G",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 2.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "2 ,99\nBISCOITO RECHEADO\nTRAKINAS 126G",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
+    },
+    {
       "productId": "254e49116f685d3e",
       "productName": "BITTER CAMPARI 998ML",
       "brand": "CAMPARI",
@@ -1285,6 +1660,106 @@
       "rawText": "QUEIJO PROVOLONE\nEL MAESTRO ORIGENS KG\n72,99\nkg\nA cada 100g pague:",
       "confidenceScore": 0.96,
       "status": "expired"
+    },
+    {
+      "productId": "1d464d8d5bbd5b41",
+      "productName": "CAFÉ MELITTA TRADICIONAL 500G",
+      "brand": "TRADICIONAL",
+      "description": "CAFÉ MELITTA TRADICIONAL 500G",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 25.49,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "25 ,49\nCAFÉ MELITTA\nTRADICIONAL 500G",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
+    },
+    {
+      "productId": "81e6ecb20e1463be",
+      "productName": "CAFÉ SOLÚVEL NESCAFÉ 160G",
+      "brand": "NESCAFÉ",
+      "description": "CAFÉ SOLÚVEL NESCAFÉ 160G",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 16.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "16 ,99\nCAFÉ SOLÚVEL\nNESCAFÉ 160G",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
+    },
+    {
+      "productId": "ec7b67e742108fa6",
+      "productName": "CAMARÃO DESC. COZIDO M COSTA SUL 45/80 300G",
+      "brand": "SUL",
+      "description": "CAMARÃO DESC. COZIDO M COSTA SUL 45/80 300G",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 36.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "36,99\nCAMARÃO DESC. COZIDO M\nCOSTA SUL 45/80 300G",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
+    },
+    {
+      "productId": "49e81c079470a21e",
+      "productName": "CAPPUCCINO MELITTA 200G",
+      "brand": "MELITTA",
+      "description": "CAPPUCCINO MELITTA 200G",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 10.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "10 ,99\nCAPPUCCINO\nMELITTA 200G",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
     },
     {
       "productId": "27b66e00b2384fbc",
@@ -2243,6 +2718,31 @@
       "confidenceScore": 0.96,
       "status": "expired",
       "capturedAt": "2026-12-17T15:35:53.677Z"
+    },
+    {
+      "productId": "bb3feebaed7fa11a",
+      "productName": "CERVEJA LOHN BIER PREMIUM LAGER 600ML",
+      "brand": "LAGER",
+      "description": "CERVEJA LOHN BIER PREMIUM LAGER 600ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 4.79,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "4,79\nCERVEJA LOHN\nBIER PREMIUM\nLAGER 600ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
     },
     {
       "productId": "550acddfa584a7e9",
@@ -3484,6 +3984,31 @@
       "status": "active"
     },
     {
+      "productId": "e98f9b3c3b490755",
+      "productName": "COOKIE JASMINE INTEGRAL 120G",
+      "brand": "INTEGRAL",
+      "description": "COOKIE JASMINE INTEGRAL 120G",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 9.89,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "9,89\nCOOKIE JASMINE\nINTEGRAL 120G",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
+    },
+    {
       "productId": "a786d3dcbff45f86",
       "productName": "COQUETEL COROTE 500ML COMBO MANSÃO MAROMBA 1L",
       "brand": "MAROMBA",
@@ -3528,6 +4053,106 @@
       "rawText": "REFRIGERANTE\nFRUKI 200ML\n1,29\nREFRIGERANTE FRUKI LAB\nGUARANÁ 350ML",
       "confidenceScore": 0.96,
       "status": "active"
+    },
+    {
+      "productId": "0dbf447911bff36c",
+      "productName": "CREME DE LEITE NATA BLOEMER 300G",
+      "brand": "BLOEMER",
+      "description": "CREME DE LEITE NATA BLOEMER 300G",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 6.49,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "6,49\nCREME DE LEITE\nNATA BLOEMER 300G",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
+    },
+    {
+      "productId": "ef8d0e65b1692b02",
+      "productName": "CREME DENTAL COLGATE LUMINOUS WHITE 70G",
+      "brand": "WHITE",
+      "description": "CREME DENTAL COLGATE LUMINOUS WHITE 70G",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 9.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "9,99\nCREME DENTAL COLGATE\nLUMINOUS WHITE 70G",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
+    },
+    {
+      "productId": "c1c903d7d2c920dd",
+      "productName": "DOCE DE FRUTA NÉCTAR 350G",
+      "brand": "NÉCTAR",
+      "description": "DOCE DE FRUTA NÉCTAR 350G",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 5.79,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "5 ,79\nDOCE DE FRUTA\nNÉCTAR 350G",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
+    },
+    {
+      "productId": "bfaed2998af673e3",
+      "productName": "DOCE DE LEITE NÉCTAR ZERO LACTOSE 350G",
+      "brand": "LACTOSE",
+      "description": "DOCE DE LEITE NÉCTAR ZERO LACTOSE 350G",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 8.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "8,99\nDOCE DE LEITE NÉCTAR\nZERO LACTOSE 350G",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
     },
     {
       "productId": "e548efb48c0dd8c2",
@@ -3902,6 +4527,31 @@
       "status": "expired"
     },
     {
+      "productId": "6d630779360360ce",
+      "productName": "ENERGÉTICO BALY LATA 473ML",
+      "brand": "LATA",
+      "description": "ENERGÉTICO BALY LATA 473ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 4.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "4,99\nENERGÉTICO\nBALY LATA 473ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
+    },
+    {
       "productId": "f9b01b83377ce0c2",
       "productName": "ENERGÉTICO MONSTER 473ML REFRIGERANTE FANTA / SPRITE 2L",
       "brand": "SPRITE",
@@ -4181,6 +4831,31 @@
       "status": "active"
     },
     {
+      "productId": "fbce7bc20c00576d",
+      "productName": "ESPUMANTE GARIBALDI MOSCATO ZERO ÁLCOOL 750ML",
+      "brand": "ÁLCOOL",
+      "description": "ESPUMANTE GARIBALDI MOSCATO ZERO ÁLCOOL 750ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 24.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "24,99\nESPUMANTE\nGARIBALDI MOSCATO\nZERO ÁLCOOL 750ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
+    },
+    {
       "productId": "3e6b0b76a04ae31a",
       "productName": "ESPUMANTE GARIBALDI PRIMÍCIAS 660ML",
       "brand": "PRIMÍCIAS",
@@ -4203,6 +4878,31 @@
       "confidenceScore": 0.96,
       "status": "expired",
       "capturedAt": "2026-12-17T15:35:53.677Z"
+    },
+    {
+      "productId": "1a7328eb0fce90a5",
+      "productName": "EXTRATO DE TOMATE OLÉ COPO 260G",
+      "brand": "COPO",
+      "description": "EXTRATO DE TOMATE OLÉ COPO 260G",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 3.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "3 ,99\nEXTRATO DE TOMATE\nOLÉ COPO 260G",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
     },
     {
       "productId": "8e107e1717e361dc",
@@ -4249,6 +4949,31 @@
       "rawText": "embalagem\na unidade sai por\n50,28\nCERVEJA ORIGINAL 350ML\nFARDO COM 12UN",
       "confidenceScore": 0.96,
       "status": "active"
+    },
+    {
+      "productId": "03b5e2403eb7c19f",
+      "productName": "FARINHA DE LINHAÇA KANTY DOURADA E MARROM 150G",
+      "brand": "MARROM",
+      "description": "FARINHA DE LINHAÇA KANTY DOURADA E MARROM 150G",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 4.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "4,99\nFARINHA DE LINHAÇA KANTY\nDOURADA E MARROM 150G",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
     },
     {
       "productId": "ac0c9eddaae96710",
@@ -4553,6 +5278,31 @@
       "status": "active"
     },
     {
+      "productId": "86f026dc002aeaa9",
+      "productName": "GRANOLA JASMINE INTEGRAL 250G",
+      "brand": "INTEGRAL",
+      "description": "GRANOLA JASMINE INTEGRAL 250G",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 12.79,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "12,79\nGRANOLA JASMINE\nINTEGRAL 250G",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
+    },
+    {
       "productId": "0c970720418d5b4a",
       "productName": "GUARANÁ ANTARCTICA 2L",
       "brand": "ANTARCTICA",
@@ -4854,6 +5604,31 @@
       "capturedAt": "2026-12-17T15:35:53.677Z"
     },
     {
+      "productId": "ad74be1e8a291f07",
+      "productName": "KIT NIELY GOLD SHAMPOO + CONDICIONADOR",
+      "brand": "CONDICIONADOR",
+      "description": "KIT NIELY GOLD SHAMPOO + CONDICIONADOR",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 16.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "16,99\nKIT NIELY GOLD\nSHAMPOO + CONDICIONADOR",
+      "confidenceScore": 0.88,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
+    },
+    {
       "productId": "5b2cb73005ed6651",
       "productName": "KOMBUCHA BENJAMIM 400ML CERVEJA HEINEKEN LONG NECK 330ML",
       "brand": "NECK",
@@ -4875,6 +5650,31 @@
       "rawText": "CERVEJA HEINEKEN\nLONG NECK 330ML\n5,89\nCERVEJA HEINEKEN ULTIMATE\nSEM GLÚTEN LATA 350ML",
       "confidenceScore": 0.96,
       "status": "expired"
+    },
+    {
+      "productId": "c102700499799409",
+      "productName": "LANCHE FATIADO FIAMBRE JCW 500G",
+      "brand": "JCW",
+      "description": "LANCHE FATIADO FIAMBRE JCW 500G",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 9.97,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "9,97\nLANCHE FATIADO\nFIAMBRE JCW 500G",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
     },
     {
       "productId": "526acf45777410ee",
@@ -5063,6 +5863,31 @@
       "status": "active"
     },
     {
+      "productId": "2661a2a8d4d87310",
+      "productName": "LOMBO DE BACALHAU SEM PELE E SEM ESPINHA COSTA SUL 500G",
+      "brand": "SUL",
+      "description": "LOMBO DE BACALHAU SEM PELE E SEM ESPINHA COSTA SUL 500G",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 79.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "79,99\nLOMBO DE BACALHAU\nSEM PELE E SEM\nESPINHA COSTA SUL 500G",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
+    },
+    {
       "productId": "f90c43fce7f83f1a",
       "productName": "MAÇÃ E GOIABA 5 of 8 -- Baly Kids 220ml",
       "brand": "Kids",
@@ -5084,6 +5909,56 @@
       "rawText": "Baly\nKids 220ml\n3,99\nBaly Muscle\nProtein 250ml",
       "confidenceScore": 0.96,
       "status": "expired"
+    },
+    {
+      "productId": "0af32b29a3519a94",
+      "productName": "MARGARINA BECEL ÔMEGA 6 COM SAL 500G",
+      "brand": "SAL",
+      "description": "MARGARINA BECEL ÔMEGA 6 COM SAL 500G",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 7.49,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "7,49\nMARGARINA BECEL\nÔMEGA 6 COM SAL 500G",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
+    },
+    {
+      "productId": "422bbf812584f30e",
+      "productName": "MASSA ITALIANY 500G PASTEL OU LASANHA",
+      "brand": "LASANHA",
+      "description": "MASSA ITALIANY 500G PASTEL OU LASANHA",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 7.49,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "7,49\nMASSA ITALIANY 500G\nPASTEL OU LASANHA",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
     },
     {
       "productId": "6dbb845211e20af7",
@@ -5134,6 +6009,31 @@
       "capturedAt": "2026-12-17T15:35:53.677Z"
     },
     {
+      "productId": "6b54c85a597d6522",
+      "productName": "ÓLEO DE SOJA SOYA PET 900ML",
+      "brand": "PET",
+      "description": "ÓLEO DE SOJA SOYA PET 900ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 7.69,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "7 ,69\nÓLEO DE SOJA\nSOYA PET 900ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
+    },
+    {
       "productId": "76863de8f585717d",
       "productName": "ORIGINAL / SEM AÇÚCAR 4 of 6 -- Baly Kids 220ml",
       "brand": "Kids",
@@ -5155,6 +6055,81 @@
       "rawText": "Baly\nKids 220ml\n3,99\nIsotônico\nHidrate 500ml",
       "confidenceScore": 0.96,
       "status": "active"
+    },
+    {
+      "productId": "8415ea44e4a2ee38",
+      "productName": "PANETTONE CASAREDO GOTAS DE CHOC. OU FRUTAS 400G",
+      "brand": "FRUTAS",
+      "description": "PANETTONE CASAREDO GOTAS DE CHOC. OU FRUTAS 400G",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 17.97,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "17 ,97\nPANETTONE CASAREDO\nGOTAS DE CHOC. OU\nFRUTAS 400G",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
+    },
+    {
+      "productId": "dd91580f2f458e21",
+      "productName": "PÃO DE ALHO CHEF LINO TRADICIONAL 310G",
+      "brand": "TRADICIONAL",
+      "description": "PÃO DE ALHO CHEF LINO TRADICIONAL 310G",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 9.97,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "9 ,97\nPÃO DE ALHO CHEF LINO\nTRADICIONAL 310G",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
+    },
+    {
+      "productId": "e69e83a62a2e93f8",
+      "productName": "PÃO FARIAS FORMA 500G BISNAGUINHA 300G",
+      "brand": "BISNAGUINHA",
+      "description": "PÃO FARIAS FORMA 500G BISNAGUINHA 300G",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 5.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "5 ,99\nPÃO FARIAS FORMA 500G\n/ BISNAGUINHA 300G",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
     },
     {
       "productId": "9910948e258e3c27",
@@ -5456,6 +6431,31 @@
       "status": "expired"
     },
     {
+      "productId": "a1d8aaed50206c84",
+      "productName": "QUEIJO FATIADO MUSSARELA BLOEMER 150G",
+      "brand": "BLOEMER",
+      "description": "QUEIJO FATIADO MUSSARELA BLOEMER 150G",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 5.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "5,99\nQUEIJO FATIADO\nMUSSARELA BLOEMER 150G",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
+    },
+    {
       "productId": "7236a90271ee192c",
       "productName": "REFRIGERANTE 2L GUARANÁ ANTARCTICA H2OH! 500ML",
       "brand": "ANTARCTICA",
@@ -5732,6 +6732,31 @@
       "rawText": "REFRIGERANTE\nPEPSI 1L\n4,49\nCERVEJA MICHELOB\nULTRA LATA 350ML",
       "confidenceScore": 0.96,
       "status": "active"
+    },
+    {
+      "productId": "322afc45e328c0d4",
+      "productName": "REFRIGERANTE COCA-COLA 2L",
+      "brand": "COCA-COLA",
+      "description": "REFRIGERANTE COCA-COLA 2L",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 10.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "10,99\nREFRIGERANTE\nCOCA-COLA 2L",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
     },
     {
       "productId": "6b6457db34c400f8",
@@ -6360,6 +7385,31 @@
       "status": "expired"
     },
     {
+      "productId": "2276c880b540fb33",
+      "productName": "REQUEIJÃO GRAN MESTRI 180G",
+      "brand": "MESTRI",
+      "description": "REQUEIJÃO GRAN MESTRI 180G",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 5.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "5,99\nREQUEIJÃO GRAN\nMESTRI 180G",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
+    },
+    {
       "productId": "44e2c712994eecdd",
       "productName": "RONCIER 750ML QUEIJO MONTANHES G.MESTRI CUNHA KG A 100g pague:",
       "brand": "CUNHA",
@@ -6430,6 +7480,31 @@
       "capturedAt": "2026-12-17T15:35:53.677Z"
     },
     {
+      "productId": "2474882ef087fd91",
+      "productName": "SABONETE NIVEA 85G",
+      "brand": "NIVEA",
+      "description": "SABONETE NIVEA 85G",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 2.29,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "2,29\nSABONETE\nNIVEA 85G",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
+    },
+    {
       "productId": "ea4d9bd6d2ba7325",
       "productName": "SALAME TIPO ITALIANO FATIADO SEARA 100G Proibido a venda de bebidas alcoólicas para menores de 18 anos. Beba com moderação.",
       "brand": "Beba",
@@ -6453,6 +7528,31 @@
       "status": "active"
     },
     {
+      "productId": "194d3fd22bfd3927",
+      "productName": "SAPONÁCEO RADIUM CREMOSO 450ML",
+      "brand": "CREMOSO",
+      "description": "SAPONÁCEO RADIUM CREMOSO 450ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 8.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "8,99\nSAPONÁCEO RADIUM\nCREMOSO 450ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
+    },
+    {
       "productId": "7e28b53fcd61177f",
       "productName": "SEARA 100G Proibido a venda de bebidas alcoólicas para menores de 18 anos. Beba com moderação. QUEIJO PARMESÃO GRAN MESTRI CUNHA KG",
       "brand": "CUNHA",
@@ -6474,6 +7574,31 @@
       "rawText": "QUEIJO PARMESÃO\nGRAN MESTRI CUNHA KG\n89,99\nkg\nA cada 100g pague:",
       "confidenceScore": 0.96,
       "status": "active"
+    },
+    {
+      "productId": "f3476d099cef45fa",
+      "productName": "SIDRA CELEBRATE 660ML",
+      "brand": "CELEBRATE",
+      "description": "SIDRA CELEBRATE 660ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 7.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "7,99\nSIDRA\nCELEBRATE 660ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
     },
     {
       "productId": "5c7b02516141da53",
@@ -6847,6 +7972,31 @@
       "status": "active"
     },
     {
+      "productId": "3fd0da2dbfbaf1c1",
+      "productName": "TEMPERO ARGENTINO MOLINOS COM AZEITE DE OLIVA 500ML",
+      "brand": "OLIVA",
+      "description": "TEMPERO ARGENTINO MOLINOS COM AZEITE DE OLIVA 500ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 14.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "14 ,99\nTEMPERO ARGENTINO\nMOLINOS COM AZEITE\nDE OLIVA 500ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
+    },
+    {
       "productId": "8609c6e39837f778",
       "productName": "TEQUILA TEQUILERO REPOSADO 750ML",
       "brand": "REPOSADO",
@@ -6869,6 +8019,31 @@
       "confidenceScore": 0.96,
       "status": "expired",
       "capturedAt": "2026-12-17T15:35:53.677Z"
+    },
+    {
+      "productId": "9e6e9181a683973c",
+      "productName": "VINAGRE BALSÂMICO HEINIG 250ML",
+      "brand": "HEINIG",
+      "description": "VINAGRE BALSÂMICO HEINIG 250ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 8.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "8 ,99\nVINAGRE BALSÂMICO\nHEINIG 250ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-17T21:45:30.153Z"
     },
     {
       "productId": "e125d6046fe670d4",

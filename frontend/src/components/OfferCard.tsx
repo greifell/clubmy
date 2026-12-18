@@ -1,3 +1,4 @@
+import { OfferLink } from '@/components/OfferLink';
 import type { Offer } from '@/lib/api';
 
 const CATEGORY_ICONS: Record<string, string> = {
@@ -130,18 +131,16 @@ export function OfferCard({
           ) : null}
 
           {offer.productUrl && !offer.productUrl.startsWith('manual://') ? (
-            <a
-              href={offer.productUrl}
-              target="_blank"
-              rel="noreferrer"
+            <OfferLink
+              offer={offer}
               title="Ver no encarte"
-              aria-label={`Ver ${offer.product.name} no encarte`}
+              ariaLabel={`Ver ${offer.product.name} no encarte`}
               className="flex h-8 w-8 items-center justify-center rounded-full text-slate-500 transition hover:bg-brand-mist hover:text-brand"
             >
               <svg aria-hidden viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8">
                 <path d="M8 4H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-3M11 4h5v5M16 4l-7 7" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
-            </a>
+            </OfferLink>
           ) : null}
         </div>
       </div>

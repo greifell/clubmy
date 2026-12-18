@@ -9,6 +9,8 @@ export type Offer = {
   price: string;
   imageUrl?: string;
   productUrl?: string;
+  /** productId do JSON estático; usado pela rota /ir/[id] para registrar cliques. */
+  sourceId?: string;
   createdAt: string;
   expiresAt?: string;
   product: {
@@ -92,11 +94,11 @@ const ANGELONI_COVERAGE_CITIES = new Set(
   ].map(normalizeText)
 );
 
-function isAngeloniAvailableInCity(city: string) {
+export function isAngeloniAvailableInCity(city: string) {
   return ANGELONI_COVERAGE_CITIES.has(normalizeText(city));
 }
 
-function normalizeText(value: string) {
+export function normalizeText(value: string) {
   return value
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
@@ -139,15 +141,19 @@ const CATEGORY_RULES: [string, RegExp][] = [
   ['Mercearia', /\b(arroz|feijao|acucar|cafe|oleo|azeite|farinha|massa|macarrao|fettuccine|tempero|extrato|molho|vinagre|doce|adocante|aveia|granola|cappuccino|achocolatado|sal|milho|ervilha|atum|sardinha|maionese|ketchup)\b/]
 ];
 
+export function inferCategoryFromName(value: string) {
+  const name = normalizeText(value);
+  return CATEGORY_RULES.find(([, pattern]) => pattern.test(name))?.[0] ?? 'Outros';
+}
+
 function inferCategory(item: VtexOffer) {
   const declared = item.categories.at(-1);
   if (declared && !GENERIC_CATEGORIES.has(normalizeText(declared))) return declared;
 
-  const name = normalizeText(`${item.productName} ${item.description}`);
-  return CATEGORY_RULES.find(([, pattern]) => pattern.test(name))?.[0] ?? 'Outros';
+  return inferCategoryFromName(`${item.productName} ${item.description}`);
 }
 
-function vtexToOffer(item: VtexOffer, index: number): Offer {
+export function vtexToOffer(item: VtexOffer, index: number): Offer {
   const productName =
     cleanStaticProductName(item.productName) ||
     cleanStaticProductName(item.description) ||
@@ -158,6 +164,7 @@ function vtexToOffer(item: VtexOffer, index: number): Offer {
     price: String(item.price),
     imageUrl: item.imageUrl ?? undefined,
     productUrl: item.sourceUrl,
+    sourceId: item.productId,
     createdAt: item.validFrom ?? new Date().toISOString(),
     expiresAt: item.validUntil ?? undefined,
     product: {
@@ -172,7 +179,7 @@ function vtexToOffer(item: VtexOffer, index: number): Offer {
   };
 }
 
-function applyStaticFilters(offers: Offer[], filters: OfferFilters) {
+export function applyStaticFilters(offers: Offer[], filters: OfferFilters) {
   const search = normalizeText(filters.search ?? '');
 
   return offers.filter((offer) => {
@@ -202,7 +209,7 @@ function offerKey(offer: Offer) {
   ].join('|');
 }
 
-function mergeOffers(apiOffers: Offer[], staticOffers: Offer[]) {
+export function mergeOffers(apiOffers: Offer[], staticOffers: Offer[]) {
   const apiKeys = new Set<string>();
   const merged = [...apiOffers];
 

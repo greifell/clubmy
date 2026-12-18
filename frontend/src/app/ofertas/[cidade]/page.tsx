@@ -9,16 +9,16 @@ export const revalidate = 21600;
 
 type Props = { params: Promise<{ cidade: string }> };
 
-export function generateStaticParams() {
-  return getCities().map(({ slug }) => ({ cidade: slug }));
+export async function generateStaticParams() {
+  return (await getCities()).map(({ slug }) => ({ cidade: slug }));
 }
 
-function findCity(slug: string) {
-  return getCities().find((city) => city.slug === slug);
+async function findCity(slug: string) {
+  return (await getCities()).find((city) => city.slug === slug);
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const city = findCity((await params).cidade);
+  const city = await findCity((await params).cidade);
   if (!city) return {};
   return {
     title: `Ofertas de supermercado em ${city.name} hoje | ClubMy`,
@@ -28,10 +28,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function CityPage({ params }: Props) {
-  const city = findCity((await params).cidade);
+  const city = await findCity((await params).cidade);
   if (!city) notFound();
 
-  const offers = getOffersByCity(city.name);
+  const offers = (await getOffersByCity(city.name));
   const markets = Array.from(new Set(offers.map((offer) => offer.supermarket.name))).sort((a, b) => a.localeCompare(b, 'pt-BR'));
 
   return (
@@ -50,11 +50,11 @@ export default async function CityPage({ params }: Props) {
         related={[
           {
             title: 'Outras cidades',
-            links: getCities().filter((c) => c.slug !== city.slug).map((c) => ({ href: `/ofertas/${c.slug}`, label: c.name }))
+            links: (await getCities()).filter((c) => c.slug !== city.slug).map((c) => ({ href: `/ofertas/${c.slug}`, label: c.name }))
           },
           {
             title: 'Supermercados',
-            links: getSupermarkets().map((s) => ({ href: `/supermercados/${s.slug}`, label: s.name }))
+            links: (await getSupermarkets()).map((s) => ({ href: `/supermercados/${s.slug}`, label: s.name }))
           }
         ]}
       />

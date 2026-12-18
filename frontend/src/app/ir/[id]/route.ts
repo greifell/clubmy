@@ -1,6 +1,6 @@
-import { track } from '@vercel/analytics/server';
 import { NextResponse, type NextRequest } from 'next/server';
 
+import { logOfferClick } from '@/lib/click-log';
 import { findOfferSource } from '@/lib/offers-server';
 
 export const dynamic = 'force-dynamic';
@@ -27,15 +27,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     price: offer.price
   };
 
-  // Aparece nos logs de runtime da Vercel.
-  console.log(JSON.stringify({ event: 'offer_click', ...event, at: new Date().toISOString() }));
-
-  try {
-    // Eventos personalizados do Vercel Web Analytics (disponível nos planos pagos da Vercel).
-    await track('offer_click', event, { request });
-  } catch {
-    // Falhar o registro nunca deve impedir o usuário de chegar ao encarte.
-  }
+  await logOfferClick(event, request);
 
   const response = NextResponse.redirect(offer.sourceUrl, 302);
   response.headers.set('Cache-Control', 'no-store');

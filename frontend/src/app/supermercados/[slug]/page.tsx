@@ -9,16 +9,16 @@ export const revalidate = 21600;
 
 type Props = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return getSupermarkets().map(({ slug }) => ({ slug }));
+export async function generateStaticParams() {
+  return (await getSupermarkets()).map(({ slug }) => ({ slug }));
 }
 
-function findMarket(slug: string) {
-  return getSupermarkets().find((market) => market.slug === slug);
+async function findMarket(slug: string) {
+  return (await getSupermarkets()).find((market) => market.slug === slug);
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const market = findMarket((await params).slug);
+  const market = await findMarket((await params).slug);
   if (!market) return {};
   return {
     title: `Encarte e ofertas ${market.name} desta semana | ClubMy`,
@@ -28,10 +28,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function SupermarketPage({ params }: Props) {
-  const market = findMarket((await params).slug);
+  const market = await findMarket((await params).slug);
   if (!market) notFound();
 
-  const offers = getOffersBySupermarket(market.name);
+  const offers = (await getOffersBySupermarket(market.name));
   const cities = Array.from(new Set(offers.map((offer) => offer.supermarket.city))).sort((a, b) => a.localeCompare(b, 'pt-BR'));
 
   return (
@@ -50,9 +50,9 @@ export default async function SupermarketPage({ params }: Props) {
         related={[
           {
             title: 'Outros supermercados',
-            links: getSupermarkets().filter((s) => s.slug !== market.slug).map((s) => ({ href: `/supermercados/${s.slug}`, label: s.name }))
+            links: (await getSupermarkets()).filter((s) => s.slug !== market.slug).map((s) => ({ href: `/supermercados/${s.slug}`, label: s.name }))
           },
-          { title: 'Categorias', links: getCategories().map((c) => ({ href: `/categorias/${c.slug}`, label: c.name })) }
+          { title: 'Categorias', links: (await getCategories()).map((c) => ({ href: `/categorias/${c.slug}`, label: c.name })) }
         ]}
       />
     </SiteShell>

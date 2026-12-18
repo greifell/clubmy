@@ -13,14 +13,14 @@ export const metadata: Metadata = {
   alternates: { canonical: '/ofertas' }
 };
 
-export default function OffersIndexPage() {
-  const total = getActiveOffers().length;
+export default async function OffersIndexPage() {
+  const total = (await getActiveOffers()).length;
   const groups = [
-    { title: 'Por cidade', items: getCities().map((c) => ({ href: `/ofertas/${c.slug}`, label: c.name })) },
-    { title: 'Por supermercado', items: getSupermarkets().map((s) => ({ href: `/supermercados/${s.slug}`, label: s.name })) },
+    { title: 'Por cidade', items: (await getCities()).map((c) => ({ href: `/ofertas/${c.slug}`, label: c.name })) },
+    { title: 'Por supermercado', items: (await getSupermarkets()).map((s) => ({ href: `/supermercados/${s.slug}`, label: s.name })) },
     {
       title: 'Por categoria',
-      items: getCategories().map((c) => ({ href: `/categorias/${c.slug}`, label: `${categoryIcon(c.name)} ${c.name}` }))
+      items: (await getCategories()).map((c) => ({ href: `/categorias/${c.slug}`, label: `${categoryIcon(c.name)} ${c.name}` }))
     }
   ];
 

@@ -5,7 +5,7 @@ import { SITE_URL } from '@/lib/site';
 
 export const revalidate = 21600;
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = getGeneratedAt() ?? new Date().toISOString();
   const pages = ['', '/ofertas', '/sobre', '/contato', '/privacidade', '/termos'].map((path) => ({
     url: `${SITE_URL}${path}`,
@@ -15,8 +15,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...pages,
-    ...getCities().map(({ slug }) => ({ url: `${SITE_URL}/ofertas/${slug}`, lastModified, changeFrequency: 'daily' as const })),
-    ...getSupermarkets().map(({ slug }) => ({ url: `${SITE_URL}/supermercados/${slug}`, lastModified, changeFrequency: 'daily' as const })),
-    ...getCategories().map(({ slug }) => ({ url: `${SITE_URL}/categorias/${slug}`, lastModified, changeFrequency: 'daily' as const }))
+    ...(await getCities()).map(({ slug }) => ({ url: `${SITE_URL}/ofertas/${slug}`, lastModified, changeFrequency: 'daily' as const })),
+    ...(await getSupermarkets()).map(({ slug }) => ({ url: `${SITE_URL}/supermercados/${slug}`, lastModified, changeFrequency: 'daily' as const })),
+    ...(await getCategories()).map(({ slug }) => ({ url: `${SITE_URL}/categorias/${slug}`, lastModified, changeFrequency: 'daily' as const }))
   ];
 }

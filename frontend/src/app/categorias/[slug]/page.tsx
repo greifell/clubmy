@@ -10,16 +10,16 @@ export const revalidate = 21600;
 
 type Props = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return getCategories().map(({ slug }) => ({ slug }));
+export async function generateStaticParams() {
+  return (await getCategories()).map(({ slug }) => ({ slug }));
 }
 
-function findCategory(slug: string) {
-  return getCategories().find((category) => category.slug === slug);
+async function findCategory(slug: string) {
+  return (await getCategories()).find((category) => category.slug === slug);
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const category = findCategory((await params).slug);
+  const category = await findCategory((await params).slug);
   if (!category) return {};
   return {
     title: `${category.name} em oferta nos supermercados de SC | ClubMy`,
@@ -29,10 +29,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function CategoryPage({ params }: Props) {
-  const category = findCategory((await params).slug);
+  const category = await findCategory((await params).slug);
   if (!category) notFound();
 
-  const offers = getOffersByCategory(category.name);
+  const offers = (await getOffersByCategory(category.name));
   const markets = new Set(offers.map((offer) => offer.supermarket.name)).size;
 
   return (
@@ -50,9 +50,9 @@ export default async function CategoryPage({ params }: Props) {
         related={[
           {
             title: 'Outras categorias',
-            links: getCategories().filter((c) => c.slug !== category.slug).map((c) => ({ href: `/categorias/${c.slug}`, label: c.name }))
+            links: (await getCategories()).filter((c) => c.slug !== category.slug).map((c) => ({ href: `/categorias/${c.slug}`, label: c.name }))
           },
-          { title: 'Cidades', links: getCities().map((c) => ({ href: `/ofertas/${c.slug}`, label: c.name })) }
+          { title: 'Cidades', links: (await getCities()).map((c) => ({ href: `/ofertas/${c.slug}`, label: c.name })) }
         ]}
       />
     </SiteShell>

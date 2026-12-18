@@ -1,7 +1,9 @@
 import feed from '../../public/data/offers-vtex.json';
 import {
   applyStaticFilters,
+  inferCategoryFromName,
   isAngeloniAvailableInCity,
+  mergeOffers,
   normalizeText,
   vtexToOffer,
   type Offer,
@@ -10,6 +12,15 @@ import {
 } from '@/lib/api';
 
 const data = feed as unknown as VtexOffersFile;
+const REVALIDATE_SECONDS = 21600;
+const ALL_CITIES_LABEL = 'Santa Catarina';
+
+/** Categorias da API (enum do Prisma) no formato usado no site. ALIMENTOS e OUTROS são inferidas pelo nome. */
+const API_CATEGORY_LABELS: Record<string, string> = {
+  BEBIDAS: 'Bebidas',
+  LIMPEZA: 'Limpeza',
+  HIGIENE: 'Higiene e Beleza'
+};
 
 export function slugify(value: string) {
   return normalizeText(value)
@@ -17,67 +28,88 @@ export function slugify(value: string) {
     .replace(/^-+|-+$/g, '');
 }
 
-function isExpired(item: VtexOffer) {
-  if (!item.validUntil) return false;
-  const end = new Date(`${item.validUntil.slice(0, 10)}T23:59:59-03:00`);
+function isExpired(validUntil?: string | null) {
+  if (!validUntil) return false;
+  const end = new Date(`${validUntil.slice(0, 10)}T23:59:59-03:00`);
   return end.getTime() < Date.now();
 }
 
-function activeItems() {
-  return (data.items ?? []).filter((item) => item.available && item.status !== 'expired' && !isExpired(item));
+function staticOffers(): Offer[] {
+  return (data.items ?? [])
+    .filter((item: VtexOffer) => item.available && item.status !== 'expired' && !isExpired(item.validUntil))
+    .map(vtexToOffer);
+}
+
+function normalizeApiOffer(offer: Offer): Offer {
+  const category = API_CATEGORY_LABELS[offer.product.category] ?? inferCategoryFromName(offer.product.name);
+  return { ...offer, product: { ...offer.product, category } };
+}
+
+/** Ofertas da API (Giassi, Bistek, Angeloni, Koch...), em cache por 6h. Falha silenciosa se a API cair. */
+async function apiOffers(): Promise<Offer[]> {
+  const baseUrl = process.env.NEXT_PUBLIC_API_URL;
+  if (!baseUrl) return [];
+
+  try {
+    const response = await fetch(`${baseUrl.replace(/\/$/, '')}/offers`, {
+      next: { revalidate: REVALIDATE_SECONDS },
+      signal: AbortSignal.timeout(15_000)
+    });
+    if (!response.ok) return [];
+    const body = (await response.json()) as { offers?: Offer[] };
+    return (body.offers ?? []).filter((offer) => !isExpired(offer.expiresAt)).map(normalizeApiOffer);
+  } catch {
+    return [];
+  }
 }
 
 export function getGeneratedAt() {
   return data.generatedAt ?? null;
 }
 
-export function getActiveOffers(): Offer[] {
-  return activeItems()
-    .map(vtexToOffer)
-    .sort((a, b) => Number(a.price) - Number(b.price));
+/** Todas as ofertas válidas: API + feed estático, sem duplicatas, do menor para o maior preço. */
+export async function getActiveOffers(): Promise<Offer[]> {
+  return mergeOffers(await apiOffers(), staticOffers()).sort((a, b) => Number(a.price) - Number(b.price));
 }
 
-/** Procura no feed (incluindo ofertas já vencidas) pelo productId, para a rota de redirecionamento. */
+/** Procura no feed estático (incluindo ofertas já vencidas) pelo productId, para a rota /ir/[id]. */
 export function findOfferSource(productId: string) {
   return (data.items ?? []).find((item) => item.productId === productId) ?? null;
 }
 
-const ALL_CITIES_LABEL = 'Santa Catarina';
-
-export function getCities() {
-  const cities = new Map<string, string>();
-  for (const item of data.items ?? []) {
-    if (item.city && item.city !== ALL_CITIES_LABEL) cities.set(slugify(item.city), item.city);
-  }
-  return Array.from(cities, ([slug, name]) => ({ slug, name })).sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
+function uniqueBySlug(names: string[]) {
+  const map = new Map<string, string>();
+  for (const name of names) if (name) map.set(slugify(name), name);
+  return Array.from(map, ([slug, name]) => ({ slug, name })).sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
 }
 
-export function getSupermarkets() {
-  const markets = new Map<string, string>();
-  for (const item of data.items ?? []) markets.set(slugify(item.supermarketName), item.supermarketName);
-  return Array.from(markets, ([slug, name]) => ({ slug, name })).sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
+export async function getCities() {
+  const offers = await getActiveOffers();
+  return uniqueBySlug(offers.map((offer) => offer.supermarket.city).filter((city) => city !== ALL_CITIES_LABEL));
 }
 
-export function getCategories() {
-  const categories = new Map<string, string>();
-  for (const offer of (data.items ?? []).map(vtexToOffer)) {
-    categories.set(slugify(offer.product.category), offer.product.category);
-  }
-  return Array.from(categories, ([slug, name]) => ({ slug, name })).sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
+export async function getSupermarkets() {
+  const offers = await getActiveOffers();
+  return uniqueBySlug(offers.map((offer) => offer.supermarket.name));
 }
 
-export function getOffersByCity(city: string) {
-  return applyStaticFilters(getActiveOffers(), { city }).map((offer) =>
+export async function getCategories() {
+  const offers = await getActiveOffers();
+  return uniqueBySlug(offers.map((offer) => offer.product.category));
+}
+
+export async function getOffersByCity(city: string) {
+  return applyStaticFilters(await getActiveOffers(), { city }).map((offer) =>
     offer.supermarket.name === 'Angeloni' && isAngeloniAvailableInCity(city)
       ? { ...offer, supermarket: { ...offer.supermarket, city } }
       : offer
   );
 }
 
-export function getOffersBySupermarket(supermarket: string) {
-  return applyStaticFilters(getActiveOffers(), { supermarket });
+export async function getOffersBySupermarket(supermarket: string) {
+  return applyStaticFilters(await getActiveOffers(), { supermarket });
 }
 
-export function getOffersByCategory(category: string) {
-  return applyStaticFilters(getActiveOffers(), { category });
+export async function getOffersByCategory(category: string) {
+  return applyStaticFilters(await getActiveOffers(), { category });
 }

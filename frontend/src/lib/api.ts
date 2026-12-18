@@ -141,12 +141,16 @@ const CATEGORY_RULES: [string, RegExp][] = [
   ['Mercearia', /\b(arroz|feijao|acucar|cafe|oleo|azeite|farinha|massa|macarrao|fettuccine|tempero|extrato|molho|vinagre|doce|adocante|aveia|granola|cappuccino|achocolatado|sal|milho|ervilha|atum|sardinha|maionese|ketchup)\b/]
 ];
 
+export function inferCategoryFromName(value: string) {
+  const name = normalizeText(value);
+  return CATEGORY_RULES.find(([, pattern]) => pattern.test(name))?.[0] ?? 'Outros';
+}
+
 function inferCategory(item: VtexOffer) {
   const declared = item.categories.at(-1);
   if (declared && !GENERIC_CATEGORIES.has(normalizeText(declared))) return declared;
 
-  const name = normalizeText(`${item.productName} ${item.description}`);
-  return CATEGORY_RULES.find(([, pattern]) => pattern.test(name))?.[0] ?? 'Outros';
+  return inferCategoryFromName(`${item.productName} ${item.description}`);
 }
 
 export function vtexToOffer(item: VtexOffer, index: number): Offer {
@@ -205,7 +209,7 @@ function offerKey(offer: Offer) {
   ].join('|');
 }
 
-function mergeOffers(apiOffers: Offer[], staticOffers: Offer[]) {
+export function mergeOffers(apiOffers: Offer[], staticOffers: Offer[]) {
   const apiKeys = new Set<string>();
   const merged = [...apiOffers];
 

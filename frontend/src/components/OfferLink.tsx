@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react';
 
 import type { Offer } from '@/lib/api';
+import { trackedOfferHref } from '@/lib/outbound';
 
 declare global {
   interface Window {
@@ -11,8 +12,9 @@ declare global {
 }
 
 /**
- * Link de saída para o encarte/loja. Ofertas do feed estático passam pela rota /ir/[id],
- * que registra o clique no servidor; o evento também vai para o GA4 quando configurado.
+ * Link de saída para o encarte/loja. Ofertas do feed estático passam por /ir/[id] e as da API
+ * (lojas online) por /sair; as duas rotas registram o clique no servidor. O evento também vai
+ * para o GA4 quando configurado.
  */
 export function OfferLink({
   offer,
@@ -27,7 +29,7 @@ export function OfferLink({
   ariaLabel?: string;
   children: ReactNode;
 }) {
-  const href = offer.sourceId ? `/ir/${encodeURIComponent(offer.sourceId)}` : offer.productUrl;
+  const href = trackedOfferHref(offer);
   if (!href) return null;
 
   return (

@@ -39,6 +39,14 @@ export function trackedOfferHref(offer: { sourceId?: string; productUrl?: string
  *
  * Sem a variável, ou sem modelo para o domínio, o clique segue direto para a loja.
  */
+const SUPPORTED_TOKENS = new Set(['{url}', '{url_raw}']);
+
+/** Aceita só modelos com {url} ou {url_raw} e nenhum outro marcador (ex.: um {url_destino} com erro de digitação). */
+function isValidTemplate(template: string) {
+  const tokens = template.match(/\{[^{}]*\}/g) ?? [];
+  return tokens.length > 0 && tokens.every((token) => SUPPORTED_TOKENS.has(token));
+}
+
 export function parseAffiliateTemplates(raw: string | undefined): Record<string, string> {
   if (!raw?.trim()) return {};
   try {
@@ -46,7 +54,11 @@ export function parseAffiliateTemplates(raw: string | undefined): Record<string,
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
     const templates: Record<string, string> = {};
     for (const [domain, template] of Object.entries(parsed)) {
-      if (typeof template === 'string' && template.includes('{url')) templates[domain.toLowerCase()] = template;
+      if (typeof template === 'string' && isValidTemplate(template)) {
+        templates[domain.toLowerCase()] = template;
+      } else {
+        console.warn(`[afiliados] Modelo ignorado para ${domain}: use {url} ou {url_raw}, sem outros marcadores.`);
+      }
     }
     return templates;
   } catch {

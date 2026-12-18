@@ -157,6 +157,8 @@ export function detectCategory(name: string): NormalizedOfferInput['category'] {
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase();
   const has = (...words: string[]) => words.some((word) => text.includes(word));
+  // Palavras curtas comparadas como palavra inteira, para "cafe" não pegar "cafeteira" nem "pao" pegar "japao".
+  const hasWord = (...words: string[]) => words.some((word) => new RegExp(`\\b${word}\\b`).test(text));
 
   // Higiene e limpeza vêm antes para "sabonete de leite" não virar alimento.
   if (
@@ -212,7 +214,9 @@ export function detectCategory(name: string): NormalizedOfferInput['category'] {
       'maionese',
       'linguica',
       'salsicha'
-    )
+    ) ||
+    // Termos de busca do robô (pao, cafe, leite, frango, carne, ovos) que antes caíam em OUTROS.
+    hasWord('pao', 'paes', 'cafe', 'leite', 'frango', 'carne', 'carnes', 'ovo')
   ) {
     return 'ALIMENTOS';
   }

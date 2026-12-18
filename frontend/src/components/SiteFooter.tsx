@@ -19,6 +19,7 @@ export function SiteFooter() {
         ))}
       </nav>
       <p>Preços conforme os encartes divulgados por cada supermercado. Confira a validade e as condições na loja.</p>
+      <p className="mt-1">Alguns links levam a lojas parceiras e podem gerar comissão para o ClubMy, sem custo extra para você.</p>
       <p className="mt-1">© {new Date().getFullYear()} ClubMy Ofertas</p>
     </footer>
   );

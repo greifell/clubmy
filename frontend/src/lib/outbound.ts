@@ -29,3 +29,50 @@ export function trackedOfferHref(offer: { sourceId?: string; productUrl?: string
   const params = new URLSearchParams({ u: offer.productUrl, m: offer.supermarket.name, c: offer.supermarket.city });
   return `/sair?${params.toString()}`;
 }
+
+/**
+ * Modelos de link de afiliado por domínio de loja, lidos de AFFILIATE_LINK_TEMPLATES (só no servidor).
+ * Formato: JSON com o domínio como chave e o modelo como valor. No modelo, {url} vira a URL do
+ * produto codificada (encodeURIComponent) e {url_raw} vira a URL sem codificar. Exemplo:
+ *
+ *   {"angeloni.com.br": "https://www.awin1.com/cread.php?awinmid=123&awinaffid=456&ued={url}"}
+ *
+ * Sem a variável, ou sem modelo para o domínio, o clique segue direto para a loja.
+ */
+export function parseAffiliateTemplates(raw: string | undefined): Record<string, string> {
+  if (!raw?.trim()) return {};
+  try {
+    const parsed = JSON.parse(raw) as unknown;
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
+    const templates: Record<string, string> = {};
+    for (const [domain, template] of Object.entries(parsed)) {
+      if (typeof template === 'string' && template.includes('{url')) templates[domain.toLowerCase()] = template;
+    }
+    return templates;
+  } catch {
+    console.warn('[afiliados] AFFILIATE_LINK_TEMPLATES não é um JSON válido; links seguem sem afiliado.');
+    return {};
+  }
+}
+
+export function affiliateUrlFor(target: string, templates: Record<string, string>): string | null {
+  let host: string;
+  try {
+    host = new URL(target).hostname.toLowerCase();
+  } catch {
+    return null;
+  }
+
+  // O domínio mais específico vence (ex.: "super.angeloni.com.br" antes de "angeloni.com.br").
+  const domain = Object.keys(templates)
+    .filter((d) => host === d || host.endsWith(`.${d}`))
+    .sort((a, b) => b.length - a.length)[0];
+  if (!domain) return null;
+
+  const url = templates[domain].replaceAll('{url_raw}', target).replaceAll('{url}', encodeURIComponent(target));
+  try {
+    return new URL(url).protocol === 'https:' ? url : null;
+  } catch {
+    return null;
+  }
+}

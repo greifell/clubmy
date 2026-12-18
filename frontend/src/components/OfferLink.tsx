@@ -36,7 +36,7 @@ export function OfferLink({
     <a
       href={href}
       target="_blank"
-      rel="nofollow noopener"
+      rel="nofollow sponsored noopener"
       title={title}
       aria-label={ariaLabel}
       className={className}

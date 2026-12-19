@@ -290,13 +290,40 @@ const API_MEMO_MS = 5 * 60_000;
 let allApiOffersMemo: { at: number; promise: Promise<Offer[]> } | null = null;
 
 /**
+ * Categorias da API em que pode estar uma categoria do site.
+ * Bebidas, Limpeza e Higiene têm categoria própria na API; as seções de alimentos
+ * e "Outros" saem de ALIMENTOS e OUTROS, separadas pelo nome do produto.
+ */
+function apiCategoriesFor(category: string) {
+  const own = Object.entries(API_CATEGORY_LABELS).find(([, label]) => label === category)?.[0];
+  return own ? [own] : ['ALIMENTOS', 'OUTROS'];
+}
+
+/**
  * Ofertas da API já com a categoria no formato do site.
- * A categoria é filtrada aqui, e não na API, porque a API só conhece as categorias em maiúsculas.
- * A lista completa (sem busca, cidade ou mercado) fica guardada por alguns minutos,
+ * A categoria vai para a API traduzida (BEBIDAS, ALIMENTOS...), porque a API devolve no máximo
+ * 5.000 ofertas e precisa filtrar antes desse limite; depois da conversão, filtra-se de novo
+ * pela categoria do site.
+ * A lista completa (sem filtros) fica guardada por alguns minutos,
  * porque também serve para montar a lista de categorias.
  */
-function fetchApiOffers(filters: Pick<OfferFilters, 'city' | 'supermarket' | 'search'>): Promise<Offer[]> {
-  const unfiltered = !filters.city && !filters.supermarket && !filters.search;
+async function fetchApiOffers(filters: OfferFilters): Promise<Offer[]> {
+  if (filters.category) {
+    const { category, ...rest } = filters;
+    const lists = await Promise.all(
+      apiCategoriesFor(category).map((apiCategory) => requestApiOffers(rest, apiCategory))
+    );
+    return lists.flat().filter((offer) => offer.product.category === category);
+  }
+
+  return requestApiOffers(filters);
+}
+
+function requestApiOffers(
+  filters: Pick<OfferFilters, 'city' | 'supermarket' | 'search'>,
+  apiCategory?: string
+): Promise<Offer[]> {
+  const unfiltered = !filters.city && !filters.supermarket && !filters.search && !apiCategory;
 
   if (unfiltered && allApiOffersMemo && Date.now() - allApiOffersMemo.at < API_MEMO_MS) {
     return allApiOffersMemo.promise;
@@ -307,6 +334,7 @@ function fetchApiOffers(filters: Pick<OfferFilters, 'city' | 'supermarket' | 'se
       params: {
         city: filters.city || undefined,
         supermarket: filters.supermarket || undefined,
+        category: apiCategory,
         search: filters.search || undefined
       }
     })
@@ -326,9 +354,7 @@ export async function fetchOffers(filters: OfferFilters = {}) {
   const staticFeed = await fetchStaticOfferFeed(filters);
 
   try {
-    const apiOffers = (await fetchApiOffers(filters)).filter(
-      (offer) => !filters.category || offer.product.category === filters.category
-    );
+    const apiOffers = await fetchApiOffers(filters);
     const offers = mergeOffers(apiOffers, staticFeed.offers);
 
     return {

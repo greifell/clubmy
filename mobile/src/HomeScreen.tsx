@@ -22,6 +22,7 @@ import {
   compareSearchTerm,
   daysUntil,
   formatBRL,
+  fetchFilteredApiOffers,
   loadCatalog,
   mergeOffers,
   normalizeText,
@@ -120,9 +121,27 @@ export function HomeScreen() {
     });
   }, [search]);
 
+  // Com filtro ativo, pede à API a lista já filtrada (a lista geral vem limitada a 5.000 ofertas).
+  const [filteredApiOffers, setFilteredApiOffers] = useState<Offer[]>([]);
+  const filterId = useRef(0);
+  useEffect(() => {
+    const id = ++filterId.current;
+    setFilteredApiOffers([]);
+    if (!catalog || (!category && !city && !market)) return;
+    fetchFilteredApiOffers({
+      category: category || undefined,
+      city: city || undefined,
+      supermarket: market || undefined
+    })
+      .then((offers) => {
+        if (id === filterId.current) setFilteredApiOffers(offers);
+      })
+      .catch(() => {});
+  }, [catalog, category, city, market]);
+
   const allOffers = useMemo(
-    () => (catalog ? mergeOffers(liveOffers, catalog.offers) : []),
-    [catalog, liveOffers]
+    () => (catalog ? mergeOffers(liveOffers, filteredApiOffers, catalog.offers) : []),
+    [catalog, liveOffers, filteredApiOffers]
   );
 
   const categories = useMemo(

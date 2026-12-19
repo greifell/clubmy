@@ -183,10 +183,38 @@ async function fetchFlyerOffers(): Promise<{ offers: Offer[]; generatedAt: strin
 }
 
 /** Ofertas das lojas online (Angeloni, Giassi, Bistek, Koch). Com busca, a API também consulta os mercados na hora. */
-async function fetchApiOffers(search?: string): Promise<Offer[]> {
-  const query = search ? `?search=${encodeURIComponent(search)}` : '';
-  const data = await getJson<{ offers?: ApiOffer[] }>(`${API_URL}/offers${query}`);
+async function fetchApiOffers(params: Record<string, string | undefined> = {}): Promise<Offer[]> {
+  const query = Object.entries(params)
+    .filter((entry): entry is [string, string] => Boolean(entry[1]))
+    .map(([key, value]) => `${key}=${encodeURIComponent(value)}`)
+    .join('&');
+  const data = await getJson<{ offers?: ApiOffer[] }>(`${API_URL}/offers${query ? `?${query}` : ''}`);
   return (data.offers ?? []).filter((offer) => !isExpired(offer.expiresAt)).map(normalizeApiOffer);
+}
+
+/**
+ * Categorias da API em que pode estar uma categoria do app.
+ * Bebidas, Limpeza e Higiene têm categoria própria na API; as seções de alimentos
+ * e "Outros" saem de ALIMENTOS e OUTROS, separadas pelo nome do produto.
+ */
+function apiCategoriesFor(category: string) {
+  const own = Object.entries(API_CATEGORY_LABELS).find(([, label]) => label === category)?.[0];
+  return own ? [own] : ['ALIMENTOS', 'OUTROS'];
+}
+
+/**
+ * Ofertas da API já filtradas no servidor por cidade, mercado e categoria.
+ * A API devolve no máximo 5.000 ofertas; sem isso, um filtro aplicado só no celular
+ * perderia as ofertas que ficaram fora desse limite. (Mesma lógica do site.)
+ */
+export async function fetchFilteredApiOffers(filters: Pick<Filters, 'city' | 'supermarket' | 'category'>) {
+  const base = { city: filters.city, supermarket: filters.supermarket };
+  if (!filters.category) return fetchApiOffers(base);
+  const category = filters.category;
+  const lists = await Promise.all(
+    apiCategoriesFor(category).map((apiCategory) => fetchApiOffers({ ...base, category: apiCategory }))
+  );
+  return lists.flat().filter((offer) => offer.product.category === category);
 }
 
 function offerKey(offer: Offer) {
@@ -234,7 +262,7 @@ export async function loadCatalog(): Promise<Catalog> {
 export async function searchLive(search: string): Promise<Offer[]> {
   if (normalizeText(search).trim().length < 3) return [];
   try {
-    return await fetchApiOffers(search);
+    return await fetchApiOffers({ search });
   } catch {
     return [];
   }

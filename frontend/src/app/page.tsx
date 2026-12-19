@@ -14,6 +14,7 @@ import {
   type Offer
 } from '@/lib/api';
 import { ADSENSE_SLOTS } from '@/lib/site';
+import { bestPerLiter, formatPerLiter, isDrink, pricePerLiter } from '@/lib/unit-price';
 
 type Region = {
   city: string;
@@ -151,7 +152,7 @@ export default function HomePage() {
   const [supermarket, setSupermarket] = useState('');
   const [search, setSearch] = useState('');
   const [searchInput, setSearchInput] = useState('');
-  const [sort, setSort] = useState<'price' | 'ending' | 'name'>('price');
+  const [sort, setSort] = useState<'price' | 'liter' | 'ending' | 'name'>('price');
 
   const [offers, setOffers] = useState<Offer[]>([]);
   const [flyers, setFlyers] = useState<Flyer[]>([]);
@@ -227,6 +228,13 @@ export default function HomePage() {
     if (sort === 'name') {
       return [...summarized].sort((a, b) => a.product.name.localeCompare(b.product.name, 'pt-BR'));
     }
+    if (sort === 'liter') {
+      // Bebidas com volume conhecido primeiro, do menor para o maior preço por litro.
+      return [...summarized].sort(
+        (a, b) =>
+          (pricePerLiter(a) ?? Infinity) - (pricePerLiter(b) ?? Infinity) || Number(a.price) - Number(b.price)
+      );
+    }
     if (sort === 'ending') {
       return [...summarized].sort(
         (a, b) =>
@@ -243,6 +251,19 @@ export default function HomePage() {
       )?.id,
     [displayOffers]
   );
+  const perLiterBest = useMemo(() => bestPerLiter(displayOffers), [displayOffers]);
+  // Bebida mais barata da lista (pode não ser o item mais barato quando há outras categorias).
+  const cheapestDrink = useMemo(
+    () =>
+      displayOffers
+        .filter(isDrink)
+        .reduce<Offer | null>((best, item) => (!best || Number(item.price) < Number(best.price) ? item : best), null),
+    [displayOffers]
+  );
+
+  useEffect(() => {
+    if (!perLiterBest && sort === 'liter') setSort('price');
+  }, [perLiterBest, sort]);
   const marketCount = useMemo(
     () => new Set(displayOffers.map((offer) => offer.supermarket.name)).size,
     [displayOffers]
@@ -472,11 +493,16 @@ export default function HomePage() {
               onChange={(e) => setSort(e.target.value as typeof sort)}
             >
               <option value="price">Menor preço</option>
+              {perLiterBest ? <option value="liter">Preço por litro</option> : null}
               <option value="ending">Termina antes</option>
               <option value="name">Nome A–Z</option>
             </select>
           </label>
         </div>
+
+        {!loading && perLiterBest && cheapestDrink ? (
+          <BestDrinkSummary cheapest={cheapestDrink} perLiter={perLiterBest} />
+        ) : null}
 
         {loading ? (
           <section className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4 xl:grid-cols-5">
@@ -498,6 +524,7 @@ export default function HomePage() {
                 <OfferCard
                   offer={offer}
                   highlight={offer.id === cheapestId && displayOffers.length > 1}
+                  bestPerLiter={offer.id === perLiterBest?.id}
                   onCompare={handleCompare}
                 />
               </Fragment>
@@ -605,5 +632,61 @@ export default function HomePage() {
         </div>
       ) : null}
     </main>
+  );
+}
+
+function formatBRL(value: number) {
+  return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+}
+
+/** Mostra lado a lado a bebida mais barata e a mais barata por litro. */
+function BestDrinkSummary({ cheapest, perLiter }: { cheapest: Offer; perLiter: Offer }) {
+  const same = cheapest.id === perLiter.id;
+  const items = same
+    ? [{ label: 'Menor preço e menor preço por litro', offer: cheapest, tone: 'orange' as const }]
+    : [
+        { label: 'Menor preço', offer: cheapest, tone: 'orange' as const },
+        { label: 'Menor preço por litro', offer: perLiter, tone: 'green' as const }
+      ];
+
+  return (
+    <section aria-labelledby="best-drinks-title" className="mb-5">
+      <h3 id="best-drinks-title" className="mb-2 text-sm font-bold text-slate-700">
+        🥤 Bebidas: quem compensa mais
+      </h3>
+      <div className={`grid gap-3 ${same ? '' : 'sm:grid-cols-2'}`}>
+      {items.map(({ label, offer, tone }) => {
+        const value = pricePerLiter(offer);
+        return (
+          <div
+            key={label}
+            className={`flex items-center justify-between gap-4 rounded-2xl border p-4 ${
+              tone === 'orange' ? 'border-brand-orange/50 bg-orange-50/70' : 'border-brand/30 bg-brand-mist'
+            }`}
+          >
+            <div className="min-w-0">
+              <p
+                className={`text-[11px] font-bold uppercase tracking-wide ${
+                  tone === 'orange' ? 'text-brand-orange-dark' : 'text-brand'
+                }`}
+              >
+                {label}
+              </p>
+              <p className="mt-1 line-clamp-2 text-sm font-semibold text-slate-900">{offer.product.name}</p>
+              <p className="mt-0.5 text-xs text-slate-500">
+                {offer.supermarket.name} · {offer.supermarket.city}/{offer.supermarket.state}
+              </p>
+            </div>
+            <div className="shrink-0 text-right">
+              <p className="text-xl font-extrabold text-brand">{formatBRL(Number(offer.price))}</p>
+              {value !== null ? (
+                <p className="text-xs font-semibold text-slate-600">{formatPerLiter(value)}</p>
+              ) : null}
+            </div>
+          </div>
+        );
+      })}
+      </div>
+    </section>
   );
 }

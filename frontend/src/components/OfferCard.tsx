@@ -1,5 +1,6 @@
 import { OfferLink } from '@/components/OfferLink';
 import type { Offer } from '@/lib/api';
+import { formatPerLiter, pricePerLiter } from '@/lib/unit-price';
 
 const CATEGORY_ICONS: Record<string, string> = {
   Bebidas: '🥤',
@@ -65,24 +66,45 @@ function ValidityBadge({ expiresAt }: { expiresAt?: string }) {
 export function OfferCard({
   offer,
   highlight,
+  bestPerLiter,
   onCompare
 }: {
   offer: Offer;
+  /** Menor preço da lista. */
   highlight?: boolean;
+  /** Bebida com o menor preço por litro da lista. */
+  bestPerLiter?: boolean;
   onCompare?: (offer: Offer) => void;
 }) {
   const { reais, centavos } = splitPrice(Number(offer.price));
   const category = offer.product.category;
+  const perLiter = pricePerLiter(offer);
+  const badge =
+    highlight && bestPerLiter
+      ? 'Menor preço e por litro'
+      : highlight
+        ? 'Menor preço'
+        : bestPerLiter
+          ? 'Menor preço por litro'
+          : null;
 
   return (
     <article
       className={`group relative flex h-full flex-col rounded-2xl border bg-white p-3 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-deep/5 sm:p-4 ${
-        highlight ? 'border-brand-orange/60 ring-1 ring-brand-orange/30' : 'border-slate-200/80'
+        highlight
+          ? 'border-brand-orange/60 ring-1 ring-brand-orange/30'
+          : bestPerLiter
+            ? 'border-brand/50 ring-1 ring-brand/25'
+            : 'border-slate-200/80'
       }`}
     >
-      {highlight ? (
-        <span className="absolute -top-2.5 left-3 rounded-full bg-brand-orange px-2.5 py-0.5 text-[11px] font-bold text-white shadow-sm">
-          Menor preço
+      {badge ? (
+        <span
+          className={`absolute -top-2.5 left-3 rounded-full px-2.5 py-0.5 text-[11px] font-bold text-white shadow-sm ${
+            highlight ? 'bg-brand-orange' : 'bg-brand'
+          }`}
+        >
+          {badge}
         </span>
       ) : null}
 
@@ -102,6 +124,15 @@ export function OfferCard({
         <span className="text-3xl tracking-tight sm:text-[34px]">{reais}</span>
         <span className="mt-1 text-base sm:text-lg">,{centavos}</span>
       </p>
+
+      {perLiter !== null ? (
+        <p
+          className={`mt-1 text-xs ${bestPerLiter ? 'font-bold text-brand' : 'font-medium text-slate-500'}`}
+          title="Preço por litro, calculado pelo volume do produto"
+        >
+          {formatPerLiter(perLiter)}
+        </p>
+      ) : null}
 
       <div className="mb-3 mt-2">
         <ValidityBadge expiresAt={offer.expiresAt} />

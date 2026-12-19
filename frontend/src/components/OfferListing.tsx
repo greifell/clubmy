@@ -5,6 +5,7 @@ import { AdSlot } from '@/components/AdSlot';
 import { OfferCard } from '@/components/OfferCard';
 import type { Offer } from '@/lib/api';
 import { ADSENSE_SLOTS } from '@/lib/site';
+import { bestPerLiter, formatPerLiter, pricePerLiter } from '@/lib/unit-price';
 
 const AD_EVERY = 10;
 
@@ -23,6 +24,8 @@ export function OfferListing({
   related?: { title: string; links: { href: string; label: string }[] }[];
 }) {
   const cheapest = offers[0];
+  const perLiterBest = bestPerLiter(offers);
+  const perLiterValue = perLiterBest ? pricePerLiter(perLiterBest) : null;
 
   return (
     <>
@@ -43,12 +46,27 @@ export function OfferListing({
             no {cheapest.supermarket.name}.
           </p>
         ) : null}
+        {perLiterBest && perLiterValue !== null ? (
+          <p className="mt-1 text-sm text-white/80">
+            Menor preço por litro: <strong className="text-white">{perLiterBest.product.name}</strong> por{' '}
+            <strong className="text-white">
+              {Number(perLiterBest.price).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+            </strong>{' '}
+            ({formatPerLiter(perLiterValue)}) no {perLiterBest.supermarket.name}.
+          </p>
+        ) : null}
       </section>
 
       {offers.length > 0 ? (
         <section className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4 xl:grid-cols-5">
           {offers.map((offer, index) => (
-            <OfferSlot key={`${offer.id}-${index}`} offer={offer} index={index} highlight={index === 0 && offers.length > 1} />
+            <OfferSlot
+              key={`${offer.id}-${index}`}
+              offer={offer}
+              index={index}
+              highlight={index === 0 && offers.length > 1}
+              bestPerLiter={offer === perLiterBest}
+            />
           ))}
         </section>
       ) : (
@@ -80,7 +98,17 @@ export function OfferListing({
   );
 }
 
-function OfferSlot({ offer, index, highlight }: { offer: Offer; index: number; highlight: boolean }) {
+function OfferSlot({
+  offer,
+  index,
+  highlight,
+  bestPerLiter
+}: {
+  offer: Offer;
+  index: number;
+  highlight: boolean;
+  bestPerLiter: boolean;
+}) {
   const showAd = index > 0 && index % AD_EVERY === 0 && Boolean(ADSENSE_SLOTS.inFeed);
   return (
     <>
@@ -89,7 +117,7 @@ function OfferSlot({ offer, index, highlight }: { offer: Offer; index: number; h
           <AdSlot slot={ADSENSE_SLOTS.inFeed} className="my-2" />
         </div>
       ) : null}
-      <OfferCard offer={offer} highlight={highlight} />
+      <OfferCard offer={offer} highlight={highlight} bestPerLiter={bestPerLiter} />
     </>
   );
 }

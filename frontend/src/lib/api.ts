@@ -134,9 +134,11 @@ const CATEGORY_RULES: [string, RegExp][] = [
   ['Bebidas', /\b(cerveja|chopp|refrigerante|refri|suco|agua mineral|agua de coco|energetico|vinho|espumante|sidra|vodka|gin|whisky|bitter|cachaca|bebida adocada|ice|cha gelado|isotonico)\b/],
   ['Higiene e Beleza', /\b(sabonete|shampoo|condicionador|creme dental|escova dental|desodorante|absorvente|fralda|papel higienico|hidratante|aparelho de barbear)\b/],
   ['Limpeza', /\b(sabao|detergente|amaciante|agua sanitaria|alvejante|desinfetante|saponaceo|limpador|esponja|lava roupas|multiuso|vanish|radium)\b/],
+  ['Padaria e Biscoitos', /\b(pao|bisnaguinha|biscoito|bolacha|cookie|wafer|panettone|bolo|torrada|rosca|club social)\b/],
+  // Doces antes de Frios, para "chocolate ao leite" não virar laticínio.
+  ['Mercearia', /\b(chocolate|chocolates|bombom|bombons|confeito|confeitos|bala|balas|chiclete|pirulito|picole|sorvete)\b/],
   ['Frios e Laticínios', /\b(queijo|requeijao|iogurte|bebida lactea|leite|manteiga|margarina|creme de leite|nata|presunto|mortadela|salame|fiambre|lanche fatiado|apresuntado)\b/],
   ['Carnes', /\b(carne|frango|bovin|suin|linguica|hamburguer|bacon|bacalhau|peixe|camarao|file|costela|picanha|empanado|salsicha|lombo)\b/],
-  ['Padaria e Biscoitos', /\b(pao|bisnaguinha|biscoito|bolacha|cookie|wafer|panettone|bolo|torrada|rosca|club social)\b/],
   ['Hortifruti', /\b(banana|maca|laranja|tomate|batata|cebola|alface|cenoura|limao|abacaxi|mamao|uva|melancia)\b/],
   ['Mercearia', /\b(arroz|feijao|acucar|cafe|oleo|azeite|farinha|massa|macarrao|fettuccine|tempero|extrato|molho|vinagre|doce|adocante|aveia|granola|cappuccino|achocolatado|sal|milho|ervilha|atum|sardinha|maionese|ketchup)\b/]
 ];
@@ -144,6 +146,27 @@ const CATEGORY_RULES: [string, RegExp][] = [
 export function inferCategoryFromName(value: string) {
   const name = normalizeText(value);
   return CATEGORY_RULES.find(([, pattern]) => pattern.test(name))?.[0] ?? 'Outros';
+}
+
+/** Categorias da API (enum do Prisma) no formato usado no site. ALIMENTOS e OUTROS são inferidas pelo nome. */
+const API_CATEGORY_LABELS: Record<string, string> = {
+  BEBIDAS: 'Bebidas',
+  LIMPEZA: 'Limpeza',
+  HIGIENE: 'Higiene e Beleza'
+};
+
+/**
+ * A API manda a categoria em maiúsculas (BEBIDAS, ALIMENTOS...), os encartes no formato do site
+ * (Bebidas, Mercearia...). Converte para o formato do site, para não haver "BEBIDAS" e "Bebidas".
+ */
+export function normalizeApiOffer(offer: Offer): Offer {
+  const declared = offer.product.category;
+  let category = API_CATEGORY_LABELS[declared] ?? inferCategoryFromName(offer.product.name);
+
+  // Alimento que não casou com nenhuma seção específica (chocolate, bombom...) fica em Mercearia.
+  if (declared === 'ALIMENTOS' && category === 'Outros') category = 'Mercearia';
+
+  return { ...offer, product: { ...offer.product, category } };
 }
 
 function inferCategory(item: VtexOffer) {
@@ -263,21 +286,76 @@ export async function fetchStaticOfferFeed(filters: OfferFilters = {}): Promise<
   };
 }
 
+const API_MEMO_MS = 5 * 60_000;
+let allApiOffersMemo: { at: number; promise: Promise<Offer[]> } | null = null;
+
+/**
+ * Categorias da API em que pode estar uma categoria do site.
+ * Bebidas, Limpeza e Higiene têm categoria própria na API; as seções de alimentos
+ * e "Outros" saem de ALIMENTOS e OUTROS, separadas pelo nome do produto.
+ */
+function apiCategoriesFor(category: string) {
+  const own = Object.entries(API_CATEGORY_LABELS).find(([, label]) => label === category)?.[0];
+  return own ? [own] : ['ALIMENTOS', 'OUTROS'];
+}
+
+/**
+ * Ofertas da API já com a categoria no formato do site.
+ * A categoria vai para a API traduzida (BEBIDAS, ALIMENTOS...), porque a API devolve no máximo
+ * 5.000 ofertas e precisa filtrar antes desse limite; depois da conversão, filtra-se de novo
+ * pela categoria do site.
+ * A lista completa (sem filtros) fica guardada por alguns minutos,
+ * porque também serve para montar a lista de categorias.
+ */
+async function fetchApiOffers(filters: OfferFilters): Promise<Offer[]> {
+  if (filters.category) {
+    const { category, ...rest } = filters;
+    const lists = await Promise.all(
+      apiCategoriesFor(category).map((apiCategory) => requestApiOffers(rest, apiCategory))
+    );
+    return lists.flat().filter((offer) => offer.product.category === category);
+  }
+
+  return requestApiOffers(filters);
+}
+
+function requestApiOffers(
+  filters: Pick<OfferFilters, 'city' | 'supermarket' | 'search'>,
+  apiCategory?: string
+): Promise<Offer[]> {
+  const unfiltered = !filters.city && !filters.supermarket && !filters.search && !apiCategory;
+
+  if (unfiltered && allApiOffersMemo && Date.now() - allApiOffersMemo.at < API_MEMO_MS) {
+    return allApiOffersMemo.promise;
+  }
+
+  const promise = api
+    .get('/offers', {
+      params: {
+        city: filters.city || undefined,
+        supermarket: filters.supermarket || undefined,
+        category: apiCategory,
+        search: filters.search || undefined
+      }
+    })
+    .then((response) => ((response.data.offers ?? []) as Offer[]).map(normalizeApiOffer));
+
+  if (unfiltered) {
+    allApiOffersMemo = { at: Date.now(), promise };
+    promise.catch(() => {
+      allApiOffersMemo = null;
+    });
+  }
+
+  return promise;
+}
+
 export async function fetchOffers(filters: OfferFilters = {}) {
   const staticFeed = await fetchStaticOfferFeed(filters);
 
   try {
-    const response = await api.get('/offers', {
-      params: {
-        city: filters.city || undefined,
-        supermarket: filters.supermarket || undefined,
-        category: filters.category || undefined,
-        search: filters.search || undefined
-      }
-    });
-
-    const apiOffers = response.data.offers ?? [];
-    const offers = mergeOffers(apiOffers as Offer[], staticFeed.offers);
+    const apiOffers = await fetchApiOffers(filters);
+    const offers = mergeOffers(apiOffers, staticFeed.offers);
 
     return {
       source: staticFeed.offers.length > 0 ? ('mixed' as const) : ('api' as const),
@@ -378,8 +456,10 @@ export async function fetchCategories() {
   const staticCategories = await fetchStaticCategories();
 
   try {
-    const response = await api.get('/categories');
-    return Array.from(new Set([...(response.data ?? []), ...staticCategories])).sort();
+    const apiOffers = await fetchApiOffers({});
+    return Array.from(new Set([...apiOffers.map((offer) => offer.product.category), ...staticCategories])).sort(
+      (a, b) => a.localeCompare(b, 'pt-BR')
+    );
   } catch {
     return staticCategories;
   }

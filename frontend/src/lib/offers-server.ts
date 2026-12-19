@@ -1,9 +1,9 @@
 import feed from '../../public/data/offers-vtex.json';
 import {
   applyStaticFilters,
-  inferCategoryFromName,
   isAngeloniAvailableInCity,
   mergeOffers,
+  normalizeApiOffer,
   normalizeText,
   vtexToOffer,
   type Offer,
@@ -14,13 +14,6 @@ import {
 const data = feed as unknown as VtexOffersFile;
 const REVALIDATE_SECONDS = 21600;
 const ALL_CITIES_LABEL = 'Santa Catarina';
-
-/** Categorias da API (enum do Prisma) no formato usado no site. ALIMENTOS e OUTROS são inferidas pelo nome. */
-const API_CATEGORY_LABELS: Record<string, string> = {
-  BEBIDAS: 'Bebidas',
-  LIMPEZA: 'Limpeza',
-  HIGIENE: 'Higiene e Beleza'
-};
 
 export function slugify(value: string) {
   return normalizeText(value)
@@ -38,11 +31,6 @@ function staticOffers(): Offer[] {
   return (data.items ?? [])
     .filter((item: VtexOffer) => item.available && item.status !== 'expired' && !isExpired(item.validUntil))
     .map(vtexToOffer);
-}
-
-function normalizeApiOffer(offer: Offer): Offer {
-  const category = API_CATEGORY_LABELS[offer.product.category] ?? inferCategoryFromName(offer.product.name);
-  return { ...offer, product: { ...offer.product, category } };
 }
 
 const API_TIMEOUT_MS = 60_000;

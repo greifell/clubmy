@@ -106,7 +106,8 @@ export async function searchMarketsLive(search: string): Promise<NormalizedOffer
     VTEX_MARKETS.map((market) =>
       fetchVtexTerm(market, term, {
         limit: LIVE_RESULTS_PER_MARKET,
-        timeoutMs: LIVE_TIMEOUT_MS
+        timeoutMs: LIVE_TIMEOUT_MS,
+        requireAllStores: true
       })
     )
   );

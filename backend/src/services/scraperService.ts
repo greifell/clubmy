@@ -289,6 +289,9 @@ function dedupeOffers(offers: NormalizedOfferInput[]) {
 type VtexTermOptions = {
   limit?: number;
   timeoutMs?: number;
+  // Falha se o preço de alguma loja regional não vier. A busca na hora usa isso para
+  // não guardar em cache um resultado sem uma das cidades; o robô aceita o parcial.
+  requireAllStores?: boolean;
 };
 
 type VtexOfferBase = Omit<NormalizedOfferInput, 'supermarket'> & { skuId: string | null };
@@ -418,12 +421,13 @@ export async function fetchVtexTerm(
     config.regionalStores.map((store) => simulateVtexStorePrices(config, store, skuIds, signal))
   );
 
-  results.forEach((result, index) => {
-    const store = config.regionalStores![index];
+  for (const [index, result] of results.entries()) {
+    const store = config.regionalStores[index];
 
     if (result.status === 'rejected') {
+      if (options.requireAllStores) throw result.reason;
       console.warn(`${config.name}: preços de ${store.city} indisponíveis para "${term}".`, result.reason);
-      return;
+      continue;
     }
 
     for (const offer of base) {
@@ -436,7 +440,7 @@ export async function fetchVtexTerm(
         supermarket: { name: config.name, city: store.city, state: config.state }
       });
     }
-  });
+  }
 
   return offers;
 }

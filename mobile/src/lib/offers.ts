@@ -182,7 +182,7 @@ async function fetchFlyerOffers(): Promise<{ offers: Offer[]; generatedAt: strin
   return { offers, generatedAt: data.generatedAt ?? null };
 }
 
-/** Ofertas das lojas online (Angeloni, Giassi, Bistek, Koch). Com busca, a API também consulta os mercados na hora. */
+/** Ofertas das lojas online (Angeloni, Giassi, Bistek, Cooper, Atacadão, Koch). Com busca, a API também consulta os mercados na hora. */
 async function fetchApiOffers(params: Record<string, string | undefined> = {}): Promise<Offer[]> {
   const query = Object.entries(params)
     .filter((entry): entry is [string, string] => Boolean(entry[1]))

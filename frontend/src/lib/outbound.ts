@@ -3,6 +3,8 @@ export const OUTBOUND_ALLOWED_DOMAINS = [
   'angeloni.com.br',
   'bistek.com.br',
   'giassi.com.br',
+  'minhacooper.com.br',
+  'atacadao.com.br',
   'superkoch.com.br',
   'osuper.com.br',
   'mmrosso.com',

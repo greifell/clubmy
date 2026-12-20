@@ -4,7 +4,7 @@ import { VTEX_MARKETS, fetchVtexTerm } from './scraperService.js';
 import type { NormalizedOfferInput } from '../types/offers.js';
 
 // Busca na hora: quando alguém pesquisa um produto no site, consulta os
-// catálogos públicos do Bistek, Angeloni e Giassi com o termo digitado.
+// catálogos públicos do Bistek, Angeloni, Giassi, Cooper e Atacadão com o termo digitado.
 // Os resultados não são gravados no banco; ficam só em cache por 30 minutos.
 
 const LIVE_CACHE_TTL_SECONDS = 60 * 30;

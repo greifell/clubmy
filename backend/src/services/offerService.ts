@@ -4,7 +4,7 @@ import { prisma } from '../lib/prisma.js';
 import { redis } from '../lib/redis.js';
 import { searchMarketsLive, searchWords } from './liveSearchService.js';
 import { inferCategory, normalizeName } from './normalizer.js';
-import type { NormalizedOfferInput, OfferFilters } from '../types/offers.js';
+import type { NormalizedOfferInput, OfferFilters, OfferPage } from '../types/offers.js';
 
 const CACHE_TTL_SECONDS = 60 * 5;
 
@@ -41,9 +41,11 @@ function isAngeloniCoverageCity(city?: string) {
   );
 }
 
-function cacheKey(filters: OfferFilters) {
-  return `offers:${JSON.stringify(filters)}`;
+function cacheKey(filters: OfferFilters, page: OfferPage) {
+  return `offers:${JSON.stringify(filters)}:${page.page}:${page.pageSize}`;
 }
+
+export const DEFAULT_OFFER_PAGE: OfferPage = { page: 1, pageSize: 5000 };
 
 async function clearOffersCache() {
   if (redis?.isOpen) {
@@ -101,8 +103,16 @@ export async function listSupermarkets(city?: string) {
   );
 }
 
-export async function listOffers(filters: OfferFilters) {
-  const key = cacheKey(filters);
+export type OfferListResult = {
+  offers: OfferWithRelations[];
+  hasMore: boolean;
+};
+
+export async function listOffers(
+  filters: OfferFilters,
+  page: OfferPage = DEFAULT_OFFER_PAGE
+): Promise<OfferListResult> {
+  const key = cacheKey(filters, page);
 
   if (redis?.isOpen) {
     const cached = await redis.get(key);
@@ -156,11 +166,17 @@ export async function listOffers(filters: OfferFilters) {
       product: true,
       supermarket: true
     },
-    orderBy: [{ price: 'asc' }, { createdAt: 'desc' }],
-    take: 5000
+    // O id no fim deixa a ordem estável, para uma oferta não pular nem repetir entre páginas.
+    orderBy: [{ price: 'asc' }, { createdAt: 'desc' }, { id: 'asc' }],
+    skip: (page.page - 1) * page.pageSize,
+    // Um a mais só para saber se existe a próxima página.
+    take: page.pageSize + 1
   });
 
-  const localizedOffers = offers.map((offer) =>
+  const hasMore = offers.length > page.pageSize;
+  const pageOffers = hasMore ? offers.slice(0, page.pageSize) : offers;
+
+  const localizedOffers = pageOffers.map((offer) =>
     filters.city && offer.supermarket.name === 'Angeloni'
       ? {
           ...offer,
@@ -172,14 +188,15 @@ export async function listOffers(filters: OfferFilters) {
       : offer
   );
 
-  const liveOffers = filters.search ? await findLiveOffers(filters, localizedOffers) : [];
-  const allOffers = [...localizedOffers, ...liveOffers];
+  // A busca na hora entra só na primeira página.
+  const liveOffers = filters.search && page.page === 1 ? await findLiveOffers(filters, localizedOffers) : [];
+  const result: OfferListResult = { offers: [...localizedOffers, ...liveOffers], hasMore };
 
   if (redis?.isOpen) {
-    await redis.setEx(key, CACHE_TTL_SECONDS, JSON.stringify(allOffers));
+    await redis.setEx(key, CACHE_TTL_SECONDS, JSON.stringify(result));
   }
 
-  return allOffers;
+  return result;
 }
 
 type OfferWithRelations = Prisma.OfferGetPayload<{

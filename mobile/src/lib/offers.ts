@@ -183,13 +183,27 @@ async function fetchFlyerOffers(): Promise<{ offers: Offer[]; generatedAt: strin
 }
 
 /** Ofertas das lojas online (Angeloni, Giassi, Bistek, Cooper, Atacadão, Koch). Com busca, a API também consulta os mercados na hora. */
+const API_PAGE_SIZE = 2000;
+const API_MAX_PAGES = 25;
+
+/**
+ * A API entrega as ofertas em páginas; pede uma de cada vez até "hasMore" vir falso.
+ * Uma API antiga (sem paginação) responde tudo de uma vez, sem "hasMore", e o laço para na primeira.
+ */
 async function fetchApiOffers(params: Record<string, string | undefined> = {}): Promise<Offer[]> {
   const query = Object.entries(params)
     .filter((entry): entry is [string, string] => Boolean(entry[1]))
-    .map(([key, value]) => `${key}=${encodeURIComponent(value)}`)
-    .join('&');
-  const data = await getJson<{ offers?: ApiOffer[] }>(`${API_URL}/offers${query ? `?${query}` : ''}`);
-  return (data.offers ?? []).filter((offer) => !isExpired(offer.expiresAt)).map(normalizeApiOffer);
+    .map(([key, value]) => `${key}=${encodeURIComponent(value)}`);
+  const all: ApiOffer[] = [];
+
+  for (let page = 1; page <= API_MAX_PAGES; page += 1) {
+    const pageQuery = [...query, `page=${page}`, `pageSize=${API_PAGE_SIZE}`].join('&');
+    const data = await getJson<{ offers?: ApiOffer[]; hasMore?: boolean }>(`${API_URL}/offers?${pageQuery}`);
+    all.push(...(data.offers ?? []));
+    if (!data.hasMore) break;
+  }
+
+  return all.filter((offer) => !isExpired(offer.expiresAt)).map(normalizeApiOffer);
 }
 
 /**

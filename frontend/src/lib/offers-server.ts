@@ -1,11 +1,14 @@
 import feed from '../../public/data/offers-vtex.json';
 import {
+  API_PAGE_SIZE,
   applyStaticFilters,
+  fetchAllApiPages,
   isAngeloniAvailableInCity,
   mergeOffers,
   normalizeApiOffer,
   normalizeText,
   vtexToOffer,
+  type ApiOffersPage,
   type Offer,
   type VtexOffer,
   type VtexOffersFile
@@ -42,16 +45,18 @@ async function fetchApiOffers(): Promise<Offer[]> {
   if (!baseUrl) return [];
 
   try {
-    const response = await fetch(`${baseUrl.replace(/\/$/, '')}/offers`, {
-      next: { revalidate: REVALIDATE_SECONDS },
-      signal: AbortSignal.timeout(API_TIMEOUT_MS)
+    const offers = await fetchAllApiPages(async (page) => {
+      const response = await fetch(
+        `${baseUrl.replace(/\/$/, '')}/offers?page=${page}&pageSize=${API_PAGE_SIZE}`,
+        {
+          next: { revalidate: REVALIDATE_SECONDS },
+          signal: AbortSignal.timeout(API_TIMEOUT_MS)
+        }
+      );
+      if (!response.ok) throw new Error(`API respondeu ${response.status}`);
+      return (await response.json()) as ApiOffersPage;
     });
-    if (!response.ok) {
-      console.warn(`[offers] API respondeu ${response.status}; usando só o JSON estático.`);
-      return [];
-    }
-    const body = (await response.json()) as { offers?: Offer[] };
-    return (body.offers ?? []).filter((offer) => !isExpired(offer.expiresAt)).map(normalizeApiOffer);
+    return offers.filter((offer) => !isExpired(offer.expiresAt)).map(normalizeApiOffer);
   } catch (error) {
     console.warn('[offers] Falha ao buscar a API; usando só o JSON estático.', error);
     return [];

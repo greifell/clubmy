@@ -287,6 +287,25 @@ export async function fetchStaticOfferFeed(filters: OfferFilters = {}): Promise<
 }
 
 const API_MEMO_MS = 5 * 60_000;
+export const API_PAGE_SIZE = 2000;
+const API_MAX_PAGES = 25;
+
+export type ApiOffersPage = { offers?: Offer[]; hasMore?: boolean };
+
+/**
+ * A API entrega as ofertas em páginas; pede uma de cada vez até "hasMore" vir falso.
+ * Uma API antiga (sem paginação) responde tudo de uma vez, sem "hasMore", e o laço para na primeira.
+ */
+export async function fetchAllApiPages(getPage: (page: number) => Promise<ApiOffersPage>): Promise<Offer[]> {
+  const offers: Offer[] = [];
+  for (let page = 1; page <= API_MAX_PAGES; page += 1) {
+    const body = await getPage(page);
+    offers.push(...(body.offers ?? []));
+    if (!body.hasMore) break;
+  }
+  return offers;
+}
+
 let allApiOffersMemo: { at: number; promise: Promise<Offer[]> } | null = null;
 
 /**
@@ -329,16 +348,16 @@ function requestApiOffers(
     return allApiOffersMemo.promise;
   }
 
-  const promise = api
-    .get('/offers', {
-      params: {
-        city: filters.city || undefined,
-        supermarket: filters.supermarket || undefined,
-        category: apiCategory,
-        search: filters.search || undefined
-      }
-    })
-    .then((response) => ((response.data.offers ?? []) as Offer[]).map(normalizeApiOffer));
+  const params = {
+    city: filters.city || undefined,
+    supermarket: filters.supermarket || undefined,
+    category: apiCategory,
+    search: filters.search || undefined
+  };
+  const promise = fetchAllApiPages(async (page) => {
+    const response = await api.get('/offers', { params: { ...params, page, pageSize: API_PAGE_SIZE } });
+    return response.data as ApiOffersPage;
+  }).then((offers) => offers.map(normalizeApiOffer));
 
   if (unfiltered) {
     allApiOffersMemo = { at: Date.now(), promise };

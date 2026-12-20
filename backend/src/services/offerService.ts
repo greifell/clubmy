@@ -213,7 +213,7 @@ function liveOfferMatchesFilters(offer: NormalizedOfferInput, filters: OfferFilt
 }
 
 // Produtos achados na hora nos sites dos mercados, no mesmo formato das ofertas do banco.
-// Os que já existem no banco (mesmo mercado e mesmo nome) ficam de fora.
+// Os que já existem no banco (mesmo mercado, cidade e nome) ficam de fora.
 async function findLiveOffers(
   filters: OfferFilters,
   dbOffers: OfferWithRelations[]
@@ -227,8 +227,11 @@ async function findLiveOffers(
     return [];
   }
 
+  // A cidade entra na chave: o Atacadão tem preço próprio em Florianópolis e em Itajaí.
   const seen = new Set(
-    dbOffers.map((offer) => `${offer.supermarket.name}|${offer.product.normalized}`)
+    dbOffers.map(
+      (offer) => `${offer.supermarket.name}|${normalizeCity(offer.supermarket.city)}|${offer.product.normalized}`
+    )
   );
   const now = new Date();
   const liveOffers: OfferWithRelations[] = [];
@@ -237,13 +240,13 @@ async function findLiveOffers(
     if (!liveOfferMatchesFilters(offer, filters)) continue;
 
     const normalized = normalizeName(offer.productName);
-    const key = `${offer.supermarket.name}|${normalized}`;
+    const city =
+      filters.city && offer.supermarket.name === 'Angeloni' ? filters.city : offer.supermarket.city;
+    const key = `${offer.supermarket.name}|${normalizeCity(city)}|${normalized}`;
 
     if (seen.has(key)) continue;
     seen.add(key);
 
-    const city =
-      filters.city && offer.supermarket.name === 'Angeloni' ? filters.city : offer.supermarket.city;
     const id = liveOfferId(key);
 
     liveOffers.push({

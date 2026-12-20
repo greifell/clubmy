@@ -51,7 +51,7 @@ const CORE_SEARCH_TERMS = [
   'carne'
 ];
 
-// Termos extras pesquisados só nos mercados VTEX (Bistek, Angeloni, Giassi).
+// Termos extras pesquisados só nos mercados VTEX (Bistek, Angeloni, Giassi, Cooper, Atacadão).
 // O Koch fica só com os termos principais porque já recusa parte das buscas (HTTP 403).
 const EXTRA_SEARCH_TERMS = [
   'chocolate',
@@ -96,12 +96,24 @@ const EXTRA_SEARCH_TERMS = [
 const VTEX_SEARCH_TERMS = [...CORE_SEARCH_TERMS, ...EXTRA_SEARCH_TERMS];
 const VTEX_RESULTS_PER_TERM = 21;
 
+// Loja de um mercado VTEX com preço próprio (consultado na simulação de carrinho).
+export type VtexRegionalStore = {
+  city: string;
+  seller: string;
+  postalCode: string;
+};
+
 export type VtexMarketConfig = {
   name: string;
   city: string;
   state: string;
   baseUrl: string;
   source: string;
+  // Quando o preço muda por loja (Atacadão), o catálogo traz só o preço nacional;
+  // o preço de cada loja vem da simulação de carrinho, e a oferta sai com a cidade dela.
+  regionalStores?: VtexRegionalStore[];
+  // Quantos produtos pedir por termo (máximo da VTEX: 50). Útil quando parte vem sem estoque na loja.
+  resultsPerTerm?: number;
 };
 
 export const VTEX_MARKETS: VtexMarketConfig[] = [
@@ -125,6 +137,27 @@ export const VTEX_MARKETS: VtexMarketConfig[] = [
     state: 'SC',
     baseUrl: 'https://www.giassi.com.br',
     source: 'giassi-vtex-api'
+  },
+  {
+    name: 'Cooper',
+    city: 'Blumenau',
+    state: 'SC',
+    baseUrl: 'https://www.minhacooper.com.br',
+    source: 'cooper-vtex-api'
+  },
+  {
+    name: 'Atacadão',
+    city: 'Florianópolis',
+    state: 'SC',
+    baseUrl: 'https://www.atacadao.com.br',
+    source: 'atacadao-vtex-api',
+    // A maioria dos produtos do catálogo nacional não tem estoque nas lojas de SC.
+    resultsPerTerm: 50,
+    // Lojas de SC que vendem pelo site (consulta de região por CEP no próprio Atacadão).
+    regionalStores: [
+      { city: 'Florianópolis', seller: 'atacadaobr290', postalCode: '88010000' },
+      { city: 'Itajaí', seller: 'atacadaobr168', postalCode: '88301000' }
+    ]
   }
 ];
 
@@ -256,19 +289,38 @@ function dedupeOffers(offers: NormalizedOfferInput[]) {
 type VtexTermOptions = {
   limit?: number;
   timeoutMs?: number;
+  // Falha se o preço de alguma loja regional não vier. A busca na hora usa isso para
+  // não guardar em cache um resultado sem uma das cidades; o robô aceita o parcial.
+  requireAllStores?: boolean;
 };
 
-// Pesquisa um termo no catálogo público VTEX de um mercado.
-// Usado pelo robô (lista fixa) e pela busca na hora (termo digitado no site).
-export async function fetchVtexTerm(
+type VtexOfferBase = Omit<NormalizedOfferInput, 'supermarket'> & { skuId: string | null };
+
+// Link da loja online: o Atacadão devolve links em secure.atacadao.com.br, que pedem login.
+function vtexProductUrl(config: VtexMarketConfig, link: unknown) {
+  if (typeof link !== 'string' || !link) return null;
+
+  try {
+    const url = new URL(link);
+    const base = new URL(config.baseUrl);
+    if (url.hostname !== base.hostname && url.hostname.endsWith(base.hostname.replace(/^www\./, ''))) {
+      url.hostname = base.hostname;
+    }
+    return url.toString();
+  } catch {
+    return link;
+  }
+}
+
+async function searchVtexCatalog(
   config: VtexMarketConfig,
   term: string,
-  options: VtexTermOptions = {}
-): Promise<NormalizedOfferInput[]> {
-  const limit = options.limit ?? VTEX_RESULTS_PER_TERM;
+  limit: number,
+  signal?: AbortSignal
+): Promise<VtexOfferBase[]> {
   const response = await fetch(
     `${config.baseUrl}/api/catalog_system/pub/products/search?ft=${encodeURIComponent(term)}&_from=0&_to=${limit - 1}`,
-    options.timeoutMs ? { signal: AbortSignal.timeout(options.timeoutMs) } : undefined
+    signal ? { signal } : undefined
   );
 
   if (!response.ok) {
@@ -290,21 +342,107 @@ export async function fetchVtexTerm(
       if (!commercial?.Price || commercial.Price <= 0) return null;
 
       return {
+        skuId: item?.itemId ? String(item.itemId) : null,
         productName: product.productName,
         category: detectCategory(product.productName),
         price: commercial.Price,
         imageUrl: item?.images?.[0]?.imageUrl || null,
-        productUrl: product.link || null,
-        supermarket: {
-          name: config.name,
-          city: config.city,
-          state: config.state
-        },
+        productUrl: vtexProductUrl(config, product.link),
         expiresAt: offerExpiresAt(),
         source: config.source
       };
     })
-    .filter(Boolean) as NormalizedOfferInput[];
+    .filter(Boolean) as VtexOfferBase[];
+}
+
+// Preço de cada item numa loja específica, pela simulação de carrinho da VTEX (sem login).
+// Itens sem estoque nessa loja ficam de fora.
+async function simulateVtexStorePrices(
+  config: VtexMarketConfig,
+  store: VtexRegionalStore,
+  skuIds: string[],
+  signal?: AbortSignal
+): Promise<Map<string, number>> {
+  const response = await fetch(`${config.baseUrl}/api/checkout/pub/orderForms/simulation`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', accept: 'application/json' },
+    body: JSON.stringify({
+      items: skuIds.map((id) => ({ id, quantity: 1, seller: store.seller })),
+      postalCode: store.postalCode,
+      country: 'BRA'
+    }),
+    signal
+  });
+
+  if (!response.ok) {
+    throw new Error(`${config.name} simulation failed for ${store.city}: ${response.status}`);
+  }
+
+  const payload = (await response.json()) as {
+    items?: { id?: string; seller?: string; sellingPrice?: number; price?: number; availability?: string }[];
+  };
+  const prices = new Map<string, number>();
+
+  for (const item of payload.items ?? []) {
+    const cents = item.sellingPrice ?? item.price;
+    if (!item.id || item.seller !== store.seller || item.availability !== 'available' || !cents || cents <= 0) {
+      continue;
+    }
+    prices.set(item.id, cents / 100);
+  }
+
+  return prices;
+}
+
+// Pesquisa um termo no catálogo público VTEX de um mercado.
+// Usado pelo robô (lista fixa) e pela busca na hora (termo digitado no site).
+export async function fetchVtexTerm(
+  config: VtexMarketConfig,
+  term: string,
+  options: VtexTermOptions = {}
+): Promise<NormalizedOfferInput[]> {
+  const limit = Math.max(options.limit ?? VTEX_RESULTS_PER_TERM, config.resultsPerTerm ?? 0);
+  const signal = options.timeoutMs ? AbortSignal.timeout(options.timeoutMs) : undefined;
+  const base = await searchVtexCatalog(config, term, limit, signal);
+  const strip = ({ skuId: _skuId, ...offer }: VtexOfferBase) => offer;
+
+  if (!config.regionalStores?.length) {
+    return base.map((offer) => ({
+      ...strip(offer),
+      supermarket: { name: config.name, city: config.city, state: config.state }
+    }));
+  }
+
+  const skuIds = Array.from(new Set(base.map((offer) => offer.skuId).filter(Boolean) as string[]));
+  if (skuIds.length === 0) return [];
+
+  const offers: NormalizedOfferInput[] = [];
+  const results = await Promise.allSettled(
+    config.regionalStores.map((store) => simulateVtexStorePrices(config, store, skuIds, signal))
+  );
+
+  for (const [index, result] of results.entries()) {
+    const store = config.regionalStores[index];
+
+    if (result.status === 'rejected') {
+      if (options.requireAllStores) throw result.reason;
+      console.warn(`${config.name}: preços de ${store.city} indisponíveis para "${term}".`, result.reason);
+      continue;
+    }
+
+    for (const offer of base) {
+      const price = offer.skuId ? result.value.get(offer.skuId) : undefined;
+      if (!price) continue;
+
+      offers.push({
+        ...strip(offer),
+        price,
+        supermarket: { name: config.name, city: store.city, state: config.state }
+      });
+    }
+  }
+
+  return offers;
 }
 
 async function scrapeVtexMarket(config: VtexMarketConfig): Promise<NormalizedOfferInput[]> {
@@ -510,6 +648,14 @@ async function scrapeGiassiApi(): Promise<NormalizedOfferInput[]> {
   return scrapeVtexMarket(vtexMarket('Giassi'));
 }
 
+async function scrapeCooperApi(): Promise<NormalizedOfferInput[]> {
+  return scrapeVtexMarket(vtexMarket('Cooper'));
+}
+
+async function scrapeAtacadaoApi(): Promise<NormalizedOfferInput[]> {
+  return scrapeVtexMarket(vtexMarket('Atacadão'));
+}
+
 export async function scrapeSupermarketOffers(): Promise<NormalizedOfferInput[]> {
   const results: ScraperResult[] = [];
   const scrapers = [
@@ -524,6 +670,14 @@ export async function scrapeSupermarketOffers(): Promise<NormalizedOfferInput[]>
     {
       name: 'Giassi',
       fn: scrapeGiassiApi
+    },
+    {
+      name: 'Cooper',
+      fn: scrapeCooperApi
+    },
+    {
+      name: 'Atacadão',
+      fn: scrapeAtacadaoApi
     },
     {
       name: 'Koch',

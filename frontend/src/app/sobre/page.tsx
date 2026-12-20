@@ -30,7 +30,7 @@ export default function AboutPage() {
 
         <h2>Supermercados acompanhados</h2>
         <p>
-          Hoje acompanhamos redes como Angeloni, Giassi, Bistek, Koch, MM Rosso e Super Moniari. Veja a lista completa
+          Hoje acompanhamos redes como Angeloni, Giassi, Bistek, Cooper, Atacadão, Koch, MM Rosso e Super Moniari. Veja a lista completa
           em <Link href="/ofertas">ofertas por cidade e supermercado</Link>.
         </p>
 

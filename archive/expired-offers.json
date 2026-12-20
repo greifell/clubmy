@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T17:51:11-03:00",
+  "generatedAt": "2026-12-20T12:01:40-03:00",
   "total": 385,
   "items": [
     {
@@ -72,7 +72,7 @@
       "rawText": "8,99\nABSORVENTE MILI NOTURNO\nSUAVE COM ABAS 16UN",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "7c7083b135644288",
@@ -97,7 +97,7 @@
       "rawText": "18 ,99\nAÇÚCAR REFINADO\nCARAVELAS 5KG",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "d7590feba210583c",
@@ -145,7 +145,7 @@
       "rawText": "7 ,98\nADOÇANTE LÍQUIDO\nZERO CAL 100ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "edf9282b66dd200e",
@@ -334,7 +334,7 @@
       "rawText": "2,99\nÁGUA DE COCO\nSOCOCO 200ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "f90056219f34b95a",
@@ -522,7 +522,7 @@
       "rawText": "0,95\nÁGUA MINERAL VALLE\nAZUL COM OU SEM\nGÁS 510ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "4bd0f44868da3dea",
@@ -570,7 +570,7 @@
       "rawText": "12,99\nÁGUA SANITÁRIA\nGIRANDO SOL 5L",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "2555a50d35b6694a",
@@ -782,7 +782,7 @@
       "rawText": "10,99\nALVEJANTE VANISH\nPODER O2 REFIL 240G",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "ca5382cd4d58e679",
@@ -807,7 +807,7 @@
       "rawText": "7,29\nAMACIANTE\nGIRANDO SOL 2L",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "81a6e54d840c150f",
@@ -901,7 +901,7 @@
       "rawText": "2,99\nAVEIA EM FLOCOS\nNATURALE 170G",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "ccd9d9f23dee6db6",
@@ -1395,7 +1395,7 @@
       "rawText": "0,99\nBEBIDA LÁCTEA COLÔNIA\nHOLANDESA 200ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "c71d17cffe635a90",
@@ -1466,7 +1466,7 @@
       "rawText": "3,99\nBEBIDA LÁCTEA\nTIROL 480G",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "c697a42dcc13b134",
@@ -1491,7 +1491,7 @@
       "rawText": "3,99\nBEBIDA LÁCTEA VENEZA OU\nVENECCIA SAQUINHO 900G",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "495ab25fb09be2cc",
@@ -1562,7 +1562,7 @@
       "rawText": "15,99\nBEBIDA VEGETAL NAVEIA\nORIGINAL AVEIA 1L",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "2c53bf53078d928e",
@@ -1587,7 +1587,7 @@
       "rawText": "4 ,99\nBISCOITO CLUB\nSOCIAL 141G",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "aa583f161e10315c",
@@ -1612,7 +1612,7 @@
       "rawText": "2 ,99\nBISCOITO RECHEADO\nTRAKINAS 126G",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "254e49116f685d3e",
@@ -1684,7 +1684,7 @@
       "rawText": "25 ,49\nCAFÉ MELITTA\nTRADICIONAL 500G",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "81e6ecb20e1463be",
@@ -1709,7 +1709,7 @@
       "rawText": "16 ,99\nCAFÉ SOLÚVEL\nNESCAFÉ 160G",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "ec7b67e742108fa6",
@@ -1734,7 +1734,7 @@
       "rawText": "36,99\nCAMARÃO DESC. COZIDO M\nCOSTA SUL 45/80 300G",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "49e81c079470a21e",
@@ -1759,7 +1759,7 @@
       "rawText": "10 ,99\nCAPPUCCINO\nMELITTA 200G",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "27b66e00b2384fbc",
@@ -2742,7 +2742,7 @@
       "rawText": "4,79\nCERVEJA LOHN\nBIER PREMIUM\nLAGER 600ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "550acddfa584a7e9",
@@ -4006,7 +4006,7 @@
       "rawText": "9,89\nCOOKIE JASMINE\nINTEGRAL 120G",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "a786d3dcbff45f86",
@@ -4077,7 +4077,7 @@
       "rawText": "6,49\nCREME DE LEITE\nNATA BLOEMER 300G",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "ef8d0e65b1692b02",
@@ -4102,7 +4102,7 @@
       "rawText": "9,99\nCREME DENTAL COLGATE\nLUMINOUS WHITE 70G",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "c1c903d7d2c920dd",
@@ -4127,7 +4127,7 @@
       "rawText": "5 ,79\nDOCE DE FRUTA\nNÉCTAR 350G",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "bfaed2998af673e3",
@@ -4152,7 +4152,7 @@
       "rawText": "8,99\nDOCE DE LEITE NÉCTAR\nZERO LACTOSE 350G",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "e548efb48c0dd8c2",
@@ -4549,7 +4549,7 @@
       "rawText": "4,99\nENERGÉTICO\nBALY LATA 473ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "f9b01b83377ce0c2",
@@ -4853,7 +4853,7 @@
       "rawText": "24,99\nESPUMANTE\nGARIBALDI MOSCATO\nZERO ÁLCOOL 750ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "3e6b0b76a04ae31a",
@@ -4902,7 +4902,7 @@
       "rawText": "3 ,99\nEXTRATO DE TOMATE\nOLÉ COPO 260G",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "8e107e1717e361dc",
@@ -4973,7 +4973,7 @@
       "rawText": "4,99\nFARINHA DE LINHAÇA KANTY\nDOURADA E MARROM 150G",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "ac0c9eddaae96710",
@@ -5300,7 +5300,7 @@
       "rawText": "12,79\nGRANOLA JASMINE\nINTEGRAL 250G",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "0c970720418d5b4a",
@@ -5626,7 +5626,7 @@
       "rawText": "16,99\nKIT NIELY GOLD\nSHAMPOO + CONDICIONADOR",
       "confidenceScore": 0.88,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "5b2cb73005ed6651",
@@ -5674,7 +5674,7 @@
       "rawText": "9,97\nLANCHE FATIADO\nFIAMBRE JCW 500G",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "526acf45777410ee",
@@ -5885,7 +5885,7 @@
       "rawText": "79,99\nLOMBO DE BACALHAU\nSEM PELE E SEM\nESPINHA COSTA SUL 500G",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "f90c43fce7f83f1a",
@@ -5933,7 +5933,7 @@
       "rawText": "7,49\nMARGARINA BECEL\nÔMEGA 6 COM SAL 500G",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "422bbf812584f30e",
@@ -5958,7 +5958,7 @@
       "rawText": "7,49\nMASSA ITALIANY 500G\nPASTEL OU LASANHA",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "6dbb845211e20af7",
@@ -6031,7 +6031,7 @@
       "rawText": "7 ,69\nÓLEO DE SOJA\nSOYA PET 900ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "76863de8f585717d",
@@ -6079,7 +6079,7 @@
       "rawText": "17 ,97\nPANETTONE CASAREDO\nGOTAS DE CHOC. OU\nFRUTAS 400G",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "dd91580f2f458e21",
@@ -6104,7 +6104,7 @@
       "rawText": "9 ,97\nPÃO DE ALHO CHEF LINO\nTRADICIONAL 310G",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "e69e83a62a2e93f8",
@@ -6129,7 +6129,7 @@
       "rawText": "5 ,99\nPÃO FARIAS FORMA 500G\n/ BISNAGUINHA 300G",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "9910948e258e3c27",
@@ -6453,7 +6453,7 @@
       "rawText": "5,99\nQUEIJO FATIADO\nMUSSARELA BLOEMER 150G",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "7236a90271ee192c",
@@ -6756,7 +6756,7 @@
       "rawText": "10,99\nREFRIGERANTE\nCOCA-COLA 2L",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "6b6457db34c400f8",
@@ -7407,7 +7407,7 @@
       "rawText": "5,99\nREQUEIJÃO GRAN\nMESTRI 180G",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "44e2c712994eecdd",
@@ -7502,7 +7502,7 @@
       "rawText": "2,29\nSABONETE\nNIVEA 85G",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "ea4d9bd6d2ba7325",
@@ -7550,7 +7550,7 @@
       "rawText": "8,99\nSAPONÁCEO RADIUM\nCREMOSO 450ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "7e28b53fcd61177f",
@@ -7598,7 +7598,7 @@
       "rawText": "7,99\nSIDRA\nCELEBRATE 660ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "5c7b02516141da53",
@@ -7994,7 +7994,7 @@
       "rawText": "14 ,99\nTEMPERO ARGENTINO\nMOLINOS COM AZEITE\nDE OLIVA 500ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "8609c6e39837f778",
@@ -8043,7 +8043,7 @@
       "rawText": "8 ,99\nVINAGRE BALSÂMICO\nHEINIG 250ML",
       "confidenceScore": 0.96,
       "status": "expired",
-      "capturedAt": "2026-12-19T20:51:11.442Z"
+      "capturedAt": "2026-12-20T15:01:39.878Z"
     },
     {
       "productId": "e125d6046fe670d4",

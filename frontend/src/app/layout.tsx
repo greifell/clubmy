@@ -13,8 +13,12 @@ export const metadata: Metadata = {
   title: 'ClubMy Ofertas — menor preço nos supermercados de SC',
   description: 'Compare as ofertas dos encartes dos supermercados de Santa Catarina e encontre o menor preço.',
   icons: { icon: '/clubmy-logo.svg' },
-  // Meta tag de verificação do site no AdSense.
-  ...(ADSENSE_CLIENT ? { other: { 'google-adsense-account': ADSENSE_CLIENT } } : {})
+  other: {
+    // Verificação do site na Lomadee (programa de afiliados).
+    lomadee: '2324685',
+    // Meta tag de verificação do site no AdSense.
+    ...(ADSENSE_CLIENT ? { 'google-adsense-account': ADSENSE_CLIENT } : {})
+  }
 };
 
 export const viewport: Viewport = {

@@ -9,8 +9,12 @@ const offerQuerySchema = z.object({
   city: z.string().optional(),
   category: z.nativeEnum(Category).optional(),
   search: z.string().optional(),
-  supermarket: z.string().optional()
+  supermarket: z.string().optional(),
+  page: z.coerce.number().int().min(1).max(1000).optional(),
+  pageSize: z.coerce.number().int().min(1).max(5000).optional()
 });
+
+const DEFAULT_PAGE_SIZE_WHEN_PAGED = 2000;
 
 export async function getRegions(_req: Request, res: Response) {
   const data = await listRegions();
@@ -29,9 +33,14 @@ export async function getOffers(req: Request, res: Response) {
     return res.status(400).json({ error: 'Parâmetros inválidos', details: parseResult.error.format() });
   }
 
-  const offers = await listOffers(parseResult.data);
+  const { page, pageSize, ...filters } = parseResult.data;
+  // Sem "page", mantém o comportamento antigo (até 5.000 ofertas numa resposta só).
+  const paging = page
+    ? { page, pageSize: pageSize ?? DEFAULT_PAGE_SIZE_WHEN_PAGED }
+    : { page: 1, pageSize: pageSize ?? 5000 };
+  const { offers, hasMore } = await listOffers(filters, paging);
   const ranked = rankBestOffers(offers as never);
-  return res.json({ offers: ranked, total: ranked.length });
+  return res.json({ offers: ranked, total: ranked.length, page: paging.page, pageSize: paging.pageSize, hasMore });
 }
 
 

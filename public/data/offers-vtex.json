@@ -1,7 +1,32 @@
 {
-  "generatedAt": "2026-12-22T13:28:37-03:00",
-  "total": 62,
+  "generatedAt": "2026-12-22T19:42:58-03:00",
+  "total": 159,
   "items": [
+    {
+      "productId": "e32414f86e65de0d",
+      "productName": "ABSOLUT SPRITE LATA 269ML",
+      "brand": "LATA",
+      "description": "ABSOLUT SPRITE LATA 269ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 5.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "5,99\nABSOLUT SPRITE\nLATA 269ML\nOFERTAS VÁLIDAS DE\nQUARTA A DOMINGO 23 a 27/12/2026",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
     {
       "productId": "81fdb597454abeae",
       "productName": "AÇÚCAR DEMERARA MINAMEL 1KG",
@@ -25,7 +50,207 @@
       "rawText": "5 ,98\nAÇÚCAR DEMERARA\nMINAMEL 1KG",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
+    },
+    {
+      "productId": "60869ad592be4fc1",
+      "productName": "ÁGUA DA PEDRA SABORIZADA 1,5L",
+      "brand": "SABORIZADA",
+      "description": "ÁGUA DA PEDRA SABORIZADA 1,5L",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 2.29,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "2,29\nÁGUA DA PEDRA\nSABORIZADA 1,5L",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "1e46d5c1b994fb89",
+      "productName": "ÁGUA DA PEDRA SABORIZADA 350ML",
+      "brand": "SABORIZADA",
+      "description": "ÁGUA DA PEDRA SABORIZADA 350ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 5.79,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "5,79\nÁGUA DA PEDRA\nSABORIZADA 350ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "e9a7f7c6850fea38",
+      "productName": "ÁGUA DE COCO MAIS COCO 1L",
+      "brand": "COCO",
+      "description": "ÁGUA DE COCO MAIS COCO 1L",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 7.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "7,99\nÁGUA DE COCO\nMAIS COCO 1L",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "eecb5d46e534a5c2",
+      "productName": "ÁGUA MINERAL CRYSTAL COM GÁS 1,5L",
+      "brand": "GÁS",
+      "description": "ÁGUA MINERAL CRYSTAL COM GÁS 1,5L",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 4.09,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "4 ,09\nÁGUA MINERAL\nCRYSTAL COM GÁS 1,5L",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "bd6ecf8cc3c8e875",
+      "productName": "ÁGUA MINERAL CRYSTAL SEM GÁS 1,5L",
+      "brand": "GÁS",
+      "description": "ÁGUA MINERAL CRYSTAL SEM GÁS 1,5L",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 3.79,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "3 ,79\nÁGUA MINERAL\nCRYSTAL SEM GÁS 1,5L",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "915988140cf39a2e",
+      "productName": "ÁGUA MINERAL DA PEDRA SEM GÁS 5L",
+      "brand": "GÁS",
+      "description": "ÁGUA MINERAL DA PEDRA SEM GÁS 5L",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 2.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "2,99\nÁGUA MINERAL DA\nPEDRA SEM GÁS 5L",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "f3884195ab40ef81",
+      "productName": "ÁGUA MINERAL VALLE AZUL, FLORESTA OU CRISTALINA COM GÁS 500ML / 510ML",
+      "brand": "GÁS",
+      "description": "ÁGUA MINERAL VALLE AZUL, FLORESTA OU CRISTALINA COM GÁS 500ML / 510ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 1.05,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "1,05\nÁGUA MINERAL VALLE AZUL,\nFLORESTA OU CRISTALINA\nCOM GÁS 500ML / 510ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "ad16e9f1c9f9cd13",
+      "productName": "AGUARDENTE VELHO BARREIRO VIDRO 910ML",
+      "brand": "VIDRO",
+      "description": "AGUARDENTE VELHO BARREIRO VIDRO 910ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 12.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "12,99\nAGUARDENTE VELHO\nBARREIRO VIDRO 910ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
     },
     {
       "productId": "5a4a6f780fccb90b",
@@ -50,7 +275,32 @@
       "rawText": "3,99\nÁLCOOL DA ILHA\n46,2% 500ML",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
+    },
+    {
+      "productId": "47ea4602abc48da7",
+      "productName": "ALIMENTO DE SOJA ADES SABORES 1L",
+      "brand": "SABORES",
+      "description": "ALIMENTO DE SOJA ADES SABORES 1L",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 7.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "7,99\nALIMENTO DE SOJA\nADES SABORES 1L",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
     },
     {
       "productId": "4878eb565a008a90",
@@ -75,7 +325,7 @@
       "rawText": "10,99\nANÉIS DE CEBOLA\nBEM BRASIL 400G",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
     },
     {
       "productId": "859a3cc2e783f18b",
@@ -100,7 +350,7 @@
       "rawText": "5,29\nAPARELHO DEPILATÓRIO\nVENUS SIMPLY3 1UN",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
     },
     {
       "productId": "10f3711d0e410b13",
@@ -125,7 +375,7 @@
       "rawText": "16 ,99\nARROZ PARBOILIZADO\nDELLARROZ 5KG",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
     },
     {
       "productId": "4981ef6972f81d0d",
@@ -150,7 +400,7 @@
       "rawText": "4 ,99\nBARRA DE CHOCOLATE AO\nLEITE NEUGEBAUER 80G",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
     },
     {
       "productId": "4abcfb6c44bf471c",
@@ -175,7 +425,157 @@
       "rawText": "6,99\nBATATA CARINHAS\nBEM BRASIL 400G",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
+    },
+    {
+      "productId": "da4e49764e018e66",
+      "productName": "BEATS LATA 269ML",
+      "brand": "LATA",
+      "description": "BEATS LATA 269ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 6.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "6,99\nBEATS\nLATA 269ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "7462f14febe67eac",
+      "productName": "BEATS LONG NECK 269ML",
+      "brand": "NECK",
+      "description": "BEATS LONG NECK 269ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 7.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "7,99\nBEATS LONG NECK\n269ML\nOFERTAS VÁLIDAS DE\nQUARTA A DOMINGO 23 a 27/12/2026",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "f3cb41786df84e35",
+      "productName": "BEBIDA ADOÇADA MAC FRUIT LARANJA 1,5L",
+      "brand": "LARANJA",
+      "description": "BEBIDA ADOÇADA MAC FRUIT LARANJA 1,5L",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 6.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "6,99\nBEBIDA ADOÇADA MAC\nFRUIT LARANJA 1,5L",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "6cb02226ed244e34",
+      "productName": "BEBIDA ADOÇADA MAC FRUIT LARANJA 2,8L",
+      "brand": "LARANJA",
+      "description": "BEBIDA ADOÇADA MAC FRUIT LARANJA 2,8L",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 14.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "14,99\nBEBIDA ADOÇADA MAC\nFRUIT LARANJA 2,8L",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "9f768e8905b3c862",
+      "productName": "BEBIDA KAPO 200ML",
+      "brand": "KAPO",
+      "description": "BEBIDA KAPO 200ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 2.49,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "2 ,49\nBEBIDA\nKAPO 200ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "667b20ea4b1198d1",
+      "productName": "BEBIDA LÁCTEA CHOCOLEITE 260ML",
+      "brand": "CHOCOLEITE",
+      "description": "BEBIDA LÁCTEA CHOCOLEITE 260ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 3.79,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "3,79\nBEBIDA LÁCTEA\nCHOCOLEITE 260ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
     },
     {
       "productId": "445e9244e83d74b8",
@@ -200,7 +600,7 @@
       "rawText": "4 ,99\nBISCOITO CLUB\nSOCIAL ORIGINAL 144G",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
     },
     {
       "productId": "773816dcdcc2943e",
@@ -225,7 +625,7 @@
       "rawText": "4,89\nBISCOITO ORQUÍDEA 320G\nLEITE, MARIA OU MAIZENA",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
     },
     {
       "productId": "9302093a898cf9a7",
@@ -250,7 +650,7 @@
       "rawText": "4,99\nBISCOITO ORQUÍDEA\nÁGUA E SAL 320G",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
     },
     {
       "productId": "fdc008d11a7f05f4",
@@ -275,7 +675,7 @@
       "rawText": "0 ,99\nBISCOITO\nRECHEADO GLUB 80G",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
     },
     {
       "productId": "5cfdbc7c8e83e588",
@@ -300,7 +700,7 @@
       "rawText": "3 ,49\nBISCOITO\nRECHEADO OREO 90G",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
     },
     {
       "productId": "f6a4b8ed8a3177c5",
@@ -325,7 +725,32 @@
       "rawText": "0 ,99\nBISCOITO SALGADO\nSALKIM BACON 90G",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
+    },
+    {
+      "productId": "254e49116f685d3e",
+      "productName": "BITTER CAMPARI 998ML",
+      "brand": "CAMPARI",
+      "description": "BITTER CAMPARI 998ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 49.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "49,99\nBITTER\nCAMPARI 998ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
     },
     {
       "productId": "4fc2df0f0e1b6330",
@@ -350,7 +775,7 @@
       "rawText": "9,99\nBOLINHO DE TILÁPIA\nCOSTA SUL 270G",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
     },
     {
       "productId": "0b4de82d423426dd",
@@ -375,7 +800,7 @@
       "rawText": "21 ,99\nCAFÉ 3 CORAÇÕES\nLEVE 500G PAGUE 475G",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
     },
     {
       "productId": "aafdc4ca97ec3459",
@@ -400,7 +825,7 @@
       "rawText": "9 ,99\nCAFÉ COM LEITE\nMELITTA 200G",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
     },
     {
       "productId": "1eb9da4c0cc4292c",
@@ -425,7 +850,432 @@
       "rawText": "27,99\nCAMARÃO SEM CABEÇA COZIDO\n45-80 MÉDIO COSTA SUL 300G",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
+    },
+    {
+      "productId": "c913d07de70c73cf",
+      "productName": "CERVEJA AMSTEL LATA 350ML",
+      "brand": "LATA",
+      "description": "CERVEJA AMSTEL LATA 350ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 2.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "2 ,99\nCERVEJA AMSTEL\nLATA 350ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "205fe3858145e04f",
+      "productName": "CERVEJA BRAHMA MALZBIER LATA 350ML",
+      "brand": "LATA",
+      "description": "CERVEJA BRAHMA MALZBIER LATA 350ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 5.45,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "5 ,45\nCERVEJA BRAHMA\nMALZBIER LATA 350ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "ec1d11ba2051d50a",
+      "productName": "CERVEJA BRAHMA MALZBIER LONG NECK 355ML",
+      "brand": "NECK",
+      "description": "CERVEJA BRAHMA MALZBIER LONG NECK 355ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 6.79,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "6,79\nCERVEJA BRAHMA MALZBIER\nLONG NECK 355ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "c5c6efc3a1578d16",
+      "productName": "CERVEJA BRAHMA ZERO ÁLCOOL LATA 350ML",
+      "brand": "LATA",
+      "description": "CERVEJA BRAHMA ZERO ÁLCOOL LATA 350ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 3.59,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "3,59\nCERVEJA BRAHMA ZERO\nÁLCOOL LATA 350ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "891731c462401fa0",
+      "productName": "CERVEJA BUDWEISER LATA 350ML",
+      "brand": "LATA",
+      "description": "CERVEJA BUDWEISER LATA 350ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 4.35,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "4 ,35\nCERVEJA BUDWEISER\nLATA 350ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "174ae3d35591bd26",
+      "productName": "CERVEJA BUDWEISER LONG NECK 330ML PILSEN OU ZERO ÁLCOOL",
+      "brand": "ÁLCOOL",
+      "description": "CERVEJA BUDWEISER LONG NECK 330ML PILSEN OU ZERO ÁLCOOL",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 5.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "5,99\nCERVEJA BUDWEISER\nLONG NECK 330ML\nPILSEN OU ZERO ÁLCOOL",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "0fbb69ff892eac9e",
+      "productName": "CERVEJA CORONA EXTRA LONG NECK 330ML",
+      "brand": "NECK",
+      "description": "CERVEJA CORONA EXTRA LONG NECK 330ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 6.89,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "6,89\nCERVEJA CORONA EXTRA\nLONG NECK 330ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "b52ebf27a9a10665",
+      "productName": "CERVEJA HEINEKEN 350ML PILSEN OU ZERO ÁLCOOL",
+      "brand": "ÁLCOOL",
+      "description": "CERVEJA HEINEKEN 350ML PILSEN OU ZERO ÁLCOOL",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 4.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "4,99\nCERVEJA HEINEKEN 350ML\nPILSEN OU ZERO ÁLCOOL",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "c72c65db449ffb81",
+      "productName": "CERVEJA KAISER LATA 350ML",
+      "brand": "LATA",
+      "description": "CERVEJA KAISER LATA 350ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 2.79,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "2 ,79\nCERVEJA KAISER\nLATA 350ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "f431d4ae1e9ea835",
+      "productName": "CERVEJA LOHN BIER PILSEN CRICIÚMA 355ML",
+      "brand": "CRICIÚMA",
+      "description": "CERVEJA LOHN BIER PILSEN CRICIÚMA 355ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 3.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "3,99\nCERVEJA LOHN BIER PILSEN\nCRICIÚMA 355ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "bb3feebaed7fa11a",
+      "productName": "CERVEJA LOHN BIER PREMIUM LAGER 600ML",
+      "brand": "LAGER",
+      "description": "CERVEJA LOHN BIER PREMIUM LAGER 600ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 4.79,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "4 ,79\nCERVEJA LOHN BIER\nPREMIUM LAGER 600ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "47205736e1e54342",
+      "productName": "CERVEJA MICHELOB ULTRA LONG NECK 330ML",
+      "brand": "NECK",
+      "description": "CERVEJA MICHELOB ULTRA LONG NECK 330ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 6.59,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "6,59\nCERVEJA MICHELOB\nULTRA LONG NECK 330ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "9c2d233dcc3c8c39",
+      "productName": "CERVEJA ORIGINAL LATA 350ML",
+      "brand": "LATA",
+      "description": "CERVEJA ORIGINAL LATA 350ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 4.69,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "4 ,69\nCERVEJA ORIGINAL\nLATA 350ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "6c044a255b7e3b31",
+      "productName": "CERVEJA ORIGINAL LATA 350ML FARDO 12UN",
+      "brand": "LATA",
+      "description": "CERVEJA ORIGINAL LATA 350ML FARDO 12UN",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 55.08,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "55,08\nCERVEJA ORIGINAL\nLATA 350ML FARDO 12UN\nR$",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "dec8473dfd4c4aa9",
+      "productName": "CERVEJA PROIBIDA LATA 350ML",
+      "brand": "LATA",
+      "description": "CERVEJA PROIBIDA LATA 350ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 2.19,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "2 ,19\nCERVEJA PROIBIDA\nLATA 350ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "3a7772cabf2f9da6",
+      "productName": "CERVEJA SCHIN LATA 350ML",
+      "brand": "LATA",
+      "description": "CERVEJA SCHIN LATA 350ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 2.69,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "2 ,69\nCERVEJA SCHIN\nLATA 350ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "508c06d4e6520a93",
+      "productName": "CERVEJA SOL PREMIUM LONG NECK 330ML",
+      "brand": "NECK",
+      "description": "CERVEJA SOL PREMIUM LONG NECK 330ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 5.38,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "5 ,38\nCERVEJA SOL PREMIUM\nLONG NECK 330ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
     },
     {
       "productId": "251981901bd7e496",
@@ -450,7 +1300,82 @@
       "rawText": "5,99\nCERVEJA SPATEN\nLONG NECK 330ML",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
+    },
+    {
+      "productId": "f3afc933fd71fdfc",
+      "productName": "CERVEJA STELLA ARTOIS LONG NECK 330ML",
+      "brand": "NECK",
+      "description": "CERVEJA STELLA ARTOIS LONG NECK 330ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 6.78,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "6,78\nCERVEJA STELLA ARTOIS\nLONG NECK 330ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "95ecb09a4f9cc57b",
+      "productName": "CERVEJA STELLA ARTOIS PURE GOLD L. N. 330ML",
+      "brand": "GOLD",
+      "description": "CERVEJA STELLA ARTOIS PURE GOLD L. N. 330ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 6.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "6,99\nCERVEJA STELLA ARTOIS\nPURE GOLD L. N. 330ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "c43a0af073821372",
+      "productName": "CERVEJA VERANO ULTRA 350ML",
+      "brand": "ULTRA",
+      "description": "CERVEJA VERANO ULTRA 350ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 3.69,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "3 ,69\nCERVEJA VERANO\nULTRA 350ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
     },
     {
       "productId": "7f23a4b3a3abd48e",
@@ -475,7 +1400,7 @@
       "rawText": "11,99\nCHICKEN CRISPY\nSEARA 300G",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
     },
     {
       "productId": "40922e6c975ab610",
@@ -500,7 +1425,82 @@
       "rawText": "6 ,99\nCHOCO BISCUIT\nBAUDUCCO 80G",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
+    },
+    {
+      "productId": "7b34b4611bd269b9",
+      "productName": "CHOPP LOHN BIER PILSEN PET 1L",
+      "brand": "PET",
+      "description": "CHOPP LOHN BIER PILSEN PET 1L",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 7.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "7 ,99\nCHOPP LOHN BIER\nPILSEN PET 1L",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "f63a6928387a1d77",
+      "productName": "CHOPP LOHN BIER PREMIUM LAGER PET 1L",
+      "brand": "PET",
+      "description": "CHOPP LOHN BIER PREMIUM LAGER PET 1L",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 6.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "6 ,99\nCHOPP LOHN BIER\nPREMIUM LAGER PET 1L",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "562b9a574055a6e0",
+      "productName": "CHOPP LOHN BIER ULTRA PET 1L",
+      "brand": "PET",
+      "description": "CHOPP LOHN BIER ULTRA PET 1L",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 9.98,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "9 ,98\nCHOPP LOHN BIER\nULTRA PET 1L",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
     },
     {
       "productId": "7fc1d99dea49adcc",
@@ -525,7 +1525,7 @@
       "rawText": "3,99\nCOCA-COLA VIDRO\nDESCARTÁVEL 250ML",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
     },
     {
       "productId": "bde9fde636a5185a",
@@ -550,7 +1550,57 @@
       "rawText": "2 ,99\nCOCO RALADO\nÚMIDO E ADOÇADO\nITAPARICA 100G",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
+    },
+    {
+      "productId": "08899b4053ac12b2",
+      "productName": "CONHAQUE DREHER 900ML",
+      "brand": "DREHER",
+      "description": "CONHAQUE DREHER 900ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 17.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "17,99\nCONHAQUE\nDREHER 900ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "0125e94768c934a7",
+      "productName": "COQUETEL COROTE 500ML",
+      "brand": "COROTE",
+      "description": "COQUETEL COROTE 500ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 3.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "3,99\nCOQUETEL\nCOROTE 500ML\nOFERTAS VÁLIDAS DE\nQUARTA A DOMINGO 23 a 27/12/2026",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
     },
     {
       "productId": "486d3855e636e670",
@@ -575,7 +1625,32 @@
       "rawText": "10 ,99\nCREME DE AVELÃ\nNUTELLA 140G",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
+    },
+    {
+      "productId": "7fd9fc15d713be6d",
+      "productName": "DEL VALLE FRUT 1,5L",
+      "brand": "FRUT",
+      "description": "DEL VALLE FRUT 1,5L",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 6.69,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "6,69\nDEL VALLE\nFRUT 1,5L",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
     },
     {
       "productId": "4b2944c821d73d28",
@@ -600,7 +1675,7 @@
       "rawText": "1,99\nDETERGENTE\nGIRANDO SOL 500ML",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
     },
     {
       "productId": "ba30c529cc1aff6d",
@@ -625,7 +1700,132 @@
       "rawText": "4,99\nEMPANADO SEARA\nRECHEADO 110G",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
+    },
+    {
+      "productId": "bfbd75e0035585df",
+      "productName": "Energético Baly 1L",
+      "brand": "Baly",
+      "description": "Energético Baly 1L",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 10.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "10,99\nEnergético\nBaly 1L",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "2da3fd91a042dc31",
+      "productName": "Energético Baly 250ml",
+      "brand": "Baly",
+      "description": "Energético Baly 250ml",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 4.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "4,99\nEnergético\nBaly 250ml",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "5690a371c80e012f",
+      "productName": "Energético Baly 2L",
+      "brand": "Baly",
+      "description": "Energético Baly 2L",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 7.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "7,99\nEnergético\nBaly 2L",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "2be69eaf31f54deb",
+      "productName": "Energético Baly 473ml",
+      "brand": "Baly",
+      "description": "Energético Baly 473ml",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 7.59,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "7,59\nEnergético\nBaly 473ml",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "162caf2fd80e8d06",
+      "productName": "Energético Baly Celebrate 250ml",
+      "brand": "Celebrate",
+      "description": "Energético Baly Celebrate 250ml",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 3.88,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "3,88\nEnergético Baly\nCelebrate 250ml",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
     },
     {
       "productId": "248937cabf46a2fa",
@@ -638,10 +1838,10 @@
       "price": 8.49,
       "listPrice": null,
       "available": true,
-      "validFrom": "2026-12-21",
-      "validUntil": "2026-12-24",
-      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_3d7b7e5b141c41a09d665cfe74d1d489.pdf",
-      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_3d7b7e5b141c41a09d665cfe74d1d489.pdf",
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
       "imageUrl": null,
       "categories": [
         "Supermercado",
@@ -650,7 +1850,82 @@
       "rawText": "8,49\nENERGÉTICO\nRED BULL 250ML",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "359164a368d2902f",
+      "productName": "ENERGÉTICO RED HORSE 2L",
+      "brand": "HORSE",
+      "description": "ENERGÉTICO RED HORSE 2L",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 7.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "7,99\nENERGÉTICO\nRED HORSE 2L",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "974d05ff7bbfacbb",
+      "productName": "ENERGÉTICO RED HORSE 473ML",
+      "brand": "HORSE",
+      "description": "ENERGÉTICO RED HORSE 473ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 3.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "3 ,99\nENERGÉTICO RED\nHORSE 473ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "15ad109d3941d6c9",
+      "productName": "ESPUMANTE ARGENTINO MUMM 750ML",
+      "brand": "MUMM",
+      "description": "ESPUMANTE ARGENTINO MUMM 750ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 54.9,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "54,90\nESPUMANTE ARGENTINO\nMUMM 750ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
     },
     {
       "productId": "da43d04fd696a77d",
@@ -675,7 +1950,57 @@
       "rawText": "30,90\nESPUMANTE AURORA\nMOSCATEL 750ML",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
+    },
+    {
+      "productId": "2adca5ea9dd166d6",
+      "productName": "ESPUMANTE GARIBALDI MOSCATO OU ROSÉ ZERO ÁLCOOL 750ML",
+      "brand": "ÁLCOOL",
+      "description": "ESPUMANTE GARIBALDI MOSCATO OU ROSÉ ZERO ÁLCOOL 750ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 27.9,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "27,90\nESPUMANTE GARIBALDI\nMOSCATO OU ROSÉ ZERO\nÁLCOOL 750ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "8d5274b9c0be13ed",
+      "productName": "ESPUMANTE GARIBALDI PRIMÍCIAS 660ML",
+      "brand": "PRIMÍCIAS",
+      "description": "ESPUMANTE GARIBALDI PRIMÍCIAS 660ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 21.9,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "21,90\nESPUMANTE GARIBALDI\nPRIMÍCIAS 660ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
     },
     {
       "productId": "e6aa3fe088a1f7db",
@@ -700,7 +2025,7 @@
       "rawText": "7,69\nFARELO DE AVEIA\nGRANOMEL 500G",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
     },
     {
       "productId": "09ed804dcf58401c",
@@ -725,7 +2050,7 @@
       "rawText": "3,95\nFARINHA DE TRIGO\nORQUÍDEA 1KG",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
     },
     {
       "productId": "c2672c92bdd4ff4b",
@@ -750,7 +2075,7 @@
       "rawText": "10,98\nFARINHA ESPECIAL\nURBANO ZERO GLÚTEN 1KG",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
     },
     {
       "productId": "1e5d4b2bf5bcf504",
@@ -775,7 +2100,32 @@
       "rawText": "16,99\nFILÉ DE SALMÃO COM\nPELE COSTA SUL 125G",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
+    },
+    {
+      "productId": "4dce143f2c191a96",
+      "productName": "FRISANTE RELAX 750ML",
+      "brand": "RELAX",
+      "description": "FRISANTE RELAX 750ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 20.9,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "20,90\nFRISANTE\nRELAX 750ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
     },
     {
       "productId": "9c7930d3a04a3ac0",
@@ -800,7 +2150,107 @@
       "rawText": "2,99\nGELATINA\nAPTIVA ZERO 12G",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
+    },
+    {
+      "productId": "fb990529ead47062",
+      "productName": "Gin Intencion 473ml",
+      "brand": "Intencion",
+      "description": "Gin Intencion 473ml",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 3.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "3,99\nGin Intencion\n473ml",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "6921a7c41b6dae4c",
+      "productName": "Gin Intencion 900ml",
+      "brand": "Intencion",
+      "description": "Gin Intencion 900ml",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 4.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "4,99\nGin Intencion\n900ml",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "528d7cf7050c65af",
+      "productName": "GIN ROCKS 995ML",
+      "brand": "ROCKS",
+      "description": "GIN ROCKS 995ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 29.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "29,99\nGIN ROCKS\n995ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "fe693a0bcef031c4",
+      "productName": "GIN TANQUERAY 750ML",
+      "brand": "TANQUERAY",
+      "description": "GIN TANQUERAY 750ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 99.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "99,99\nGIN TANQUERAY\n750ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
     },
     {
       "productId": "147bb9b452a596f6",
@@ -825,7 +2275,32 @@
       "rawText": "16,99\nINSETICIDA SBP\nMULTI EMBALAGEM\nECONÔMICA 380ML",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
+    },
+    {
+      "productId": "f87add986d886b91",
+      "productName": "KIT COCA-COLA + FANTA GUARANÁ 2L",
+      "brand": "GUARANÁ",
+      "description": "KIT COCA-COLA + FANTA GUARANÁ 2L",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 16.79,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "16 ,79\nKIT COCA-COLA +\nFANTA GUARANÁ 2L",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
     },
     {
       "productId": "ce93d5c3f90e1971",
@@ -850,7 +2325,32 @@
       "rawText": "26,99\nKIT PANTENE\nSHAMPOO 350ML +\nCONDICIONADOR 175ML",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
+    },
+    {
+      "productId": "9f567eca1885c261",
+      "productName": "KOMBUCHA BENJAMIM 400ML",
+      "brand": "BENJAMIM",
+      "description": "KOMBUCHA BENJAMIM 400ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 11.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "11,99\nKOMBUCHA\nBENJAMIM 400ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
     },
     {
       "productId": "4f6dfe44db39dbb8",
@@ -875,7 +2375,7 @@
       "rawText": "10,99\nLASANHA SEARA\nBOLONHESA 600G",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
     },
     {
       "productId": "5f531b5b370827a5",
@@ -900,7 +2400,7 @@
       "rawText": "22,59\nLAVA ROUPAS LÍQUIDO\nGIRANDO SOL 3L",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
     },
     {
       "productId": "a38429d356318e74",
@@ -925,7 +2425,7 @@
       "rawText": "4 ,99\nLEITE CONDENSADO\nTRIÂNGULO SEMI. 395G",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
     },
     {
       "productId": "8a50f0557ef0cf9f",
@@ -950,7 +2450,32 @@
       "rawText": "5 ,99\nLEITE DE COCO\nSOCOCO VIDRO 200ML",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
+    },
+    {
+      "productId": "a17f5858a6cde070",
+      "productName": "LICOR ORIGINAL 700ML",
+      "brand": "ORIGINAL",
+      "description": "LICOR ORIGINAL 700ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 135,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "135,00\nLICOR 43\nORIGINAL 700ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
     },
     {
       "productId": "165f05b20790435a",
@@ -975,7 +2500,7 @@
       "rawText": "10,99\nLIMPADOR PERFUMADO\nCOALA 120ML",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
     },
     {
       "productId": "bdea7bbee6b44b49",
@@ -1000,7 +2525,7 @@
       "rawText": "10,99\nLINGUIÇA TIPO\nCALABRESA SEARA 400G",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
     },
     {
       "productId": "f3fdec89ddf08675",
@@ -1025,7 +2550,7 @@
       "rawText": "6,99\nMARGARINA\nDELÍCIA 500G",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
     },
     {
       "productId": "7eb56a5e7f1f0899",
@@ -1050,7 +2575,7 @@
       "rawText": "4,99\nMASSA DE PASTEL\nYONARA 400G",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
     },
     {
       "productId": "d13b501070574c19",
@@ -1075,7 +2600,7 @@
       "rawText": "2,99\nMASSA SÊMOLA ORQUÍDEA\nESPAGUETE 500G",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
     },
     {
       "productId": "7a18dd3cf1305d0e",
@@ -1100,7 +2625,7 @@
       "rawText": "5,99\nMISTURA BOLO\nORQUÍDEA SACHÊ 350G",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
     },
     {
       "productId": "3255518ad04c60e8",
@@ -1125,7 +2650,7 @@
       "rawText": "6,99\nMORTADELA\nFATIADA JCW 500G",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
     },
     {
       "productId": "a35524ae301e7c37",
@@ -1150,7 +2675,32 @@
       "rawText": "6,99\nNATA\nBLOEMER 300G",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
+    },
+    {
+      "productId": "c2986859cfc15b69",
+      "productName": "Nesta embalagem a unidade sai",
+      "brand": null,
+      "description": "Nesta embalagem a unidade sai",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 4.59,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "4,59\nNesta\nembalagem\na unidade sai por",
+      "confidenceScore": 0.83,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
     },
     {
       "productId": "2ce0298602d61052",
@@ -1175,7 +2725,7 @@
       "rawText": "7 ,49\nÓLEO DE SOJA VITALIV\nOU VILA VELHA PET 900ML",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
     },
     {
       "productId": "4f8604ee13db8c93",
@@ -1200,7 +2750,7 @@
       "rawText": "5 ,99\nPÃO BAUDUCCO\nTRADICIONAL 390G",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
     },
     {
       "productId": "dd91580f2f458e21",
@@ -1225,7 +2775,7 @@
       "rawText": "9 ,97\nPÃO DE ALHO CHEF LINO\nTRADICIONAL 310G",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
     },
     {
       "productId": "d4164a3d0e4fe86c",
@@ -1250,7 +2800,7 @@
       "rawText": "8 ,99\nPÊSSEGO METADES\nBELLA COLINA 450G\nLimite 6un. por CPF",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
     },
     {
       "productId": "ea4d55d21908c981",
@@ -1275,7 +2825,7 @@
       "rawText": "14,99\nPIZZA\nSEARA 460G",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
     },
     {
       "productId": "bce59bb8d615fa9b",
@@ -1300,7 +2850,7 @@
       "rawText": "6,99\nPOLENTA PALITO CONGELADA\nEASY CHEF 1,1KG",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
     },
     {
       "productId": "8fc7c65e37f92737",
@@ -1325,7 +2875,7 @@
       "rawText": "6,99\nPRESUNTO FATIADO\nSEARA 180G",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
     },
     {
       "productId": "aee740207838ae15",
@@ -1350,7 +2900,7 @@
       "rawText": "32,99\nQUEIJO COLONIAL\nREDINHA BLOEMER KG",
       "confidenceScore": 0.88,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
     },
     {
       "productId": "3d999fb93ccaf75b",
@@ -1375,7 +2925,7 @@
       "rawText": "10,99\nQUEIJO FATIADO\nMUSSARELA BLOEMER 300G",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
     },
     {
       "productId": "e81196890eb785fe",
@@ -1388,19 +2938,394 @@
       "price": 1.39,
       "listPrice": null,
       "available": true,
-      "validFrom": "2026-12-21",
-      "validUntil": "2026-12-24",
-      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_3d7b7e5b141c41a09d665cfe74d1d489.pdf",
-      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_3d7b7e5b141c41a09d665cfe74d1d489.pdf",
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
       "imageUrl": null,
       "categories": [
         "Supermercado",
         "Ofertas"
       ],
-      "rawText": "1,39\nREFRIGERANTE\nÁGUA DA SERRA 200ML",
+      "rawText": "1,39\nREFRIGERANTE ÁGUA\nDA SERRA 200ML",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "1457575e23902c5d",
+      "productName": "REFRIGERANTE ÁGUA DA SERRA 2L",
+      "brand": "SERRA",
+      "description": "REFRIGERANTE ÁGUA DA SERRA 2L",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 5.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "5,99\nREFRIGERANTE\nÁGUA DA SERRA 2L",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "014ff6e8529f657b",
+      "productName": "REFRIGERANTE COCA-COLA 200ML",
+      "brand": "COCA-COLA",
+      "description": "REFRIGERANTE COCA-COLA 200ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 1.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "1 ,99\nREFRIGERANTE\nCOCA-COLA 200ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "6448197514e09e1a",
+      "productName": "REFRIGERANTE COCA-COLA 600ML",
+      "brand": "COCA-COLA",
+      "description": "REFRIGERANTE COCA-COLA 600ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 5.19,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "5,19\nREFRIGERANTE\nCOCA-COLA 600ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "139bd9d942cff7de",
+      "productName": "REFRIGERANTE COCA-COLA LATA 350ML",
+      "brand": "LATA",
+      "description": "REFRIGERANTE COCA-COLA LATA 350ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 3.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "3 ,99\nREFRIGERANTE\nCOCA-COLA LATA 350ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "0adc258cb9a16789",
+      "productName": "REFRIGERANTE COCA-COLA ORIGINAL OU SEM AÇÚCAR 2L",
+      "brand": "AÇÚCAR",
+      "description": "REFRIGERANTE COCA-COLA ORIGINAL OU SEM AÇÚCAR 2L",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 9.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "9 ,99\nREFRIGERANTE\nCOCA-COLA ORIGINAL\nOU SEM AÇÚCAR 2L",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "1f989abd54151063",
+      "productName": "REFRIGERANTE COCA-COLA VIDRO DESCARTÁVEL 250ML",
+      "brand": "DESCARTÁVEL",
+      "description": "REFRIGERANTE COCA-COLA VIDRO DESCARTÁVEL 250ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 3.79,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "3,79\nREFRIGERANTE\nCOCA-COLA VIDRO\nDESCARTÁVEL 250ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "c60b471358ffb186",
+      "productName": "REFRIGERANTE H2OH! 1,5L",
+      "brand": null,
+      "description": "REFRIGERANTE H2OH! 1,5L",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 7.49,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "7,49\nREFRIGERANTE\nH2OH! 1,5L",
+      "confidenceScore": 0.91,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "e7ce36bedfa6f420",
+      "productName": "REFRIGERANTE H2OH! 500ML",
+      "brand": null,
+      "description": "REFRIGERANTE H2OH! 500ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 4.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "4,99\nREFRIGERANTE\nH2OH! 500ML",
+      "confidenceScore": 0.91,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "2bf177362277bd01",
+      "productName": "REFRIGERANTE PEPSI 2L",
+      "brand": "PEPSI",
+      "description": "REFRIGERANTE PEPSI 2L",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 8.29,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "8,29\nREFRIGERANTE\nPEPSI 2L",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "4251bb3fb779f999",
+      "productName": "REFRIGERANTE SPRITE LEMON FRESH 1,5L",
+      "brand": "FRESH",
+      "description": "REFRIGERANTE SPRITE LEMON FRESH 1,5L",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 6.39,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "6,39\nREFRIGERANTE SPRITE\nLEMON FRESH 1,5L",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "8ec4eaf2de561e21",
+      "productName": "REFRIGERANTE SPRITE LEMON FRESH 510ML",
+      "brand": "FRESH",
+      "description": "REFRIGERANTE SPRITE LEMON FRESH 510ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 3.69,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "3 ,69\nREFRIGERANTE SPRITE\nLEMON FRESH 510ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "63d3dc5c2f3f7cc9",
+      "productName": "REFRIGERANTE SPRITE ORIGINAL OU SEM AÇÚCAR 2L",
+      "brand": "AÇÚCAR",
+      "description": "REFRIGERANTE SPRITE ORIGINAL OU SEM AÇÚCAR 2L",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 8.29,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "8 ,29\nREFRIGERANTE\nSPRITE ORIGINAL\nOU SEM AÇÚCAR 2L",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "7e03883bdbf938ac",
+      "productName": "REFRIGERANTE SPRITE OU FANTA 600ML",
+      "brand": "FANTA",
+      "description": "REFRIGERANTE SPRITE OU FANTA 600ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 4.49,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "4 ,49\nREFRIGERANTE SPRITE\nOU FANTA 600ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "fb9aeeae3a01d91c",
+      "productName": "REFRIGERANTE SUKITA 2L",
+      "brand": "SUKITA",
+      "description": "REFRIGERANTE SUKITA 2L",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 6.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "6,99\nREFRIGERANTE\nSUKITA 2L",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "a558e2c25038b7ef",
+      "productName": "REFRIGERANTE XBET 2L",
+      "brand": "XBET",
+      "description": "REFRIGERANTE XBET 2L",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 4.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "4,99\nREFRIGERANTE\nXBET 2L",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
     },
     {
       "productId": "3edaad50b2a9a694",
@@ -1425,7 +3350,7 @@
       "rawText": "6,99\nROSQUINHA DE\nPOLVILHO BALARDIN\nSEM GLÚTEN E LACTOSE 60G",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
     },
     {
       "productId": "871f7e81456e7861",
@@ -1450,7 +3375,32 @@
       "rawText": "3,79\nSALGADINHO GOODSOY\nSOJA SEM GLÚTEN 25G",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
+    },
+    {
+      "productId": "f3476d099cef45fa",
+      "productName": "SIDRA CELEBRATE 660ML",
+      "brand": "CELEBRATE",
+      "description": "SIDRA CELEBRATE 660ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 7.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "7,99\nSIDRA\nCELEBRATE 660ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
     },
     {
       "productId": "2bed08010ed8ff81",
@@ -1475,7 +3425,232 @@
       "rawText": "18,99\nSIDRA CERESER SEM\nÁLCOOL E AÇÚCAR 660ML",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
+    },
+    {
+      "productId": "e1d71a82a76c91be",
+      "productName": "SIDRA LÍDER SEM ÁLCOOL 660ML",
+      "brand": "ÁLCOOL",
+      "description": "SIDRA LÍDER SEM ÁLCOOL 660ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 7.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "7,99\nSIDRA LÍDER SEM\nÁLCOOL 660ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "c7ce2d23f650cfd8",
+      "productName": "SMIRNOFF ICE LONG NECK 275ML",
+      "brand": "NECK",
+      "description": "SMIRNOFF ICE LONG NECK 275ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 5.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "5,99\nSMIRNOFF ICE\nLONG NECK 275ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "a38429da4e01455f",
+      "productName": "SUCO DAFRUTA ADOÇADO 1L",
+      "brand": "ADOÇADO",
+      "description": "SUCO DAFRUTA ADOÇADO 1L",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 4.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "4,99\nSUCO DAFRUTA\nADOÇADO 1L",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "e9ea5c28ccde784d",
+      "productName": "SUCO DE MAÇÃ COM GÁS SANJO LATA 350ML",
+      "brand": "LATA",
+      "description": "SUCO DE MAÇÃ COM GÁS SANJO LATA 350ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 3.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "3,99\nSUCO DE MAÇÃ COM GÁS\nSANJO LATA 350ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "87e7308c15ac6c5b",
+      "productName": "SUCO DE MAÇÃ INTEGRAL SANJO 1L SUCO INTEGRAL DE MAÇÃ SANJO PET 1,5L",
+      "brand": "PET",
+      "description": "SUCO DE MAÇÃ INTEGRAL SANJO 1L SUCO INTEGRAL DE MAÇÃ SANJO PET 1,5L",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 11.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "11,99\nSUCO DE MAÇÃ\nINTEGRAL SANJO 1L\nSUCO INTEGRAL DE\nMAÇÃ SANJO PET 1,5L",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "7c71bab406789e9c",
+      "productName": "SUCO DE UVA INTEGRAL GARIBALDI TINTO OU BRANCO 1,5L",
+      "brand": "BRANCO",
+      "description": "SUCO DE UVA INTEGRAL GARIBALDI TINTO OU BRANCO 1,5L",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 14.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "14 ,99\nSUCO DE UVA\nINTEGRAL GARIBALDI\nTINTO OU BRANCO 1,5L",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "18d38d7a1c15ea72",
+      "productName": "SUCO MAÇA E GOIABA COM GÁS SANJO LATA 269ML",
+      "brand": "LATA",
+      "description": "SUCO MAÇA E GOIABA COM GÁS SANJO LATA 269ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 4.79,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "4,79\nSUCO MAÇA E GOIABA COM\nGÁS SANJO LATA 269ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "1218788218cd22a9",
+      "productName": "SUCO MISTO MAÇÃ E UVA SANJO 1L SUCO MISTO SANJO MAÇÃ E GOIABA 1L",
+      "brand": "GOIABA",
+      "description": "SUCO MISTO MAÇÃ E UVA SANJO 1L SUCO MISTO SANJO MAÇÃ E GOIABA 1L",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 11.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "11,99\nSUCO MISTO MAÇÃ\nE UVA SANJO 1L\n9,99 18,99\nSUCO MISTO SANJO\nMAÇÃ E GOIABA 1L\nÁGUA DA PEDRA\nSABORIZADA 500ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "e06aa9a62c7eda5f",
+      "productName": "SUCO NÉCTAR DEL VALLE 1L",
+      "brand": "VALLE",
+      "description": "SUCO NÉCTAR DEL VALLE 1L",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 8.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "8,99\nSUCO NÉCTAR\nDEL VALLE 1L",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
     },
     {
       "productId": "419377992c8ada3f",
@@ -1500,7 +3675,207 @@
       "rawText": "7,99\nTOALHA UMEDECIDA\nCOTTONBABY 100UN",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
+    },
+    {
+      "productId": "af7bb4e1b21f7353",
+      "productName": "UNDERBERG FERNET 920ML",
+      "brand": "FERNET",
+      "description": "UNDERBERG FERNET 920ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 54.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "54,99\nUNDERBERG\nFERNET 920ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "054a0abc10e0d1d7",
+      "productName": "VINHO CHILENO CONCHA Y TORO 750ML",
+      "brand": "TORO",
+      "description": "VINHO CHILENO CONCHA Y TORO 750ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 20.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "20,99\nVINHO CHILENO\nCONCHA Y TORO 750ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "bad7ac38ff75d80f",
+      "productName": "VINHO PORTUGUÊS",
+      "brand": "PORTUGUÊS",
+      "description": "VINHO PORTUGUÊS",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 34.9,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "34,90\nVINHO PORTUGUÊS\nQUINTA DA ESPIGA 750ML\nOFERTAS VÁLIDAS DE\nQUARTA A DOMINGO 23 a 27/12/2026",
+      "confidenceScore": 0.88,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "38998f8f4de2efbe",
+      "productName": "VINHO VILLA FRANCIONI ROSÉ SECO 750ML",
+      "brand": "SECO",
+      "description": "VINHO VILLA FRANCIONI ROSÉ SECO 750ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 89.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "89,99\nVINHO VILLA FRANCIONI\nROSÉ SECO 750ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "45492912da60f1fa",
+      "productName": "VINHO VINO DI BARTOLO 1,5L",
+      "brand": "BARTOLO",
+      "description": "VINHO VINO DI BARTOLO 1,5L",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 26.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "26,99\nVINHO VINO DI\nBARTOLO 1,5L",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "9b3fe9ec4ef329f9",
+      "productName": "VODKA ABSOLUT 1L",
+      "brand": "ABSOLUT",
+      "description": "VODKA ABSOLUT 1L",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 69.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "69,99\nVODKA\nABSOLUT 1L",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "288780d03a624fac",
+      "productName": "Vodka Intencion 473ml",
+      "brand": "Intencion",
+      "description": "Vodka Intencion 473ml",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 14.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "14,99\nVodka Intencion\n473ml",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "34c0f405002cf37b",
+      "productName": "Vodka Intencion 900ml",
+      "brand": "Intencion",
+      "description": "Vodka Intencion 900ml",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 17.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "17,99\nVodka Intencion\n900ml",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
     },
     {
       "productId": "c74cd7cf593d7402",
@@ -1525,7 +3900,7 @@
       "rawText": "1,79\nWAFER\nORQUÍDEA 100G",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
     },
     {
       "productId": "23ac3087e9dc5ecc",
@@ -1550,7 +3925,57 @@
       "rawText": "80,90\nWHEY PROTEIN PARMALAT\nWHEY FIT 450G",
       "confidenceScore": 0.96,
       "status": "active",
-      "capturedAt": "2026-12-22T16:28:37.408Z"
+      "capturedAt": "2026-12-22T22:42:58.084Z"
+    },
+    {
+      "productId": "464c46e5fb9de4ce",
+      "productName": "WHISKY BALLANTINE'S 1L",
+      "brand": "BALLANTINE'S",
+      "description": "WHISKY BALLANTINE'S 1L",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 69.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "69,99\nWHISKY\nBALLANTINE'S 1L",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
+    },
+    {
+      "productId": "9a18e7a8d2c259a0",
+      "productName": "WHISKY PASSPORT 1L",
+      "brand": "PASSPORT",
+      "description": "WHISKY PASSPORT 1L",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 39.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-23",
+      "validUntil": "2026-12-27",
+      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "catalogSourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9dda4a398e204f84b025ec78832e6fc8.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "39,99\nWHISKY\nPASSPORT 1L",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-22T22:42:57.743Z"
     }
   ]
 }

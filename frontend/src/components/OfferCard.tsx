@@ -1,5 +1,7 @@
 import { OfferLink } from '@/components/OfferLink';
 import type { Offer } from '@/lib/api';
+import { offerClickInfo } from '@/lib/offer-click';
+import { trackedOfferHref } from '@/lib/outbound';
 import { formatPerLiter, pricePerLiter } from '@/lib/unit-price';
 
 const CATEGORY_ICONS: Record<string, string> = {
@@ -79,6 +81,7 @@ export function OfferCard({
   const { reais, centavos } = splitPrice(Number(offer.price));
   const category = offer.product.category;
   const perLiter = pricePerLiter(offer);
+  const outboundHref = offer.productUrl && !offer.productUrl.startsWith('manual://') ? trackedOfferHref(offer) : undefined;
   const badge =
     highlight && bestPerLiter
       ? 'Menor preço e por litro'
@@ -161,9 +164,10 @@ export function OfferCard({
             </button>
           ) : null}
 
-          {offer.productUrl && !offer.productUrl.startsWith('manual://') ? (
+          {outboundHref ? (
             <OfferLink
-              offer={offer}
+              href={outboundHref}
+              click={offerClickInfo(offer)}
               title="Ver no encarte"
               ariaLabel={`Ver ${offer.product.name} no encarte`}
               className="flex h-8 w-8 items-center justify-center rounded-full text-slate-500 transition hover:bg-brand-mist hover:text-brand"

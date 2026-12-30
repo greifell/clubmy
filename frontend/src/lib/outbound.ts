@@ -5,8 +5,6 @@ export const OUTBOUND_ALLOWED_DOMAINS = [
   'giassi.com.br',
   'minhacooper.com.br',
   'atacadao.com.br',
-  'superkoch.com.br',
-  'osuper.com.br',
   'mmrosso.com',
   'moniari.com.br'
 ];

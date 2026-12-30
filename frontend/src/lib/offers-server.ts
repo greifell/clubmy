@@ -64,7 +64,7 @@ async function fetchApiOffers(): Promise<Offer[]> {
 }
 
 /**
- * Ofertas da API (Giassi, Bistek, Angeloni, Koch...). A resposta é grande e lenta, então a mesma
+ * Ofertas da API (Giassi, Bistek, Angeloni...). A resposta é grande e lenta, então a mesma
  * requisição é compartilhada por todas as páginas por 10 minutos (o build gera dezenas de páginas
  * em paralelo). Falha silenciosa: se a API cair, as páginas seguem com o JSON estático.
  */

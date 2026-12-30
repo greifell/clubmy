@@ -41,6 +41,8 @@ async function clearOffersCache() {
 
 export async function listRegions() {
   const rows = await prisma.supermarket.findMany({
+    // Só cidades com oferta válida, como em listSupermarkets, para o filtro não abrir vazio.
+    where: { offers: { some: { expiresAt: { gte: new Date() } } } },
     distinct: ['state', 'city'],
     select: { state: true, city: true },
     orderBy: [{ state: 'asc' }, { city: 'asc' }]

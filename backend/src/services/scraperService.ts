@@ -1,4 +1,3 @@
-import { canonicalCity } from './cities.js';
 import type { NormalizedOfferInput } from '../types/offers.js';
 
 type ScraperResult = {
@@ -7,37 +6,10 @@ type ScraperResult = {
   error?: unknown;
 };
 
-type KochStore = {
-  id: string;
-  alias?: string | null;
-  name?: string | null;
-  slug?: string | null;
-  salesEnabled?: boolean;
-  fullAddress?: {
-    city?: string | null;
-    state?: string | null;
-  } | null;
-};
-
-type KochSearchHit = {
-  id: string;
-  name: string;
-  brandName?: string | null;
-  image?: string | null;
-  slug?: string | null;
-  categories?: string[];
-  pricing?: {
-    price?: number | null;
-    promotion?: boolean | null;
-    promotionalPrice?: number | null;
-  } | null;
-  quantity?: {
-    inStock?: number | null;
-  } | null;
-};
-
-// Termos que o robô pesquisa em todos os mercados (inclusive Koch).
-const CORE_SEARCH_TERMS = [
+// Termos que o robô pesquisa nos mercados VTEX (Bistek, Angeloni, Giassi, Cooper, Atacadão).
+// O Koch saiu da coleta em 30/12/2026: a busca da loja online recusa o robô (HTTP 403).
+// Não religar sem autorização deles.
+const VTEX_SEARCH_TERMS = [
   'arroz',
   'feijao',
   'leite',
@@ -49,12 +21,7 @@ const CORE_SEARCH_TERMS = [
   'cerveja',
   'refrigerante',
   'frango',
-  'carne'
-];
-
-// Termos extras pesquisados só nos mercados VTEX (Bistek, Angeloni, Giassi, Cooper, Atacadão).
-// O Koch fica só com os termos principais porque já recusa parte das buscas (HTTP 403).
-const EXTRA_SEARCH_TERMS = [
+  'carne',
   'chocolate',
   'bombom',
   'biscoito',
@@ -93,8 +60,6 @@ const EXTRA_SEARCH_TERMS = [
   'agua sanitaria',
   'desinfetante'
 ];
-
-const VTEX_SEARCH_TERMS = [...CORE_SEARCH_TERMS, ...EXTRA_SEARCH_TERMS];
 const VTEX_RESULTS_PER_TERM = 21;
 
 // Loja de um mercado VTEX com preço próprio (consultado na simulação de carrinho).
@@ -163,27 +128,6 @@ export const VTEX_MARKETS: VtexMarketConfig[] = [
 ];
 
 const ONE_DAY_MS = 1000 * 60 * 60 * 24;
-const KOCH_GRAPHQL_URL = 'https://api.superkoch.com.br:443/storefront/graphql';
-const KOCH_SEARCH_BASE_URL = 'https://sense.osuper.com.br/295';
-const KOCH_SITE_URL = 'https://www.superkoch.com.br';
-const KOCH_FALLBACK_STORES: KochStore[] = [
-  {
-    id: '1415',
-    name: 'Koch Camboriú',
-    fullAddress: {
-      city: 'Camboriú',
-      state: 'SC'
-    }
-  }
-];
-
-const browserHeaders = {
-  accept: 'application/json',
-  origin: KOCH_SITE_URL,
-  referer: `${KOCH_SITE_URL}/`,
-  'user-agent':
-    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36'
-};
 
 export function detectCategory(name: string): NormalizedOfferInput['category'] {
   const text = name
@@ -472,171 +416,6 @@ function vtexMarket(name: string) {
   return config;
 }
 
-async function fetchKochStores(): Promise<KochStore[]> {
-  const query = `
-    query KochStores {
-      publicViewer {
-        id
-        stores {
-          id
-          alias
-          name
-          slug
-          salesEnabled
-          fullAddress {
-            city
-            state
-          }
-        }
-      }
-    }
-  `;
-
-  const response = await fetch(KOCH_GRAPHQL_URL, {
-    method: 'POST',
-    headers: {
-      ...browserHeaders,
-      'content-type': 'application/json'
-    },
-    body: JSON.stringify({ query })
-  });
-
-  if (!response.ok) {
-    throw new Error(`Koch stores request failed: ${response.status}`);
-  }
-
-  const payload = (await response.json()) as {
-    data?: {
-      publicViewer?: {
-        stores?: KochStore[];
-      };
-    };
-  };
-
-  return (payload.data?.publicViewer?.stores ?? []).filter(
-    (store) =>
-      store.salesEnabled !== false &&
-      store.fullAddress?.state === 'SC' &&
-      Boolean(store.fullAddress.city)
-  );
-}
-
-function uniqueKochStoresByCity(stores: KochStore[]) {
-  const byCity = new Map<string, KochStore>();
-
-  for (const store of stores) {
-    const city = canonicalCity(store.fullAddress?.city ?? '');
-
-    if (city && !byCity.has(city)) {
-      byCity.set(city, store);
-    }
-  }
-
-  return Array.from(byCity.values());
-}
-
-function kochHitToOffer(hit: KochSearchHit, city: string, storeId: string): NormalizedOfferInput | null {
-  const regularPrice = hit.pricing?.price ?? null;
-  const promotionalPrice = hit.pricing?.promotionalPrice ?? null;
-  const hasPromotion =
-    hit.pricing?.promotion === true &&
-    typeof promotionalPrice === 'number' &&
-    promotionalPrice > 0 &&
-    (typeof regularPrice !== 'number' || promotionalPrice < regularPrice);
-
-  if (!hasPromotion || hit.quantity?.inStock === 0) {
-    return null;
-  }
-
-  return {
-    productName: hit.name,
-    category: detectCategory(hit.name),
-    price: promotionalPrice,
-    imageUrl: hit.image ?? undefined,
-    productUrl: hit.slug ? `${KOCH_SITE_URL}/produtos/${hit.id}/${hit.slug}` : KOCH_SITE_URL,
-    supermarket: {
-      name: 'Koch',
-      city,
-      state: 'SC'
-    },
-    expiresAt: offerExpiresAt(),
-    source: `koch-osuper-${storeId}`
-  };
-}
-
-async function fetchKochPromotionsForStore(store: KochStore, city: string): Promise<NormalizedOfferInput[]> {
-  const allOffers: NormalizedOfferInput[] = [];
-
-  for (const term of CORE_SEARCH_TERMS) {
-    try {
-      const params = new URLSearchParams({
-        search: term,
-        size: '20',
-        from: '0',
-        promotion: 'true',
-        sortField: 'sales_count',
-        sortOrder: 'desc'
-      });
-      const response = await fetch(`${KOCH_SEARCH_BASE_URL}/${store.id}/search?${params.toString()}`, {
-        headers: browserHeaders
-      });
-
-      if (!response.ok) {
-        throw new Error(`Koch search request failed: ${response.status}`);
-      }
-
-      const payload = (await response.json()) as {
-        hits?: KochSearchHit[];
-      };
-      const offers = (payload.hits ?? [])
-        .map((hit) => kochHitToOffer(hit, city, store.id))
-        .filter(Boolean) as NormalizedOfferInput[];
-
-      allOffers.push(...offers);
-    } catch (error) {
-      console.error(`Koch erro no termo ${term} para ${city}`, error);
-    }
-  }
-
-  return allOffers;
-}
-
-async function scrapeKochApi(): Promise<NormalizedOfferInput[]> {
-  console.log('Buscando ofertas Koch via API Osuper...');
-
-  let stores: KochStore[] = [];
-
-  try {
-    stores = uniqueKochStoresByCity(await fetchKochStores());
-  } catch (error) {
-    console.warn('Koch: falha ao buscar lojas via GraphQL; usando loja padrão.', error);
-  }
-
-  if (stores.length === 0) {
-    stores = KOCH_FALLBACK_STORES;
-  }
-  const defaultStore = stores.find((store) => canonicalCity(store.fullAddress?.city ?? '') === 'Camboriú') ?? stores[0];
-
-  if (!defaultStore) {
-    return [];
-  }
-
-  const allOffers: NormalizedOfferInput[] = [];
-  allOffers.push(...(await fetchKochPromotionsForStore(defaultStore, 'Santa Catarina')));
-
-  for (const store of stores) {
-    const city = canonicalCity(store.fullAddress?.city ?? '');
-
-    if (!city) continue;
-
-    allOffers.push(...(await fetchKochPromotionsForStore(store, city)));
-  }
-
-  console.log(`Koch: ${stores.length} municipios com loja mapeados`);
-
-  return dedupeOffers(allOffers);
-}
-
 async function scrapeBistekApi(): Promise<NormalizedOfferInput[]> {
   return scrapeVtexMarket(vtexMarket('Bistek'));
 }
@@ -679,10 +458,6 @@ export async function scrapeSupermarketOffers(): Promise<NormalizedOfferInput[]>
     {
       name: 'Atacadão',
       fn: scrapeAtacadaoApi
-    },
-    {
-      name: 'Koch',
-      fn: scrapeKochApi
     }
   ];
 

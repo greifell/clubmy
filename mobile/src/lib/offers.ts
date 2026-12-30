@@ -182,7 +182,7 @@ async function fetchFlyerOffers(): Promise<{ offers: Offer[]; generatedAt: strin
   return { offers, generatedAt: data.generatedAt ?? null };
 }
 
-/** Ofertas das lojas online (Angeloni, Giassi, Bistek, Cooper, Atacadão, Koch). Com busca, a API também consulta os mercados na hora. */
+/** Ofertas das lojas online (Angeloni, Giassi, Bistek, Cooper, Atacadão). Com busca, a API também consulta os mercados na hora. */
 const API_PAGE_SIZE = 2000;
 const API_MAX_PAGES = 25;
 
@@ -372,7 +372,7 @@ export function compareSearchTerm(name: string) {
 }
 
 const OUTBOUND_ALLOWED_DOMAINS = [
-  'angeloni.com.br', 'bistek.com.br', 'giassi.com.br', 'superkoch.com.br', 'osuper.com.br', 'mmrosso.com', 'moniari.com.br'
+  'angeloni.com.br', 'bistek.com.br', 'giassi.com.br', 'mmrosso.com', 'moniari.com.br'
 ];
 
 function isAllowedOutboundUrl(value: string) {

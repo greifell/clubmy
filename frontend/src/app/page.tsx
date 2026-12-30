@@ -264,9 +264,11 @@ export default function HomePage() {
   useEffect(() => {
     if (!perLiterBest && sort === 'liter') setSort('price');
   }, [perLiterBest, sort]);
+  // Conta em todas as ofertas: displayOffers guarda só o mercado mais barato de cada produto,
+  // e um mercado que perde em todos sumiria da contagem.
   const marketCount = useMemo(
-    () => new Set(displayOffers.map((offer) => offer.supermarket.name)).size,
-    [displayOffers]
+    () => new Set(offers.map((offer) => supermarketMenuKey(offer.supermarket.name))).size,
+    [offers]
   );
   const hasFilters = Boolean(city || category || supermarket || search);
 

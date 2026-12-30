@@ -2,36 +2,18 @@ import { Prisma } from '@prisma/client';
 
 import { prisma } from '../lib/prisma.js';
 import { redis } from '../lib/redis.js';
+import {
+  ANGELONI_COVERAGE_CITIES,
+  canonicalCity,
+  citySpellings,
+  normalizeCity,
+  uniqueCities
+} from './cities.js';
 import { searchMarketsLive, searchWords } from './liveSearchService.js';
 import { inferCategory, normalizeName } from './normalizer.js';
 import type { NormalizedOfferInput, OfferFilters, OfferPage } from '../types/offers.js';
 
 const CACHE_TTL_SECONDS = 60 * 5;
-
-const ANGELONI_COVERAGE_CITIES = [
-  'Florianópolis',
-  'Joinville',
-  'Blumenau',
-  'Balneário Camboriú',
-  'Criciúma',
-  'Itajaí',
-  'São José',
-  'Brusque',
-  'Jaraguá do Sul',
-  'Araranguá',
-  'Lages',
-  'Biguaçu',
-  'Porto Belo',
-  'Içara'
-];
-
-function normalizeCity(value: string) {
-  return value
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .trim();
-}
 
 function isAngeloniCoverageCity(city?: string) {
   if (!city) return false;
@@ -70,22 +52,25 @@ export async function listRegions() {
     return acc;
   }, {});
 
-  regions.SC = Array.from(
-    new Set([...(regions.SC ?? []), ...ANGELONI_COVERAGE_CITIES])
-  ).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  regions.SC = [...(regions.SC ?? []), ...ANGELONI_COVERAGE_CITIES];
+
+  for (const state of Object.keys(regions)) {
+    regions[state] = uniqueCities(regions[state]);
+  }
 
   return regions;
 }
 
 export async function listSupermarkets(city?: string) {
+  const cityWhere: Prisma.SupermarketWhereInput = city
+    ? isAngeloniCoverageCity(city)
+      ? { OR: [{ city: { in: citySpellings(city) } }, { name: 'Angeloni' }] }
+      : { city: { in: citySpellings(city) } }
+    : {};
+
   const supermarkets = await prisma.supermarket.findMany({
-    where: city
-      ? isAngeloniCoverageCity(city)
-        ? {
-            OR: [{ city }, { name: 'Angeloni' }]
-          }
-        : { city }
-      : undefined,
+    // Só mercados com oferta válida, para o filtro não listar um mercado que abriria vazio.
+    where: { ...cityWhere, offers: { some: { expiresAt: { gte: new Date() } } } },
     orderBy: [{ state: 'asc' }, { city: 'asc' }, { name: 'asc' }]
   });
 
@@ -141,11 +126,11 @@ export async function listOffers(
   const citySupermarketWhere: Prisma.SupermarketWhereInput | undefined = filters.city
     ? isAngeloniCoverageCity(filters.city)
       ? {
-          OR: [{ city: filters.city }, { name: 'Angeloni' }],
+          OR: [{ city: { in: citySpellings(filters.city) } }, { name: 'Angeloni' }],
           ...(filters.supermarket ? { name: filters.supermarket } : {})
         }
       : {
-          city: filters.city,
+          city: { in: citySpellings(filters.city) },
           ...(filters.supermarket ? { name: filters.supermarket } : {})
         }
     : filters.supermarket
@@ -185,7 +170,7 @@ export async function listOffers(
             city: filters.city
           }
         }
-      : offer
+      : { ...offer, supermarket: { ...offer.supermarket, city: canonicalCity(offer.supermarket.city) } }
   );
 
   // A busca na hora entra só na primeira página.
@@ -328,11 +313,12 @@ export async function upsertOffers(inputs: NormalizedOfferInput[]) {
   const supermarketCache = new Map<string, { id: number }>();
 
   for (const input of inputs) {
+    const city = canonicalCity(input.supermarket.city);
     const normalized = normalizeName(input.productName);
     const category = input.category ?? inferCategory(input.productName);
     const supermarketKey = [
       input.supermarket.name,
-      input.supermarket.city,
+      city,
       input.supermarket.state
     ].join('|');
 
@@ -341,14 +327,14 @@ export async function upsertOffers(inputs: NormalizedOfferInput[]) {
       (await prisma.supermarket.findFirst({
         where: {
           name: input.supermarket.name,
-          city: input.supermarket.city,
+          city,
           state: input.supermarket.state
         }
       })) ??
       (await prisma.supermarket.create({
         data: {
           name: input.supermarket.name,
-          city: input.supermarket.city,
+          city,
           state: input.supermarket.state
         }
       }));

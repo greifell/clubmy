@@ -105,6 +105,28 @@ export function normalizeText(value: string) {
     .toLowerCase();
 }
 
+const CANONICAL_CITIES = new Map([['camboriu', 'Camboriú']]);
+
+/** As fontes escrevem a mesma cidade com e sem acento; usa sempre a grafia oficial. */
+export function canonicalCity(city: string) {
+  return CANONICAL_CITIES.get(normalizeText(city).trim()) ?? city.trim();
+}
+
+/** Uma entrada por cidade; entre duas grafias, fica a que tem acento. */
+function uniqueRegions(regions: Region[]) {
+  const unique = new Map<string, Region>();
+
+  for (const region of regions) {
+    const city = canonicalCity(region.city);
+    const key = `${normalizeText(city)}-${region.state}`;
+    const current = unique.get(key);
+    const hasAccent = (value: string) => value.toLowerCase() !== normalizeText(value);
+    if (!current || (!hasAccent(current.city) && hasAccent(city))) unique.set(key, { ...region, city });
+  }
+
+  return Array.from(unique.values());
+}
+
 const localFilePathPattern = /\b[A-Za-z]:[\\/]|\\{1,2}|\b(?:Meu Drive|Banco de Imagens|Clientes Winer|WINER)\b/i;
 const imageFilePattern = /\.(?:png|jpe?g|webp|gif|bmp|tiff?)\b/i;
 
@@ -166,7 +188,11 @@ export function normalizeApiOffer(offer: Offer): Offer {
   // Alimento que não casou com nenhuma seção específica (chocolate, bombom...) fica em Mercearia.
   if (declared === 'ALIMENTOS' && category === 'Outros') category = 'Mercearia';
 
-  return { ...offer, product: { ...offer.product, category } };
+  return {
+    ...offer,
+    product: { ...offer.product, category },
+    supermarket: { ...offer.supermarket, city: canonicalCity(offer.supermarket.city) }
+  };
 }
 
 function inferCategory(item: VtexOffer) {
@@ -196,7 +222,7 @@ export function vtexToOffer(item: VtexOffer, index: number): Offer {
     },
     supermarket: {
       name: item.supermarketName,
-      city: item.city ?? 'Santa Catarina',
+      city: canonicalCity(item.city ?? 'Santa Catarina'),
       state: 'SC'
     }
   };
@@ -208,7 +234,7 @@ export function applyStaticFilters(offers: Offer[], filters: OfferFilters) {
   return offers.filter((offer) => {
     if (
       filters.city &&
-      offer.supermarket.city !== filters.city &&
+      normalizeText(offer.supermarket.city) !== normalizeText(filters.city) &&
       !(
         offer.supermarket.name === 'Angeloni' &&
         isAngeloniAvailableInCity(filters.city)
@@ -444,7 +470,7 @@ export async function fetchRegions(): Promise<Region[]> {
             : []
         );
 
-    return mergeByKey([...apiRegions, ...staticRegions], (region) => `${region.city}-${region.state}`);
+    return uniqueRegions([...apiRegions, ...staticRegions]);
   } catch {
     return staticRegions;
   }

@@ -1,3 +1,4 @@
+import { canonicalCity } from './cities.js';
 import type { NormalizedOfferInput } from '../types/offers.js';
 
 type ScraperResult = {
@@ -168,9 +169,9 @@ const KOCH_SITE_URL = 'https://www.superkoch.com.br';
 const KOCH_FALLBACK_STORES: KochStore[] = [
   {
     id: '1415',
-    name: 'Koch Camboriu',
+    name: 'Koch Camboriú',
     fullAddress: {
-      city: 'Camboriu',
+      city: 'Camboriú',
       state: 'SC'
     }
   }
@@ -524,7 +525,7 @@ function uniqueKochStoresByCity(stores: KochStore[]) {
   const byCity = new Map<string, KochStore>();
 
   for (const store of stores) {
-    const city = store.fullAddress?.city?.trim();
+    const city = canonicalCity(store.fullAddress?.city ?? '');
 
     if (city && !byCity.has(city)) {
       byCity.set(city, store);
@@ -614,7 +615,7 @@ async function scrapeKochApi(): Promise<NormalizedOfferInput[]> {
   if (stores.length === 0) {
     stores = KOCH_FALLBACK_STORES;
   }
-  const defaultStore = stores.find((store) => store.fullAddress?.city === 'Camboriú') ?? stores[0];
+  const defaultStore = stores.find((store) => canonicalCity(store.fullAddress?.city ?? '') === 'Camboriú') ?? stores[0];
 
   if (!defaultStore) {
     return [];
@@ -624,7 +625,7 @@ async function scrapeKochApi(): Promise<NormalizedOfferInput[]> {
   allOffers.push(...(await fetchKochPromotionsForStore(defaultStore, 'Santa Catarina')));
 
   for (const store of stores) {
-    const city = store.fullAddress?.city?.trim();
+    const city = canonicalCity(store.fullAddress?.city ?? '');
 
     if (!city) continue;
 

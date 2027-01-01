@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-31T20:06:29-03:00",
-  "total": 592,
+  "generatedAt": "2027-01-01T14:04:58-03:00",
+  "total": 620,
   "items": [
     {
       "productId": "78ada7ddfe865e06",
@@ -98,6 +98,56 @@
       "confidenceScore": 0.96,
       "status": "expired",
       "capturedAt": "2026-12-20T21:02:07.434Z"
+    },
+    {
+      "productId": "58dad835115efab8",
+      "productName": "ACHOCOLATADO EM PÓ 3 CORAÇÕES 350G",
+      "brand": "CORAÇÕES",
+      "description": "ACHOCOLATADO EM PÓ 3 CORAÇÕES 350G",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 7.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "7 ,99\nACHOCOLATADO EM\nPÓ 3 CORAÇÕES 350G",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-31T23:06:27.975Z"
+    },
+    {
+      "productId": "66ec3eec1d33b9c6",
+      "productName": "AÇÚCAR ALTO ALEGRE REFINADO 5KG",
+      "brand": "REFINADO",
+      "description": "AÇÚCAR ALTO ALEGRE REFINADO 5KG",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 18.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "18 ,99\nAÇÚCAR ALTO ALEGRE\nREFINADO 5KG",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-31T23:06:27.975Z"
     },
     {
       "productId": "81fdb597454abeae",
@@ -679,6 +729,31 @@
       "status": "active"
     },
     {
+      "productId": "f24c56f437967343",
+      "productName": "ÁGUA MINERAL SEM GÁS FLORESTA 500ML",
+      "brand": "FLORESTA",
+      "description": "ÁGUA MINERAL SEM GÁS FLORESTA 500ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 0.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "0,99\nÁGUA MINERAL\nSEM GÁS\nFLORESTA 500ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-31T23:06:27.975Z"
+    },
+    {
       "productId": "49cbbf1dc1c47306",
       "productName": "ÁGUA MINERAL VALLE AZUL COM OU SEM GÁS 510ML",
       "brand": "GÁS",
@@ -1163,6 +1238,31 @@
       "capturedAt": "2026-12-20T21:02:07.434Z"
     },
     {
+      "productId": "f67df3993fffa2a1",
+      "productName": "AMIDO DE MILHO MAIZENA 200G",
+      "brand": "MAIZENA",
+      "description": "AMIDO DE MILHO MAIZENA 200G",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 4.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "4 ,99\nAMIDO DE MILHO\nMAIZENA 200G",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-31T23:06:27.975Z"
+    },
+    {
       "productId": "4878eb565a008a90",
       "productName": "ANÉIS DE CEBOLA BEM BRASIL 400G",
       "brand": "BRASIL",
@@ -1282,6 +1382,31 @@
       "status": "active"
     },
     {
+      "productId": "7269d9841e27697f",
+      "productName": "APRESUNTADO FATIADO SEARA 180G",
+      "brand": "SEARA",
+      "description": "APRESUNTADO FATIADO SEARA 180G",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 6.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "6,99\nAPRESUNTADO\nFATIADO SEARA 180G",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-31T23:06:27.975Z"
+    },
+    {
       "productId": "10f3711d0e410b13",
       "productName": "ARROZ PARBOILIZADO DELLARROZ 5KG",
       "brand": "DELLARROZ",
@@ -1305,6 +1430,31 @@
       "confidenceScore": 0.96,
       "status": "expired",
       "capturedAt": "2026-12-27T21:51:53.592Z"
+    },
+    {
+      "productId": "2a061c6dda6358f2",
+      "productName": "ARROZ PARBOILIZADO SAFRA 1KG",
+      "brand": "SAFRA",
+      "description": "ARROZ PARBOILIZADO SAFRA 1KG",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 2.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "2 ,99\nARROZ PARBOILIZADO\nSAFRA 1KG",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-31T23:06:27.975Z"
     },
     {
       "productId": "a3aae0ef1b8a2bfd",
@@ -2271,6 +2421,31 @@
       "capturedAt": "2026-12-20T21:02:07.434Z"
     },
     {
+      "productId": "dcf1a932900909d5",
+      "productName": "BISCOITO BISLAU 650G",
+      "brand": "BISLAU",
+      "description": "BISCOITO BISLAU 650G",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 9.97,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "9 ,97\nBISCOITO\nBISLAU 650G",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-31T23:06:27.975Z"
+    },
+    {
       "productId": "2c53bf53078d928e",
       "productName": "BISCOITO CLUB SOCIAL 141G",
       "brand": "SOCIAL",
@@ -2294,6 +2469,31 @@
       "confidenceScore": 0.96,
       "status": "expired",
       "capturedAt": "2026-12-20T21:02:07.434Z"
+    },
+    {
+      "productId": "e2d1996058bea6dc",
+      "productName": "BISCOITO CLUB SOCIAL 144G",
+      "brand": "SOCIAL",
+      "description": "BISCOITO CLUB SOCIAL 144G",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 4.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "4 ,99\nBISCOITO CLUB\nSOCIAL 144G",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-31T23:06:27.975Z"
     },
     {
       "productId": "445e9244e83d74b8",
@@ -2521,6 +2721,31 @@
       "capturedAt": "2026-12-27T21:51:53.592Z"
     },
     {
+      "productId": "b7aa3e1f77c81d54",
+      "productName": "BISCOITO RECHEADO PASSATEMPO TRIPLO CHOCOLATE 130G",
+      "brand": "CHOCOLATE",
+      "description": "BISCOITO RECHEADO PASSATEMPO TRIPLO CHOCOLATE 130G",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 1.97,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "1 ,97\nBISCOITO RECHEADO\nPASSATEMPO TRIPLO\nCHOCOLATE 130G",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-31T23:06:27.975Z"
+    },
+    {
       "productId": "aa583f161e10315c",
       "productName": "BISCOITO RECHEADO TRAKINAS 126G",
       "brand": "TRAKINAS",
@@ -2694,6 +2919,31 @@
       "capturedAt": "2026-12-27T21:51:53.592Z"
     },
     {
+      "productId": "a2558f2ad7f1dd9e",
+      "productName": "CAFÉ MELITTA 500G",
+      "brand": "MELITTA",
+      "description": "CAFÉ MELITTA 500G",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 24.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "24 ,99\nCAFÉ\nMELITTA 500G",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-31T23:06:27.975Z"
+    },
+    {
       "productId": "1d464d8d5bbd5b41",
       "productName": "CAFÉ MELITTA TRADICIONAL 500G",
       "brand": "TRADICIONAL",
@@ -2767,6 +3017,31 @@
       "confidenceScore": 0.96,
       "status": "expired",
       "capturedAt": "2026-12-20T21:02:07.434Z"
+    },
+    {
+      "productId": "f5fbfcc41bacef5e",
+      "productName": "CAMARÃO DESC. EVISCERADO COM CAUDA COZ. G COSTA SUL 300G",
+      "brand": "SUL",
+      "description": "CAMARÃO DESC. EVISCERADO COM CAUDA COZ. G COSTA SUL 300G",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 44.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "44,99\nCAMARÃO DESC.\nEVISCERADO COM CAUDA\nCOZ. G COSTA SUL 300G",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-31T23:06:27.975Z"
     },
     {
       "productId": "1eb9da4c0cc4292c",
@@ -6445,6 +6720,31 @@
       "capturedAt": "2026-12-20T21:02:07.434Z"
     },
     {
+      "productId": "d14bc33c36576ab5",
+      "productName": "DOCE DE LEITE CHOCOLATE MU-MU 350G",
+      "brand": "MU-MU",
+      "description": "DOCE DE LEITE CHOCOLATE MU-MU 350G",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 8.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "8 ,99\nDOCE DE LEITE\nCHOCOLATE\nMU-MU 350G",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-31T23:06:27.975Z"
+    },
+    {
       "productId": "bfaed2998af673e3",
       "productName": "DOCE DE LEITE NÉCTAR ZERO LACTOSE 350G",
       "brand": "LACTOSE",
@@ -6560,6 +6860,31 @@
       "rawText": "FARDO 12UN\nR$\n2,99\nNesta\nembalagem",
       "confidenceScore": 0.96,
       "status": "active"
+    },
+    {
+      "productId": "ba30c529cc1aff6d",
+      "productName": "EMPANADO SEARA RECHEADO 110G",
+      "brand": "RECHEADO",
+      "description": "EMPANADO SEARA RECHEADO 110G",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 4.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "4,99\nEMPANADO SEARA\nRECHEADO 110G",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-31T23:06:27.975Z"
     },
     {
       "productId": "bfbd75e0035585df",
@@ -6823,6 +7148,31 @@
       "confidenceScore": 0.96,
       "status": "active",
       "capturedAt": "2026-12-27T21:51:53.202Z"
+    },
+    {
+      "productId": "47bec69e1988b2b1",
+      "productName": "ENERGÉTICO BALY 473ML",
+      "brand": "BALY",
+      "description": "ENERGÉTICO BALY 473ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 5.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "5,99\nENERGÉTICO\nBALY 473ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-31T23:06:27.975Z"
     },
     {
       "productId": "3f22447fb835462c",
@@ -7262,19 +7612,20 @@
       "city": "Criciúma",
       "price": 36.9,
       "listPrice": null,
-      "available": false,
-      "validFrom": "2026-12-11",
-      "validUntil": "2026-12-13",
-      "sourceUrl": "https://www.mmrosso.com/_files/ugd/004e6a_9f370b72aa4d47a5af31ffe900c1586b.pdf",
+      "available": true,
+      "validFrom": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
       "imageUrl": null,
       "categories": [
         "Supermercado",
         "Ofertas"
       ],
-      "rawText": "36,90\nESPUMANTE AURORA\nBRUT 750ML",
+      "rawText": "36,90\nESPUMANTE\nAURORA BRUT\n750ML",
       "confidenceScore": 0.96,
-      "status": "expired",
-      "capturedAt": "2026-12-17T15:35:53.677Z"
+      "status": "active",
+      "capturedAt": "2026-12-31T23:06:27.975Z"
     },
     {
       "productId": "da43d04fd696a77d",
@@ -7548,6 +7899,31 @@
       "capturedAt": "2026-12-27T21:51:53.202Z"
     },
     {
+      "productId": "800e39861906c8ff",
+      "productName": "ESPUMANTE GARIBALDI ROSÉ 750ML",
+      "brand": "ROSÉ",
+      "description": "ESPUMANTE GARIBALDI ROSÉ 750ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 29.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "29,99\nESPUMANTE\nGARIBALDI\nROSÉ 750ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-31T23:06:27.975Z"
+    },
+    {
       "productId": "778ca8ba0249978b",
       "productName": "ESPUMANTE GARIBALDI VERO 750ML",
       "brand": "VERO",
@@ -7769,6 +8145,31 @@
       "capturedAt": "2026-12-20T21:02:07.434Z"
     },
     {
+      "productId": "9f72b35b500052fa",
+      "productName": "FILÉ DE MERLUZA SEM PELE COSTA SUL 500G",
+      "brand": "SUL",
+      "description": "FILÉ DE MERLUZA SEM PELE COSTA SUL 500G",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 26.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "26,99\nFILÉ DE MERLUZA SEM\nPELE COSTA SUL 500G",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-31T23:06:27.975Z"
+    },
+    {
       "productId": "1e5d4b2bf5bcf504",
       "productName": "FILÉ DE SALMÃO COM PELE COSTA SUL 125G",
       "brand": "SUL",
@@ -7792,6 +8193,31 @@
       "confidenceScore": 0.96,
       "status": "expired",
       "capturedAt": "2026-12-27T21:51:53.592Z"
+    },
+    {
+      "productId": "b201d6fede42bc8a",
+      "productName": "FILTRO DE PAPEL MELITTA 102 OU 103 30UN",
+      "brand": "MELITTA",
+      "description": "FILTRO DE PAPEL MELITTA 102 OU 103 30UN",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 3.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "3 ,99\nFILTRO DE PAPEL\nMELITTA 102 OU\n103 30UN",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-31T23:06:27.975Z"
     },
     {
       "productId": "4dce143f2c191a96",
@@ -8578,6 +9004,31 @@
       "status": "expired"
     },
     {
+      "productId": "a193f19a25820664",
+      "productName": "KETCHUP HEMMER 320G OU MAIONESE HEMMER 290G",
+      "brand": "HEMMER",
+      "description": "KETCHUP HEMMER 320G OU MAIONESE HEMMER 290G",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 6.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "6 ,99\nKETCHUP HEMMER\n320G OU MAIONESE\nHEMMER 290G",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-31T23:06:27.975Z"
+    },
+    {
       "productId": "f87add986d886b91",
       "productName": "KIT COCA-COLA + FANTA GUARANÁ 2L",
       "brand": "GUARANÁ",
@@ -8796,6 +9247,31 @@
       "capturedAt": "2026-12-20T21:02:07.434Z"
     },
     {
+      "productId": "d473986ce38a8773",
+      "productName": "LASANHA SEARA 600G",
+      "brand": "SEARA",
+      "description": "LASANHA SEARA 600G",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 10.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "10,99\nLASANHA\nSEARA 600G",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-31T23:06:27.975Z"
+    },
+    {
       "productId": "4f6dfe44db39dbb8",
       "productName": "LASANHA SEARA BOLONHESA 600G",
       "brand": "BOLONHESA",
@@ -8894,6 +9370,31 @@
       "confidenceScore": 0.96,
       "status": "expired",
       "capturedAt": "2026-12-27T21:51:53.592Z"
+    },
+    {
+      "productId": "624f165b17f0e24d",
+      "productName": "LEITE ZERO LACTOSE MOLICO 1L",
+      "brand": "MOLICO",
+      "description": "LEITE ZERO LACTOSE MOLICO 1L",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 5.88,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "5 ,88\nLEITE ZERO\nLACTOSE MOLICO 1L",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-31T23:06:27.975Z"
     },
     {
       "productId": "526acf45777410ee",
@@ -9207,6 +9708,31 @@
       "capturedAt": "2026-12-27T21:51:53.592Z"
     },
     {
+      "productId": "467b70ff991ada3d",
+      "productName": "LINGUIÇA TIPO CALABRESA SEARA 400G",
+      "brand": "SEARA",
+      "description": "LINGUIÇA TIPO CALABRESA SEARA 400G",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 9.97,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "9,97\nLINGUIÇA TIPO\nCALABRESA SEARA 400G",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-31T23:06:27.975Z"
+    },
+    {
       "productId": "e5978c9d6817d980",
       "productName": "LINGUIÇA TOSCANA SEARA 600G",
       "brand": "SEARA",
@@ -9328,6 +9854,56 @@
       "confidenceScore": 0.96,
       "status": "expired",
       "capturedAt": "2026-12-27T21:51:53.592Z"
+    },
+    {
+      "productId": "4ae4b2d550a8f489",
+      "productName": "MARGARINA DELÍCIA COM SAL E CREME DE LEITE 1KG",
+      "brand": "LEITE",
+      "description": "MARGARINA DELÍCIA COM SAL E CREME DE LEITE 1KG",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 13.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "13,99\nMARGARINA DELÍCIA COM\nSAL E CREME DE LEITE 1KG",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-31T23:06:27.975Z"
+    },
+    {
+      "productId": "ef0d978222e7e1ad",
+      "productName": "MARGARINA DORIANA COM SAL 500G",
+      "brand": "SAL",
+      "description": "MARGARINA DORIANA COM SAL 500G",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 6.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "6,99\nMARGARINA DORIANA\nCOM SAL 500G",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-31T23:06:27.975Z"
     },
     {
       "productId": "7eb56a5e7f1f0899",
@@ -9489,11 +10065,11 @@
       "city": "Criciúma",
       "price": 6.99,
       "listPrice": null,
-      "available": false,
-      "validFrom": "2026-12-21",
-      "validUntil": "2026-12-24",
-      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_3d7b7e5b141c41a09d665cfe74d1d489.pdf",
-      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_3d7b7e5b141c41a09d665cfe74d1d489.pdf",
+      "available": true,
+      "validFrom": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
       "imageUrl": null,
       "categories": [
         "Supermercado",
@@ -9501,8 +10077,8 @@
       ],
       "rawText": "6,99\nNATA\nBLOEMER 300G",
       "confidenceScore": 0.96,
-      "status": "expired",
-      "capturedAt": "2026-12-27T21:51:53.592Z"
+      "status": "active",
+      "capturedAt": "2026-12-31T23:06:27.975Z"
     },
     {
       "productId": "6dbb845211e20af7",
@@ -9752,6 +10328,31 @@
       "capturedAt": "2026-12-20T21:02:07.434Z"
     },
     {
+      "productId": "cf8fb9ba49103090",
+      "productName": "PÃO FATIADO PANICCIA 450G",
+      "brand": "PANICCIA",
+      "description": "PÃO FATIADO PANICCIA 450G",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 4.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "4 ,99\nPÃO FATIADO\nPANICCIA 450G",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-31T23:06:27.975Z"
+    },
+    {
       "productId": "9910948e258e3c27",
       "productName": "Para acompanhar Proibido a venda de bebidas alcoólicas para menores de 18 anos. Beba com moderação. QUEIJO PARMESÃO GRAN MESTRI CUNHA KG",
       "brand": "CUNHA",
@@ -9892,6 +10493,31 @@
       "confidenceScore": 0.96,
       "status": "active",
       "capturedAt": "2026-12-27T21:51:53.592Z"
+    },
+    {
+      "productId": "18acf190b61b19b6",
+      "productName": "PIZZA SEARA 460G",
+      "brand": "SEARA",
+      "description": "PIZZA SEARA 460G",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 13.99,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "13,99\nPIZZA\nSEARA 460G",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-31T23:06:27.975Z"
     },
     {
       "productId": "bce59bb8d615fa9b",
@@ -10185,11 +10811,11 @@
       "city": "Criciúma",
       "price": 5.99,
       "listPrice": null,
-      "available": false,
-      "validFrom": "2026-12-14",
-      "validUntil": "2026-12-17",
-      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
-      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "available": true,
+      "validFrom": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
       "imageUrl": null,
       "categories": [
         "Supermercado",
@@ -10197,8 +10823,8 @@
       ],
       "rawText": "5,99\nQUEIJO FATIADO\nMUSSARELA BLOEMER 150G",
       "confidenceScore": 0.96,
-      "status": "expired",
-      "capturedAt": "2026-12-20T21:02:07.434Z"
+      "status": "active",
+      "capturedAt": "2026-12-31T23:06:27.975Z"
     },
     {
       "productId": "3d999fb93ccaf75b",
@@ -10873,6 +11499,31 @@
       "capturedAt": "2026-12-17T15:35:53.677Z"
     },
     {
+      "productId": "920f0ea2a6e5d4f6",
+      "productName": "REFRIGERANTE FRUKI 200ML",
+      "brand": "FRUKI",
+      "description": "REFRIGERANTE FRUKI 200ML",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 1.39,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "1,39\nREFRIGERANTE\nFRUKI 200ML",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-31T23:06:27.975Z"
+    },
+    {
       "productId": "c96fb58a19898158",
       "productName": "REFRIGERANTE FRUKI 200ML REFRIGERANTE FRUKI LAB GUARANÁ 350ML",
       "brand": "GUARANÁ",
@@ -10894,6 +11545,31 @@
       "rawText": "REFRIGERANTE FRUKI LAB\nGUARANÁ 350ML\n2,29\nENERGÉTICO\nRED HORSE 473ML",
       "confidenceScore": 0.96,
       "status": "active"
+    },
+    {
+      "productId": "6b26f90dd0edad12",
+      "productName": "REFRIGERANTE FRUKI 2L",
+      "brand": "FRUKI",
+      "description": "REFRIGERANTE FRUKI 2L",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 5.79,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "5,79\nREFRIGERANTE\nFRUKI 2L",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-31T23:06:27.975Z"
     },
     {
       "productId": "f6565be5b695f8d8",
@@ -11741,11 +12417,11 @@
       "city": "Criciúma",
       "price": 5.99,
       "listPrice": null,
-      "available": false,
-      "validFrom": "2026-12-14",
-      "validUntil": "2026-12-17",
-      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
-      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_a3590c828d64486f8e1d9791e0971d76.pdf",
+      "available": true,
+      "validFrom": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
       "imageUrl": null,
       "categories": [
         "Supermercado",
@@ -11753,8 +12429,8 @@
       ],
       "rawText": "5,99\nREQUEIJÃO GRAN\nMESTRI 180G",
       "confidenceScore": 0.96,
-      "status": "expired",
-      "capturedAt": "2026-12-20T21:02:07.434Z"
+      "status": "active",
+      "capturedAt": "2026-12-31T23:06:27.975Z"
     },
     {
       "productId": "44e2c712994eecdd",
@@ -11875,6 +12551,31 @@
       "confidenceScore": 0.96,
       "status": "expired",
       "capturedAt": "2026-12-20T21:02:07.434Z"
+    },
+    {
+      "productId": "f03f04327c2b2f31",
+      "productName": "SAL JASMINE 1KG",
+      "brand": "JASMINE",
+      "description": "SAL JASMINE 1KG",
+      "supermarketName": "MM Rosso",
+      "seller": "MM Rosso",
+      "city": "Criciúma",
+      "price": 6.98,
+      "listPrice": null,
+      "available": true,
+      "validFrom": "2026-12-28",
+      "validUntil": "2026-12-31",
+      "sourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "catalogSourceUrl": "https://51dccb83-543e-4296-8ff7-c01896d3c830.usrfiles.com/ugd/5c9871_b30627509bc2496ebf55b393a26c3767.pdf",
+      "imageUrl": null,
+      "categories": [
+        "Supermercado",
+        "Ofertas"
+      ],
+      "rawText": "6 ,98\nSAL\nJASMINE 1KG",
+      "confidenceScore": 0.96,
+      "status": "active",
+      "capturedAt": "2026-12-31T23:06:27.975Z"
     },
     {
       "productId": "4ad442b9e418e7a3",
